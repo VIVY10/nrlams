@@ -1,0 +1,10 @@
+:root { --ink: #172b4d; --muted: #667085; --brand: #175cd3; --surface: #f5f7fb; }
+body { background: var(--surface); color: var(--ink); min-height: 100vh; }
+.hero-panel { background: #fff; border: 1px solid #e7ecf3; border-radius: 1.25rem; box-shadow: 0 16px 45px rgba(16,24,40,.06); max-width: 900px; margin: 4vh auto; }
+.eyebrow { color: var(--brand); text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 700; }
+.auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
+.auth-card { width: 100%; max-width: 440px; background: #fff; border: 1px solid #e7ecf3; border-radius: 1.25rem; padding: 2rem; box-shadow: 0 18px 50px rgba(16,24,40,.08); }
+.brand-mark { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #eaf2ff; color: var(--brand); font-size: 1.4rem; font-weight: 800; }
+.stat-card { background: #fff; border: 1px solid #e7ecf3; border-radius: 1rem; padding: 1.25rem; min-height: 125px; }
+.form-control { border-color: #d0d5dd; }
+.form-control:focus { border-color: var(--brand); box-shadow: 0 0 0 .2rem rgba(23,92,211,.12); }

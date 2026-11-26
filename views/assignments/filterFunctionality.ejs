@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Intervention Plans</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav { margin-bottom: 15px; }
+        nav button { margin-right: 8px; padding: 6px 12px; }
+        select, input { margin-right: 8px; padding: 5px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+        tr:hover { background: #f1f1f1; }
+    </style>
+</head>
+<body>
+
+<h2>Intervention Plans</h2>
+
+<!-- Navbar Filters -->
+<nav>
+    <button data-status="all">All</button>
+    <button data-status="In Progress">In Progress</button>
+    <button data-status="Needs Review">Needs Review</button>
+    <button data-status="Completed">Completed</button>
+</nav>
+
+<!-- Filter Controls -->
+<div>
+    <label>School: </label>
+    <select id="school-filter">
+        <option value="all">All Schools</option>
+        <option value="School A">School A</option>
+        <option value="School B">School B</option>
+    </select>
+
+    <label>Assigned: </label>
+    <select id="assigned-filter">
+        <option value="all">All</option>
+        <option value="Assigned">Assigned</option>
+        <option value="Not Assigned">Not Assigned</option>
+    </select>
+
+    <label>Search: </label>
+    <input type="text" id="search-bar" placeholder="Search plans...">
+</div>
+
+<!-- Table -->
+<div class="table-responsive">
+    <table id="plans-table">
+        <thead>
+            <tr>
+                <th>Report No.</th>
+                <th>Problem Areas</th>
+                <th>Strategies</th>
+                <th>Expected Outcomes</th>
+                <th>Monitoring Schedule</th>
+                <th>Due Date</th>
+                <th>Created By</th>
+                <th>Date Created</th>
+                <th>Status</th>
+                <th>Assignment</th>
+                <th>School</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Example Data -->
+            <tr data-status="In Progress" data-school="School A" data-assignment-status="Assigned">
+                <td>001</td>
+                <td>Low literacy rates</td>
+                <td>Reading programs</td>
+                <td>Improved literacy</td>
+                <td>Monthly</td>
+                <td>2025-09-10</td>
+                <td>Jane Doe</td>
+                <td>2025-08-01</td>
+                <td>In Progress</td>
+                <td>Assigned</td>
+                <td>School A</td>
+            </tr>
+            <tr data-status="Needs Review" data-school="School B" data-assignment-status="Not Assigned">
+                <td>002</td>
+                <td>High dropout rates</td>
+                <td>Mentorship programs</td>
+                <td>Lower dropout rates</td>
+                <td>Weekly</td>
+                <td>2025-08-30</td>
+                <td>John Smith</td>
+                <td>2025-07-20</td>
+                <td>Needs Review</td>
+                <td>Not Assigned</td>
+                <td>School B</td>
+            </tr>
+            <tr data-status="Completed" data-school="School A" data-assignment-status="Assigned">
+                <td>003</td>
+                <td>Poor attendance</td>
+                <td>Attendance incentives</td>
+                <td>Improved attendance</td>
+                <td>Monthly</td>
+                <td>2025-07-15</td>
+                <td>Mary Lee</td>
+                <td>2025-06-01</td>
+                <td>Completed</td>
+                <td>Assigned</td>
+                <td>School A</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+function applyFilters() {
+    const searchText = document.getElementById('search-bar').value.toLowerCase();
+    const school = document.getElementById('school-filter').value;
+    const assignedStatus = document.getElementById('assigned-filter').value;
+    const selectedStatus = document.querySelector('nav button.active')?.dataset.status || 'all';
+
+    document.querySelectorAll('#plans-table tbody tr').forEach(row => {
+        const matchesSearch = row.innerText.toLowerCase().includes(searchText);
+        const matchesSchool = (school === 'all' || row.dataset.school === school);
+        const matchesAssigned = (assignedStatus === 'all' || row.dataset.assignmentStatus === assignedStatus);
+        const matchesStatus = (selectedStatus === 'all' || row.dataset.status === selectedStatus);
+
+        row.style.display = (matchesSearch && matchesSchool && matchesAssigned && matchesStatus) ? '' : 'none';
+    });
+}
+
+// Navbar Status Filters
+document.querySelectorAll('nav button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+    });
+});
+
+// Other Filters
+document.getElementById('school-filter').addEventListener('change', applyFilters);
+document.getElementById('assigned-filter').addEventListener('change', applyFilters);
+document.getElementById('search-bar').addEventListener('input', applyFilters);
+</script>
+
+</body>
+</html>

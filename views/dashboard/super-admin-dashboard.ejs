@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>NRLAMS</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="/images/logo.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="spinner-overlay">
+            <div class="spinner-border text-primary spinner-large" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+        <!-- Sidebar Start -->
+        <div class="sidebar pe-4 pb-3 mb-2">
+            <nav class="navbar bg-light navbar-light">
+                <h3 class="text-primary m-3" id="dashboardBtn"><i class="me-2"></i>NRLAMS</h3>
+
+                <!-- User Profile Section -->
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div class="position-relative">
+                        <img class="rounded-circle profile-img" src="/images/logo.png" alt="logo">
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div class="ms-3">
+                        <span>
+                            <%= user.role_name %>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Main Navigation -->
+                <div class="navbar-nav w-100">
+                    <!-- Dashboard -->
+                    <a href="/dashboard" class="nav-item nav-link active">
+                        <i class="fa fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+
+                    <!-- Provinces -->
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-map"></i>Provinces
+                        </a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/create-province" class="dropdown-item">Create Province</a>
+                            <a href="/view-provinces" class="dropdown-item">View Provices</a>
+                        </div>
+                    </div>
+
+                    <!-- Districts -->
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-draw-polygon"></i>Districts
+                        </a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/create-district" class="dropdown-item">Create Districts</a>
+                            <a href="/view-districts" class="dropdown-item">View Districts</a>
+                        </div>
+                    </div>
+
+                    <!-- Zones -->
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-layer-group"></i>Zones
+                        </a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/create-zone" class="dropdown-item">Create Zones</a>
+                            <a href="/view-zones" class="dropdown-item">View Zones</a>
+                        </div>
+                    </div>
+
+                    <!-- Schools -->
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-school"></i>Schools
+                        </a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/create-school" class="dropdown-item">Create Schools</a>
+                            <a href="/view-zone-schools" class="dropdown-item">View Schools</a>
+                        </div>
+                    </div>
+                    <!-- Personnel Management -->
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-users me-2"></i>Users
+                        </a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/register" class="dropdown-item">Register Users</a>
+                            <a href="/pupils/register" class="dropdown-item">Register Pupils</a>
+                            <a href="/view-users" class="dropdown-item">View Users</a>
+                            <a href="/view-pupils" class="dropdown-item">View Pupils</a>
+                        </div>
+                    </div>
+
+                    <!-- Analytics -->
+                    <a href="/analytics/show" class="nav-item nav-link">
+                        <i class="fa fa-chart-bar me-2"></i>Reports
+                    </a>
+
+                    <!-- System Settings -->
+                    <div class="nav-item dropdown mt-auto">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-cog me-2"></i>System
+                        </a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/settings" class="dropdown-item">Settings</a>
+                            <a href="/analytics/logs" class="dropdown-item">Activity Logs</a>
+                        </div>
+                    </div>
+
+                    <!-- Logout -->
+                    <a href="/logout" class="nav-item nav-link">
+                        <i class="fa fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </div>
+            </nav>
+        </div>
+        <!-- Sidebar End -->
+
+        <!-- Content Start -->
+        <div class="content">
+            <!-- Navbar Start -->
+            <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+                <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                    <h2 class="text-primary mb-0"><i class="fa fa-hashtag"></i></h2>
+                </a>
+                <a href="#" class="sidebar-toggler flex-shrink-0">
+                    <i class="fa fa-bars"></i>
+                </a>
+                <form class="d-none d-md-flex ms-4">
+                    <input class="form-control border-0" type="search" placeholder="Search">
+                </form>
+                <div class="navbar-nav align-items-center ms-auto">
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-envelope me-lg-2"></i>
+                            <span class="d-none d-lg-inline-flex">Message</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                            <a href="#" class="dropdown-item">
+                                <div class="d-flex align-items-center">
+                                    <img class="rounded-circle profile-img" src="/images/logo.png" alt="">
+                                    <div class="ms-2">
+                                        <h6 class="fw-normal mb-0">johan send you a message</h6>
+                                        <small>15 minutes ago</small>
+                                    </div>
+                                </div>
+                            </a>
+                            <hr class="dropdown-divider">
+                            <a href="#" class="dropdown-item text-center">See all message</a>
+                        </div>
+                    </div>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-bell me-lg-2"></i>
+                            <span class="d-none d-lg-inline-flex">Notificatin</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                            <a href="#" class="dropdown-item">
+                                <h6 class="fw-normal mb-0">Profile updated</h6>
+                                <small>15 minutes ago</small>
+                            </a>
+                            <hr class="dropdown-divider">
+                            <a href="#" class="dropdown-item text-center">See all notifications</a>
+                        </div>
+                    </div>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <img class="rounded-circle profile-img me-lg-2" src="/images/logo.png" alt="">
+                            <span class="d-none d-lg-inline-flex">
+                                <%= user.fname %>
+                            </span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                            <a class="dropdown-item" href="#"><i class="bi bi-person"></i> Profile</a></li>
+                            <a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Settings</a></li>
+                            <hr class="dropdown-divider">
+                            </li>
+                            <a class="dropdown-item" href="/logout"><i class="bi bi-box-arrow-right"></i>
+                                Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <!-- Navbar End -->
+
+            <!-- Main Dashboard Content -->
+            <div class="container-fluid">
+                <!-- District Summary Cards -->
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <div class="card border-primary">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary bg-opacity-10 p-3 rounded me-3">
+                                        <i class="fas fa-school text-primary fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="card-subtitle mb-1">Total Schools</h6>
+                                        <h3 class="card-title mb-0" id="total-schools">42</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-info">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-info bg-opacity-10 p-3 rounded me-3">
+                                        <i class="fas fa-users text-info fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="card-subtitle mb-1">Total Pupils</h6>
+                                        <h3 class="card-title mb-0" id="total-pupils">15,678</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-success">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-success bg-opacity-10 p-3 rounded me-3">
+                                        <i class="fas fa-chalkboard-teacher text-success fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="card-subtitle mb-1">Total Teachers</h6>
+                                        <h3 class="card-title mb-0" id="total-teachers">842</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Charts and Data Section -->
+                <div class="row g-4 m-4">
+                    <!-- Alerts and Warnings Section -->
+                </div>
+            </div>
+        </div>
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="/scripts/superAdmin.js"></script>
+</body>
+
+</html>

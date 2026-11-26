@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teacher Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/teacher-dashboard.css">
+</head>
+<body>
+  <header class="topbar" aria-label="Top navigation">
+    <button id="sidebar-toggle" class="icon-btn" aria-label="Toggle menu" aria-haspopup="true" aria-controls="sidebar" aria-expanded="false">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="brand">NRLAMS</div>
+    <div class="profile">
+      <div class="avatar" aria-hidden="true"><%= user.fname?.charAt(0) %><%= user.lname?.charAt(0) %></div>
+      <span class="profile-name"><%= user.fname %> <%= user.lname %></span>
+      <button class="icon-btn" aria-label="User menu">
+        <i class="fas fa-chevron-down"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <nav>
+        <a class="nav-item active" href="#">
+          <span class="nav-icon"><i class="fas fa-tachometer-alt"></i></span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span>
+          <span>Teacher Monitoring</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-icon"><i class="fas fa-tasks"></i></span>
+          <span>Intervention Plans</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-icon"><i class="fas fa-file-alt"></i></span>
+          <span>Reports</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
+          <span>Calendar</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-icon"><i class="fas fa-cog"></i></span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main" id="main-content">
+      <h1 class="page-title">Teacher Dashboard</h1>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="card-header">Total Observations</div>
+          <div class="card-body center">
+            <div class="kpi">
+              <div class="kpi-value">24</div>
+              <div class="kpi-subtitle">This Semester</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-header">Average Rating</div>
+          <div class="card-body center">
+            <div class="kpi">
+              <div class="kpi-value">4.2</div>
+              <div class="kpi-subtitle">Out of 5.0</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-header">Pending Actions</div>
+          <div class="card-body center">
+            <div class="kpi">
+              <div class="kpi-value">3</div>
+              <div class="kpi-subtitle">Items Require Attention</div>
+              <a class="btn primary" href="#" role="button">Review</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="grid grid-2 mt">
+        <!-- Performance Overview -->
+        <article class="card">
+          <header class="card-header">Performance Overview</header>
+          <div class="card-body">
+            <div class="Performance-chart">
+              <p>Performance chart would display here</p>
+            </div>
+            <div class="legend" aria-label="Performance legend">
+              <li><span class="dot dot-success"></span> Excellent (65%)</li>
+              <li><span class="dot dot-warning"></span> Good (25%)</li>
+              <li><span class="dot dot-danger"></span> Needs Improvement (10%)</li>
+            </div>
+          </div>
+        </article>
+
+        <!-- Recent Observations -->
+        <article class="card">
+          <header class="card-header">Recent Observations</header>
+          <div class="card-body">
+            <table class="table" aria-label="Recent observations">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Class</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>May 15</td>
+                  <td>Mathematics</td>
+                  <td><span class="status success">Completed</span></td>
+                  <td class="text-right"><a href="#" class="link">Details</a></td>
+                </tr>
+                <tr>
+                  <td>May 10</td>
+                  <td>Science</td>
+                  <td><span class="status pending">Review Needed</span></td>
+                  <td class="text-right"><a href="#" class="link">Review</a></td>
+                </tr>
+                <tr>
+                  <td>May 5</td>
+                  <td>English</td>
+                  <td><span class="status success">Completed</span></td>
+                  <td class="text-right"><a href="#" class="link">Details</a></td>
+                </tr>
+                <tr>
+                  <td>Apr 28</td>
+                  <td>History</td>
+                  <td><span class="status success">Completed</span></td>
+                  <td class="text-right"><a href="#" class="link">Details</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- Upcoming Schedule -->
+      <div class="grid mt">
+        <article class="card">
+          <header class="card-header">Upcoming Schedule</header>
+          <div class="card-body">
+            <table class="table" aria-label="Upcoming schedule">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Class</th>
+                  <th scope="col">Type</th>
+                  <th scope="col" class="text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>May 20</td>
+                  <td>9:00 AM</td>
+                  <td>Mathematics</td>
+                  <td>Observation</td>
+                  <td class="text-right"><a href="#" class="link">Prepare</a></td>
+                </tr>
+                <tr>
+                  <td>May 22</td>
+                  <td>10:30 AM</td>
+                  <td>Science</td>
+                  <td>Evaluation</td>
+                  <td class="text-right"><a href="#" class="link">Prepare</a></td>
+                </tr>
+                <tr>
+                  <td>May 25</td>
+                  <td>2:00 PM</td>
+                  <td>Professional Development</td>
+                  <td>Workshop</td>
+                  <td class="text-right"><a href="#" class="link">Details</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+  <script src="/scripts/teacher-dashboard.js"></script>
+</body>
+</html>

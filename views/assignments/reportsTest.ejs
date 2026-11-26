@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Reports</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS for fade-in animation -->
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation with Dropdown -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#reports-view" id="reportsViewDropDownbtn"
+                       role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-graph-up"></i> Reports
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li id="pendingReportsBtn" data-status="pending">
+                            <a class="dropdown-item" href="#pending">Pending</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li id="completedReportsBtn" data-status="completed">
+                            <a class="dropdown-item" href="#completed">Completed</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li id="flaggedReportsBtn" data-status="flagged">
+                            <a class="dropdown-item" href="#flagged">Flagged</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li id="resolvedReportsBtn" data-status="resolved">
+                            <a class="dropdown-item" href="#resolved">Resolved</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li id="escalatedReportsBtn" data-status="escalated">
+                            <a class="dropdown-item" href="#escalated">Escalated</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard View (Placeholder) -->
+    <div id="dashboard-overview" class="container mt-3">
+        <h3>Dashboard Overview</h3>
+        <p>This is the dashboard view. Click a report status in the dropdown to view reports.</p>
+    </div>
+
+    <!-- Reports View Card -->
+    <div class="card fade-in hidden" id="reports-view">
+        <div class="card-header">
+            <h3 class="mb-0">
+                <i class="bi bi-clipboard2-heart"></i> Teacher Reports
+            </h3>
+        </div>
+        <div class="tab-pane fade" id="reportsView" role="tabpanel">
+            <ul class="nav nav-pills mb-3" id="reportTabs">
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pendingReports">Pending</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#completedReports">Completed</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#flaggedReports">Flagged</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#resolvedReports">Resolved</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#escalatedReports">Escalated</button>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade" id="pendingReports">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Monitor</th>
+                                        <th>School</th>
+                                        <th>Monitoring Date</th>
+                                        <th>Performance Score</th>
+                                        <th colspan="3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade show active" id="completedReports">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Monitor</th>
+                                        <th>School</th>
+                                        <th>Monitoring Date</th>
+                                        <th>Performance Score</th>
+                                        <th colspan="3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="flaggedReports">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Monitor</th>
+                                        <th>School</th>
+                                        <th>Monitoring Date</th>
+                                        <th>Performance Score</th>
+                                        <th colspan="3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="resolvedReports">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Monitor</th>
+                                        <th>School</th>
+                                        <th>Monitoring Date</th>
+                                        <th>Performance Score</th>
+                                        <th colspan="3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="escalatedReports">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Monitor</th>
+                                        <th>School</th>
+                                        <th>Monitoring Date</th>
+                                        <th>Performance Score</th>
+                                        <th colspan="3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript for Event Listeners -->
+    <script>
+        // List of dropdown item IDs
+        const reportBtnIds = [
+            'pendingReportsBtn',
+            'completedReportsBtn',
+            'flaggedReportsBtn',
+            'resolvedReportsBtn',
+            'escalatedReportsBtn'
+        ];
+
+        // Function to hide a view
+        function hideView(viewId) {
+            const view = document.getElementById(viewId);
+            if (view) {
+                view.classList.add('hidden');
+                view.classList.remove('fade-in');
+            }
+        }
+
+        // Function to show a view
+        function showView(viewId) {
+            const view = document.getElementById(viewId);
+            if (view) {
+                view.classList.remove('hidden');
+                view.classList.add('fade-in');
+            }
+        }
+
+        // Function to render reports
+        function renderReports(reports, status) {
+            // Map status to tab ID
+            const statusToTabMap = {
+                pending: 'pendingReports',
+                completed: 'completedReports',
+                flagged: 'flaggedReports',
+                resolved: 'resolvedReports',
+                escalated: 'escalatedReports'
+            };
+            const tabId = statusToTabMap[status] || 'completedReports';
+            const tbody = document.querySelector(`#${tabId} tbody`);
+            
+            if (tbody) {
+                tbody.innerHTML = ''; // Clear existing content
+                reports.forEach(report => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${report.teacher || 'N/A'}</td>
+                            <td>${report.monitor || 'N/A'}</td>
+                            <td>${report.school || 'N/A'}</td>
+                            <td>${report.monitoringDate || 'N/A'}</td>
+                            <td>${report.performanceScore || 'N/A'}</td>
+                            <td><button class="btn btn-sm btn-primary" data-id="${report.id || ''}">View</button></td>
+                            <td><button class="btn btn-sm btn-warning" data-id="${report.id || ''}">Edit</button></td>
+                            <td><button class="btn btn-sm btn-danger" data-id="${report.id || ''}">Delete</button></td>
+                        </tr>`;
+                });
+            } else {
+                console.warn(`Table for ${tabId} not found.`);
+            }
+        }
+
+        // Add event listeners to dropdown items
+        reportBtnIds.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('click', async function (e) {
+                    e.preventDefault(); // Prevent default link behavior
+                    // Use data-status for all, standardizing resolvedReportsBtn
+                    const status = this.dataset.status || this.dataset.resolved;
+                    console.log('Selected status:', status);
+
+                    // Hide dashboard and show reports view
+                    hideView('dashboard-overview');
+                    showView('reports-view');
+
+                    try {
+                        const response = await fetch(`/api/reports/history/${status}`);
+                        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                        const data = await response.json();
+                        const reports = Array.isArray(data) ? data : [data];
+                        renderReports(reports, status);
+
+                        // Switch to the corresponding tab
+                        const statusToTabMap = {
+                            pending: 'pendingReports',
+                            completed: 'completedReports',
+                            flagged: 'flaggedReports',
+                            resolved: 'resolvedReports',
+                            escalated: 'escalatedReports'
+                        };
+                        const tabId = statusToTabMap[status] || 'completedReports';
+                        const tabButton = document.querySelector(`button[data-bs-target="#${tabId}"]`);
+                        if (tabButton) {
+                            new bootstrap.Tab(tabButton).show();
+                        } else {
+                            console.warn(`Tab button for ${tabId} not found.`);
+                        }
+                    } catch (error) {
+                        console.error('Error loading reports:', error);
+                        alert('Failed to load reports. Please try again.');
+                    }
+                });
+            } else {
+                console.warn(`Element with ID ${id} not found.`);
+            }
+        });
+    </script>
+</body>
+</html>

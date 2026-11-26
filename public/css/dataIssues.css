@@ -1,0 +1,113 @@
+        :root {
+            --primary-color: #3498db;
+            --danger-color: #e74c3c;
+            --light-gray: #f8f9fa;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border: none;
+        }
+
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 15px 20px;
+        }
+
+        .issue-card {
+            transition: transform 0.2s;
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .issue-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .badge {
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 20px;
+        }
+
+        .filter-section {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+
+
+
+        /* Modal styling */
+        #issueModal {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #issueModal .modal-header {
+            border-bottom: 1px solid #e9ecef;
+            background-color: #f8f9fa;
+        }
+
+        #issueModal .modal-title {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        #issueModal .modal-body {
+            padding: 1.5rem;
+        }
+
+        #issueModal strong.text-muted {
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        #issueModal .card {
+            border-radius: 0.5rem;
+        }
+
+        /* Badge styling */
+        #issueModal .badge {
+            font-weight: 500;
+            padding: 0.35em 0.65em;
+            border-radius: 0.25rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #issueModal .modal-body .row>div {
+                margin-bottom: 1rem;
+            }
+        }
+
+        /* Animation for modal */
+        .modal.fade .modal-dialog {
+            transition: transform 0.3s ease-out;
+            transform: translate(0, -50px);
+        }
+
+        .modal.show .modal-dialog {
+            transform: none;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .table-responsive {
+                overflow-x: auto;
+            }
+
+            .filter-section .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }

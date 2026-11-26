@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Report</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Teacher Attendance Report</h2>
+
+        <canvas id="attendanceChart" width="400" height="200"></canvas>
+        const attendanceData = <%= JSON.stringify(summary) %>;
+        <script>
+            const ctx = document.getElementById('attendanceChart').getContext('2d');
+            const attendanceData = attendanceData;
+            // const attendanceData = <%= JSON.stringify(summary) %>;
+            const labels = attendanceData.map(item => item.status);
+            const dataCounts = attendanceData.map(item => item.count);
+
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Attendance Summary',
+                        data: dataCounts,
+                        backgroundColor: ['#28a745', '#dc3545', '#ffc107'],
+                        borderWidth: 1
+                    }]
+                }
+            });
+        </script>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Teacher Name</th>
+                    <th>School Name</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% attendance.forEach(record => { %>
+                    <tr>
+                        <td><%= record.teacher_name %></td>
+                        <td><%= record.school_name %></td>
+                        <td><%= record.date %></td>
+                        <td><%= record.status %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <a href="/api/reports/attendance/export-csv" class="btn">Download CSV</a>
+        <a href="/api/reports/attendance/export-pdf" class="btn btn-pdf">Download PDF</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= title %>
+  </title>
+  <link rel="stylesheet" href="/css/main2.css">
+</head>
+
+<body>
+  <div class="user_registration_container">
+    <div class="user_registration_title">
+      <%= title %>
+    </div>
+    <div class="content">
+      <% if (locals.errors && locals.errors.length> 0) { %>
+        <div class="error-messages">
+          <% errors.forEach(error=> { %>
+            <p class="error">
+              <%= error.msg %>
+            </p>
+            <% }) %>
+        </div>
+        <% } %>
+          <form class="user-registration-form" id="user-registration-form">
+            <input type="number" id="user_id" name="user_id" value="<%= user_id %>" hidden readonly>
+            <input type="text" id="registration_officer_role_name" name="registration_officer_role_name" value="<%= user_role_name %>" hidden readonly>
+            <div class="user-details">
+              <div class="input-box">
+                <span class="details">First Name</span>
+                <input type="text" name="fname" id="fname" value="<%= oldData?.fname || '' %>"
+                  placeholder="Enter your first name" required>
+              </div>
+              <div class="input-box">
+                <span class="details">Last Name</span>
+                <input type="text" name="lname" id="lname" value="<%= oldData?.lname || '' %>"
+                  placeholder="Enter your last name" required>
+              </div>
+
+              <div class="input-box">
+                <span class="details">Gender</span>
+                <select class="form-select" name="gender" id="gender" required>
+                  <option selected disabled value="">Choose gender</option>
+                  <option value='M'>Male</option>
+                  <option value='F'>Female</option>
+                </select>
+              </div>
+
+              <div class="input-box">
+                <span class="details">Username</span>
+                <input type="text" name="username" id="username" value="<%= oldData?.username || '' %>"
+                  placeholder="Enter your username" required>
+              </div>
+              <div class="input-box">
+                <span class="details">Email</span>
+                <input type="email" name="email" id="email" value="<%= oldData?.email || '' %>"
+                  placeholder="Enter your email" required>
+              </div>
+              <div class="input-box">
+                <span class="details">Password</span>
+                <input type="password" name="password" id="password" placeholder="Enter your password" required>
+              </div>
+
+              <!-- User Role -->
+              <div class="input-box">
+                <span class="details">UserType</span>
+                <% if(locals.userRoles && locals.userRoles.length> 0){ %>
+                  <select class="form-select" name="role" id="userRole" required>
+                    <option selected disabled value="">Choose user type</option>
+                    <% userRoles.forEach(role=> { %>
+                      <option value=<%=role.role_id %>><%= role.role_name %>
+                      </option>
+                      <% }) %>
+                  </select>
+                  <% } %>
+              </div>
+
+              <!-- Province -->
+              <div class="input-box" id="province-wrapper">
+                <span class="details">Province</span>
+                <select name="province_id" id="province_id" class="form-select" required>
+                  <option selected disabled value="">Choose province</option>
+                </select>
+              </div>
+
+              <!-- District -->
+              <div class="input-box" id="district-wrapper">
+                <span class="details">District</span>
+                <select name="district_id" id="district_id" class="form-select" disabled required>
+                  <option selected disabled value="">Choose district</option>
+                </select>
+              </div>
+
+              <!-- Zone -->
+              <div class="input-box" id="zone-wrapper">
+                <span class="details">Zone</span>
+                <select name="zone_id" id="zone_id" class="form-select" disabled required>
+                  <option selected disabled value="">Choose zone</option>
+                </select>
+              </div>
+
+              <!-- School -->
+              <div class="input-box" id="school-wrapper">
+                <span class="details">School</span>
+                <select name="school_id" id="school_id" class="form-select" disabled required>
+                  <option selected disabled value="">Choose school</option>
+                </select>
+              </div>
+
+              <!-- Visual Feedback -->
+              <div id="form-guidance"></div>
+
+              <!-- Submit button -->
+              <div class="registration-btn button ">
+                <input type="submit" id="register-btn" value="Register">
+              </div>
+          </form>
+
+          <!-- Scripts -->
+          <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+          <script src="/scripts/register-users.js"></script> 
+
+</body>
+
+</html>

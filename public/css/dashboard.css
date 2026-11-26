@@ -1,0 +1,161 @@
+/* Dashboard Specific Styles */
+.stats-row {
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.stat-icon.bg-primary {
+    background: var(--primary-color);
+}
+
+.stat-icon.bg-success {
+    background: var(--success-color);
+}
+
+.stat-icon.bg-warning {
+    background: var(--warning-color);
+}
+
+.stat-icon.bg-danger {
+    background: var(--danger-color);
+}
+
+.stat-info h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.stat-info p {
+    color: #666;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.stat-progress {
+    margin-top: auto;
+}
+
+.progress {
+    height: 6px;
+    border-radius: 3px;
+    background: #eee;
+    margin-bottom: 0.25rem;
+}
+
+.progress-bar {
+    background: var(--primary-color);
+}
+
+/* Progress bar widths */
+.progress-bar-75 {
+    width: 75%;
+}
+
+.progress-bar-45 {
+    width: 45%;
+}
+
+.progress-bar-60 {
+    width: 60%;
+}
+
+.progress-bar-89 {
+    width: 89%;
+}
+
+.stat-progress span {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.charts-row {
+    margin-bottom: 1.5rem;
+}
+
+.charts-row .card {
+    height: 100%;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+/* Table Styles */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table thead th {
+    border-bottom: none;
+    background: #f8f9fa;
+    padding: 0.75rem 1rem;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background: rgba(67, 97, 238, 0.05);
+}
+
+.table td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #eee;
+}
+
+.badge {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.badge.bg-success {
+    background: var(--success-color);
+}
+
+.badge.bg-warning {
+    background: var(--warning-color);
+}
+
+.badge.bg-danger {
+    background: var(--danger-color);
+}
+
+.badge.bg-info {
+    background: var(--info-color);
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}

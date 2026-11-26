@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register zone</title>
+    <link rel="stylesheet" href="/css/main2.css">
+</head>
+
+<body>
+
+    <div class="user_registration_container">
+        <div class="user_registration_title">
+            Zone Registration Form
+        </div>
+        <div class="content">
+            <% if (locals.errors && locals.errors.length> 0) { %>
+                <div class="error-messages">
+                    <% locals.errors.forEach(error=> { %>
+                        <p class="error">
+                            <%= error.msg %>
+                        </p>
+                        <% }) %>
+                </div>
+                <% } %>
+
+                    <form class="user-registration-form" id="zone-registration-form">
+                        <div class="user-details">
+                            <!-- Province -->
+                            <div class="input-box" id="province-wrapper">
+                                <span class="details">Province</span>
+                                <select name="province_id" id="province_id" class="form-select" required>
+                                    <option selected disabled value="">Choose province</option>
+                                </select>
+                            </div>
+
+                            <!-- District -->
+                            <div class="input-box" id="district-wrapper">
+                                <span class="details">District</span>
+                                <select name="district_id" id="district_id" class="form-select" disabled required>
+                                    <option selected disabled value="">Choose district</option>
+                                </select>
+                            </div>
+
+                            <!-- Zone -->
+                            <div class="input-box" id="zone-wrapper">
+                                <span class="details">Zone</span>
+                                <input type="text" name="zone_name" id="zone_name"
+                                    placeholder="Enter zone name" required>
+                            </div>
+                        </div>
+
+                        <!-- Visual Feedback -->
+                        <div id="form-guidance"></div>
+
+                        <div class="register-btn button" id="save-zone">
+                            <input type="submit" id="zone-btn" value="Save">
+                        </div>
+
+                    </form>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="/scripts/zones.js"></script>
+
+</body>
+
+</html>

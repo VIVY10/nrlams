@@ -1,0 +1,170 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+ .timeline {
+  position: relative;
+  padding-left: 40px;
+  margin: 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15px;
+  width: 2px;
+  height: 100%;
+  background: #dee2e6;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+.timeline-badge {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  border-radius: 50%;
+  text-align: center;
+  color: #fff;
+}
+.timeline-panel {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+</style>
+<div class="container my-4">
+  <h4 class="mb-4">📌 Monitoring Schedule Timeline</h4>
+  <div id="timeline-container"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+  try {
+
+      const data = [
+        {
+          assignment_type_name: "Classroom Observation",
+          scheduled_date: "2025-09-25",
+          scheduled_time: "09:00",
+          status: "scheduled"
+        },
+        {
+          assignment_type_name: "Homework Review",
+          scheduled_date: "2025-09-25",
+          scheduled_time: "13:30",
+          status: "in progress"
+        },
+        {
+          assignment_type_name: "Teacher Meeting",
+          scheduled_date: "2025-09-22",
+          scheduled_time: "15:00",
+          status: "completed"
+        },
+        {
+          assignment_type_name: "Follow-up Visit",
+          scheduled_date: "2025-09-20",
+          scheduled_time: "10:00",
+          status: "missed"
+        },
+        {
+          assignment_type_name: "Special Lesson Supervision",
+          scheduled_date: "2025-09-26",
+          scheduled_time: "11:30",
+          status: "cancelled"
+        }
+      ];
+
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = '';
+
+      // Sort schedules by date & time
+      data.sort((a, b) => new Date(a.scheduled_date + ' ' + a.scheduled_time) - new Date(b.scheduled_date + ' ' + b.scheduled_time));
+
+      const ul = document.createElement('ul');
+      ul.className = 'timeline list-unstyled';
+
+      data.forEach(item => {
+        ul.appendChild(createTimelineItem(item));
+      });
+
+      container.appendChild(ul);
+
+
+  } catch (err) {
+    console.error("Error loading schedules:", err);
+  }
+});
+
+function createTimelineItem(item) {
+  const li = document.createElement('li');
+  li.className = 'timeline-item';
+
+  // Badge color & icon based on status
+  let badgeClass = 'bg-secondary';
+  let icon = 'fa-calendar';
+  switch (item.status) {
+    case 'missed': badgeClass = 'bg-danger'; icon = 'fa-times-circle'; break;
+    case 'in progress': badgeClass = 'bg-warning'; icon = 'fa-hourglass-half'; break;
+    case 'completed': badgeClass = 'bg-success'; icon = 'fa-check-circle'; break;
+    case 'cancelled': badgeClass = 'bg-dark'; icon = 'fa-ban'; break;
+    case 'scheduled': badgeClass = 'bg-primary'; icon = 'fa-calendar-check'; break;
+  }
+
+  li.innerHTML = `
+    <div class="timeline-badge ${badgeClass}">
+      <i class="fas ${icon}"></i>
+    </div>
+    <div class="timeline-panel">
+      <div class="timeline-heading">
+        <h6 class="timeline-title">${item.assignment_type_name || 'Monitoring Task'}</h6>
+        <small class="text-muted">
+          ${item.scheduled_date || ''} · ${item.scheduled_time || ''}
+        </small>
+      </div>
+      <div class="timeline-body">
+        <p><span class="badge ${badgeClass}">${item.status}</span></p>
+        <div class="btn-group btn-group-sm mt-2 flex-wrap">
+          ${getTimelineButtons(item)}
+        </div>
+      </div>
+    </div>
+  `;
+
+  return li;
+}
+
+function getTimelineButtons(item) {
+  if (item.status === 'missed') {
+    return `
+      <button class="btn btn-outline-primary">Acknowledge</button>
+      <button class="btn btn-success">Complete Late</button>
+      <button class="btn btn-warning">Reschedule</button>
+      <button class="btn btn-danger">Cancel</button>
+    `;
+  } else if (item.status === 'in progress') {
+    return `
+      <button class="btn btn-success">Mark Completed</button>
+      <button class="btn btn-warning">Pause</button>
+      <button class="btn btn-danger">Cancel</button>
+    `;
+  } else if (item.status === 'scheduled') {
+    return `
+      <button class="btn btn-primary">Start</button>
+      <button class="btn btn-warning">Reschedule</button>
+      <button class="btn btn-danger">Cancel</button>
+    `;
+  } else {
+    return ''; // completed/cancelled → no actions
+  }
+}
+
+</script>

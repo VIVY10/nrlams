@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <a class="navbar-brand"><%= user.role %> Dashboard</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ml-auto">
+        <% if (user.role === 'DSO') { %>
+          <li class="nav-item"><a class="nav-link" href="/dso/reports">Reports</a></li>
+        <% } else if (user.role === 'Teacher') { %>
+          <li class="nav-item"><a class="nav-link" href="/teacher/feedback">Feedback</a></li>
+        <% } else if (user.role === 'Head Teacher') { %>
+          <li class="nav-item"><a class="nav-link" href="/headteacher/school-overview">School Overview</a></li>
+        <% } else if (user.role === 'ESO GI') { %>
+          <li class="nav-item"><a class="nav-link" href="/eso/interventions">Interventions</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Role-specific content -->
+    <% if (user.role === 'DSO') { %>
+      <div class="row">
+        <div class="col-md-6">
+          <%- include('partials/summary-cards', {data: districtSummary}); %>
+        </div>
+        <div class="col-md-6">
+          <%- include('partials/heatmap', {schools: schools}); %>
+        </div>
+      </div>
+      <%- include('partials/schools-table', {schools: schools}); %>
+
+    <% } else if (user.role === 'Head Teacher') { %>
+      <%- include('partials/headteacher-overview', {school: school, teachers: teachers}); %>
+
+    <% } else if (user.role === 'Teacher') { %>
+      <%- include('partials/teacher-dashboard', {performance: performance, feedback: feedback}); %>
+
+    <% } else if (user.role === 'ESO GI') { %>
+      <button class="btn btn-warning mb-3">Create Intervention</button>
+      <%- include('partials/eso-dashboard', {interventions: interventions}); %>
+    <% } %>
+  </div>
+</body>
+</html>

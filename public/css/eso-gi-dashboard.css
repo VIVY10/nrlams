@@ -1,0 +1,350 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-areas:
+        "header header header"
+        "nav nav nav"
+        "main main sidebar"
+        "footer footer footer";
+    grid-template-columns: 1fr 1fr 300px;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.dashboard-header {
+    grid-area: header;
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.dashboard-header h1 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.dashboard-header h2 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    color: #ecf0f1;
+}
+
+.dashboard-nav {
+    grid-area: nav;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-nav ul {
+    display: flex;
+    list-style: none;
+}
+
+.dashboard-nav li {
+    flex: 1;
+}
+
+.dashboard-nav a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #34495e;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.dashboard-nav a:hover {
+    background-color: #f8f9fa;
+}
+
+.dashboard-nav a.active {
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+.dashboard-main {
+    grid-area: main;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.dashboard-sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dashboard-footer {
+    grid-area: footer;
+    text-align: center;
+    padding: 15px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.card h4 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.metrics-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.metric-card {
+    flex: 1;
+    min-width: 200px;
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.metric-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #3498db;
+    margin-bottom: 5px;
+}
+
+.metric-label {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.checklist {
+    list-style: none;
+}
+
+.checklist li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.checklist.horizontal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.checklist.horizontal li {
+    margin-bottom: 0;
+}
+
+.checklist input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.intervention-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.intervention-table th, .intervention-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.intervention-table th {
+    background-color: #f8f9fa;
+    color: #34495e;
+    font-weight: 600;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.needs-review {
+    background-color: #f39c12;
+    color: white;
+}
+
+.status-badge.in-progress {
+    background-color: #3498db;
+    color: white;
+}
+
+.status-badge.completed {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.action-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.action-btn:hover {
+    background-color: #2980b9;
+}
+
+.filter-list {
+    list-style: none;
+}
+
+.filter-list li {
+    margin-bottom: 10px;
+}
+
+.filter-list a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #34495e;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.filter-list a:hover {
+    background-color: #f8f9fa;
+}
+
+.filter-list a.active {
+    background-color: #3498db;
+    color: white;
+}
+
+.search-box {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+}
+
+.search-box button {
+    padding: 8px 12px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+.alert-list {
+    list-style: none;
+}
+
+.alert-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    background-color: #f8f9fa;
+}
+
+.alert-item.overdue {
+    border-left: 4px solid #e74c3c;
+}
+
+.alert-item.upcoming {
+    border-left: 4px solid #f39c12;
+}
+
+.alert-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.alert-item.upcoming .alert-icon {
+    background-color: #f39c12;
+}
+
+.alert-text {
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        grid-template-areas:
+            "header header"
+            "nav nav"
+            "main main"
+            "sidebar sidebar"
+            "footer footer";
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-main {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics-container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-nav ul {
+        flex-direction: column;
+    }
+
+    .checklist.horizontal {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

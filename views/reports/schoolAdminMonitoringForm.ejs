@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Performance Monitoring System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/styles/monitoringForm.css">
+    <link rel="icon" href="/images/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <div class="container-fluid px-0">
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand" href="/api/reports/generate">
+                    <i class="bi bi-clipboard2-pulse"></i> Teacher Performance Monitoring
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/api/dashboard/home">
+                                <i class="bi bi-house"></i>Home
+                            </a>
+                        </li>
+                        <!-- Interventions Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-clipboard2-heart"></i> Monitoring
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li id="new-visit-btn">
+                                    <a class="dropdown-item" href="#new-visit-view">
+                                        <i class="bi bi-plus-circle"></i> New Monitoring
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li id="check-monitoring-schedule">
+                                    <a class="dropdown-item" href="/api/assignments/monitoring_schedule">
+                                        <i class="bi bi-list-check"></i> View Monitoring Schedule
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li id="completed-monitoring-schedule">
+                                    <a class="dropdown-item" href="#completed-monitoring-schedule">
+                                        <i class="bi bi-list-check"></i> Completed Monitoring Schedule
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li id="new-schedule">
+                                    <a class="dropdown-item" href="#new-schedule">
+                                        <i class="bi bi-plus-circle"></i> Create New Schedule
+                                    </a>
+                                </li>
+                                <li>
+                            </ul>
+                        </li>
+                        <!-- Interventions Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="interventionDropdown" role="button"
+                                data-bs-toggle="dropdown">
+                                <i class="bi bi-clipboard2-heart"></i> Interventions
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li id="intervention-view-btn">
+                                    <a class="dropdown-item" href="#intervention-view">School Intervention Plans</a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li id="my-assigned-plans-btn">
+                                    <a class="dropdown-item" href="#assigned-plans">My Active Intervention Plans
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li id="my-completed-assigned-plans-btn" data-status="completed">
+                                    <a class="dropdown-item" href="#completed-assigned-plans">My Completed Intervention
+                                        Plans
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-success" href="#intervention-reports-view"
+                                        id="interventionReportsViewBtn">
+                                        <i class="bi bi-graph-up"></i> Reports
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <!-- id="reports-view-btn" -->
+                            <ul class="navbar-nav">
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#reports-view" id="reportsViewDropDownbtn"
+                                        role="button" data-bs-toggle="dropdown">
+                                        <i class="bi bi-graph-up"></i> Reports
+                                    </a>
+                                                                        <ul class="dropdown-menu">
+                                        <li id="awaiting_followupReportsBtn" data-status="awaiting_followup">
+                                            <a class="dropdown-item" href="#pending">✅ Pending followup</a>
+                                        </li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li id="scheduledReportsBtn" data-status="scheduled">
+                                            <a class="dropdown-item" href="#pending">✅ Pending Intervention
+                                                Monitoring</a>
+                                        </li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li id="completedReportsBtn" data-status="completed">
+                                            <a class="dropdown-item" href="#completed">✅ Completed</a>
+                                        </li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li id="resolvedReportsBtn" data-status="resolved">
+                                            <a class="dropdown-item" href="#resolved">✅ Resolved</a>
+                                        </li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li id="escalatedReportsBtn" data-status="escalated">
+                                            <a class="dropdown-item" href="#escalated">🔄 Escalated</a>
+                                        </li>
+
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li id="all_reportsReportsBtn" data-status="all_reports">
+                                            <a class="dropdown-item" href="#allreports">✅ All Reports</a>
+                                        </li>
+                                    </ul> 
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle"></i>
+                                <%= user.role_name %>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="bi bi-person"></i> Profile
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="bi bi-gear"></i> Settings
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="/api/auth/logout">
+                                        <i class="bi bi-box-arrow-right"></i> Logout
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container" id="main-content">
+            <!-- Dashboard Overview -->
+            <div class="row mb-4 fade-in" id="dashboard-overview">
+                <!-- Unmonitored Teachers -->
+                <div class="col-md-3" data-bs-toggle="tooltip" title="teachers without monitoring record">
+                    <div class="card text-white bg-primary" id="unmonitored-teachers-btn">
+                        <div class="card-body">
+                            <a href="" class="card-link">
+                                <h5 class="card-title"><i class="bi bi-building"></i>Unmonitored Teachers</h5>
+                            </a>
+                            <h2 class="mb-0" id="unmonitored-teachers-count">0</h2>
+                            <p class="card-text">Without monitoring record</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scheduled Monitoring -->
+                <div class="col-md-3" data-bs-toggle="tooltip" title="my schedule">
+                    <div class="card text-white bg-info" id="assignments-view-btn">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="#assignments-view" class="card-link">
+                                    <i class="bi bi-calendar-check"></i> Scheduled Monitoring
+                                </a>
+                            </h5>
+                            <h2 class="mb-0" id="active-assignments-count">0</h2>
+                            <p class="card-text">active assignments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Performers -->
+                <div class="col-md-3" data-bs-toggle="tooltip" title="Teachers with top performance ratings">
+                    <div class="card text-white bg-success" id="TopPerformers-btn">
+                        <div class="card-body">
+                            <a href="#topPeformers" class="card-link" id="best-performing-teachers-count-btn">
+                                <h5 class="card-title"><i class="bi bi-award"></i> Top Performers</h5>
+                            </a>
+                            <h2 class="mb-0" id="best-performing-teachers-count">0</h2>
+                            <p class="card-text">Best Performing Teachers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interventions -->
+                <div class="col-md-3" data-bs-toggle="tooltip" title="Low performing teachers with assigned plans">
+                    <div class="card text-white bg-warning" id="intervention-view-btn2">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="#intervention-view" class="card-link">
+                                    <i class="bi bi-tools"></i> Interventions
+                                </a>
+                            </h5>
+                            <h2 class="mb-0" id="interventions-active-count">0</h2>
+                            <p class="card-text">Cases with active school plans</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flagged Performance -->
+                <div class="col-md-3" data-bs-toggle="tooltip"
+                    title="Low performance with no intervention plans assigned">
+                    <div class="card text-white bg-danger" id="flaggedPerformance-btn">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="#flaggedPerformance" class="card-link">
+                                    <i class="bi bi-flag-fill"></i> Flagged Performance
+                                </a>
+                            </h5>
+                            <h2 class="mb-0" id="flagged-performance-count">0</h2>
+                            <p class="card-text">No plans assigned</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Header -->
+                <div class="row g-4 m-4">
+                    <div class="col-lg-10">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="fw-bold text-primary">
+                                <i class="bi bi-speedometer2 me-2"></i> Upcoming Events
+                            </h3>
+                            <div id="new-schedule2">
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bi bi-calendar-plus me-1"></i> New Schedule
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 m-4">
+                    <!-- Main Content -->
+                    <div class="col-lg-9">
+                        <!-- Tabs -->
+                        <ul class="nav nav-tabs mb-3" id="monitoringTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="calendar-tab" data-bs-toggle="tab"
+                                    data-bs-target="#calendarView" type="button" role="tab">
+                                    <i class="bi bi-calendar3 me-1"></i> Calendar
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="schedule-tab" data-bs-toggle="tab"
+                                    data-bs-target="#monitoring_schedule" type="button" role="tab">
+                                    <i class="bi bi-list-task me-1"></i> Schedule List
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content">
+                            <!-- Calendar View -->
+                            <div class="tab-pane fade show active" id="calendarView" role="tabpanel">
+                                <div id="calendar"></div>
+                            </div>
+
+                            <!-- Schedule List -->
+                            <div class="tab-pane fade" id="monitoring_schedule" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <table class="table mb-0 monitoring_schedule table-responsive">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>Time</th>
+                                                    <th>Type</th>
+                                                    <th>Monitor</th>
+                                                    <th>Status</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="col-lg-3 sidebar">
+                        <h6 class="fw-bold mb-3">Quick Stats</h6>
+                        <div class="stats-card bg-light p-3 rounded mb-3 shadow-sm">
+                            <p><span class="badge bg-primary">12</span> Scheduled</p>
+                            <p><span class="badge bg-success">8</span> Completed</p>
+                            <p><span class="badge bg-warning text-dark">3</span> Flagged</p>
+                            <p><span class="badge bg-danger">1</span> Escalated</p>
+                        </div>
+
+                        <h6 class="fw-bold mt-4 mb-3">Filters</h6>
+                        <select class="form-select mb-2">
+                            <option>All Types</option>
+                            <option>Classroom</option>
+                            <option>Intervention</option>
+                            <option>Inspection</option>
+                        </select>
+                        <input type="date" class="form-control mb-2" />
+                        <button class="btn btn-sm btn-outline-secondary w-100">
+                            Apply Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-pane fade" id="pendingReports">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Monitor</th>
+                                        <th>School</th>
+                                        <th>Monitoring Date</th>
+                                        <th>Performance Score</th>
+                                        <th colspan="3" id="action-btn">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="resolvedReports">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Monitor</th>
+                                        <th>School</th>
+                                        <th>Monitoring Date</th>
+                                        <th>Performance Score</th>
+                                        <th colspan="3" id="action-btn">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- Existing tabs: completedReports, flaggedReports, escalatedReports -->
+                <div class="tab-pane fade" id="completedReports">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Monitor</th>
+                                        <th>School</th>
+                                        <th>Monitoring Date</th>
+                                        <th>Performance Score</th>
+                                        <th colspan="3" id="action-btn">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="flaggedReports">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Monitor</th>
+                                        <th>School</th>
+                                        <th>Monitoring Date</th>
+                                        <th>Performance Score</th>
+                                        <th colspan="3" id="action-btn">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="escalatedReports">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>Monitor</th>
+                                        <th>School</th>
+                                        <th>Monitoring Date</th>
+                                        <th>Performance Score</th>
+                                        <th colspan="3" id="action-btn">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- New Visit Form -->
+            <div class="card fade-in hidden" id="new-visit-view">
+                <div class="card-header">
+                    <h3 class="mb-0"><i class="bi bi-clipboard2-plus"></i> New Monitoring Visit</h3>
+                </div>
+                <div class="card-body">
+                    <form id="monitoring-form" enctype="multipart/form-data">
+                        <ul class="nav nav-tabs mb-4" id="visitTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="school-tab" data-bs-toggle="tab"
+                                    data-bs-target="#school" type="button">General Information</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="teaching-tab" data-bs-toggle="tab"
+                                    data-bs-target="#teaching" type="button">Lesson Particulars</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="environment-tab" data-bs-toggle="tab"
+                                    data-bs-target="#environment" type="button">Lesson Presentation</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="performance-tab" data-bs-toggle="tab"
+                                    data-bs-target="#performance" type="button">Working Documents</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="summary-tab" data-bs-toggle="tab" data-bs-target="#summary"
+                                    type="button">Observations</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="visitTabsContent">
+                            <!-- School Info Tab -->
+                            <div class="tab-pane fade show active" id="school" role="tabpanel">
+                                <div class="row mb-3">
+                                    <div class="col-md-6 mb-3 mb-md-0">
+                                        <label for="scheduleNumber" class="form-label required-field">
+                                            Schedule Number.
+                                        </label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="schedule_id" required readonly>
+                                            <button class="btn btn-outline-secondary" type="button" id="lookupSchedule">
+                                                <i class="bi bi-search"></i> Lookup
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="province" class="form-label required-field">province Name</label>
+                                        <select class="form-select" id="province" readonly required>
+                                            <option value="" selected disabled>Choose ...</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="district" class="form-label required-field">district</label>
+                                        <select class="form-select" id="district" readonly required>
+                                            <!-- <option value="" selected disabled>Choose ...</option> -->
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="zone" class="form-label required-field">zone</label>
+                                        <select class="form-select" id="zone" readonly required>
+                                            <!-- <option value="" selected disabled>Choose ...</option> -->
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="schoolName" class="form-label required-field">School Name</label>
+                                        <select class="form-select" id="schoolName" readonly required>
+                                            <!-- <option value="" selected disabled>Choose ...</option> -->
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="teacherName" class="form-label required-field">Name Of Teacher
+                                        </label>
+                                        <select class="form-select" id="teacherName" required readonly>
+                                            <!-- <option value="" selected disabled>Choose ...</option> -->
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="contactNumber" class="form-label required-field">SEX
+                                        </label>
+                                        <select class="form-select" id="gender" required readonly="">
+                                            <option value="" selected disabled>Choose ...</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="contactNumber" class="form-label required-field">
+                                            TS NO.
+                                        </label>
+                                        <input type="number" class="form-control" id="tsNumber" required>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="dob" class="form-label required-field">Date Of Birth
+                                        </label>
+                                        <input type="date" class="form-control" id="dob" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="maritalStatus" class="form-label required-field">Marital Status
+                                        </label>
+                                        <select class="form-select" id="maritalStatus" required>
+                                            <option value="" selected disabled>Choose ...</option>
+                                            <option value="Single">Single</option>
+                                            <option value="Married">Married</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="dofa" class="form-label required-field">
+                                            Date Of First Appointment
+                                        </label>
+                                        <input type="date" class="form-control" id="dofa" required>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="highestQualification" class="form-label required-field">highest
+                                            Qualification (professional)
+                                        </label>
+                                        <select class="form-select" id="highestQualification" required>
+                                            <option value="" selected disabled>Choose ...</option>
+                                            <option value="Masters Degree">Masters Degree</option>
+                                            <option value="Bachelors Degree">Bachelors Degree</option>
+                                            <option value="Diploma">Diploma</option>
+                                            <option value="Certificate">Certificate</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="currentAppointment" class="form-label required-field">Current
+                                            Appointment
+                                        </label>
+                                        <select class="form-select" id="currentAppointment" required>
+                                            <option value="" selected disabled>Choose ...</option>
+                                            <option value="HOD">Head Of Department</option>
+                                            <option value="Senior Teacher">Senior Teacher</option>
+                                            <option value="class Teacher">class Teacher</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="additionalResponsibility"
+                                            class="form-label required-field">additional Responsibility
+                                        </label>
+                                        <textarea class="form-control" id="additionalResponsibility" rows="3"
+                                            required></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="lastVisitDate" class="form-label required-field">Date Last
+                                            Monitored</label>
+                                        <input type="date" class="form-control" id="lastVisitDate" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="visitDate" class="form-label required-field">Date Of
+                                            Monitoring</label>
+                                        <input type="date" class="form-control" id="visitDate" required readonly>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-end mt-4">
+                                    <button type="button" class="btn btn-primary next-tab-btn"
+                                        data-next-tab="teaching-tab">
+                                        Next <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Teaching Assessment Tab -->
+                            <div class="tab-pane fade" id="teaching" role="tabpanel">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="classTaught" class="form-label required-field">Class Taught</label>
+                                        <input type="text" class="form-control" id="classTaught" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="grade" class="form-label required-field">Grade</label>
+                                        <input type="text" class="form-control" id="grade" required>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="enrollmentGirls" class="form-label required-field">Girls</label>
+                                        <input type="number" class="form-control" id="enrollmentGirls" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="enrollmentBoys" class="form-label required-field">Boys</label>
+                                        <input type="number" class="form-control" id="enrollmentBoys" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="totalEnrollment" class="form-label required-field">Total
+                                            Enrollment</label>
+                                        <input type="text" class="form-control" id="totalEnrollment" required readonly>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="subject" class="form-label required-field">subject</label>
+                                        <input type="text" class="form-control" id="subject" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="topic" class="form-label required-field">Topic</label>
+                                        <input type="text" class="form-control" id="topic" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="totalEnrollment" class="form-label required-field">lesson
+                                            Objectives</label>
+                                        <textarea class="form-control" name="lessonObjectives" id="lessonObjectives"
+                                            rows="3" required></textarea>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary prev-tab-btn"
+                                        data-prev-tab="school-tab">
+                                        <i class="bi bi-arrow-left"></i> Previous
+                                    </button>
+                                    <button type="button" class="btn btn-primary next-tab-btn"
+                                        data-next-tab="environment-tab">
+                                        Next <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Environment Assessment Tab -->
+                            <div class="tab-pane fade" id="environment" role="tabpanel">
+                                <h5 class="mb-3">Personal Appearance</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="personalAppearance"
+                                            id="pa-excellent" value="5" required>
+                                        <label class="form-check-label" for="pa-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="personalAppearance"
+                                            id="pa-good" value="4">
+                                        <label class="form-check-label" for="pa-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="personalAppearance"
+                                            id="pa-average" value="3">
+                                        <label class="form-check-label" for="pa-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="personalAppearance"
+                                            id="pa-poor" value="2">
+                                        <label class="form-check-label" for="pa-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="personalAppearance"
+                                            id="pa-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="pa-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="paComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="paComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Punctuality</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="punctuality" id="p-excellent"
+                                            value="5" required>
+                                        <label class="form-check-label" for="p-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="punctuality" id="p-good"
+                                            value="4">
+                                        <label class="form-check-label" for="p-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="punctuality" id="p-average"
+                                            value="3">
+                                        <label class="form-check-label" for="p-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="punctuality" id="p-poor"
+                                            value="2">
+                                        <label class="form-check-label" for="p-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="punctuality"
+                                            id="p-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="p-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="pComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="pComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Teacher Preparedness</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="teacherPreparedness"
+                                            id="tp-excellent" value="5" required>
+                                        <label class="form-check-label" for="tp-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="teacherPreparedness"
+                                            id="tp-good" value="4">
+                                        <label class="form-check-label" for="tp-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="teacherPreparedness"
+                                            id="tp-average" value="3">
+                                        <label class="form-check-label" for="tp-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="teacherPreparedness"
+                                            id="tp-poor" value="2">
+                                        <label class="form-check-label" for="tp-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="teacherPreparedness"
+                                            id="tp-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="tp-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="tpComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="tpComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Lesson Introduction</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="lessonIntroduction"
+                                            id="li-excellent" value="5" required>
+                                        <label class="form-check-label" for="li-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="lessonIntroduction"
+                                            id="li-good" value="4">
+                                        <label class="form-check-label" for="li-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="lessonIntroduction"
+                                            id="li-average" value="3">
+                                        <label class="form-check-label" for="li-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="lessonIntroduction"
+                                            id="li-poor" value="2">
+                                        <label class="form-check-label" for="li-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="lessonIntroduction"
+                                            id="li-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="li-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="liComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="liComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Voice Projection/Sign Language/Gestures</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="voiceProjection"
+                                            id="vp-excellent" value="5" required>
+                                        <label class="form-check-label" for="vp-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="voiceProjection" id="vp-good"
+                                            value="4">
+                                        <label class="form-check-label" for="vp-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="voiceProjection"
+                                            id="vp-average" value="3">
+                                        <label class="form-check-label" for="vp-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="voiceProjection" id="vp-poor"
+                                            value="2">
+                                        <label class="form-check-label" for="vp-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="voiceProjection"
+                                            id="vp-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="vp-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="vpComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="vpComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Whole Class Activities</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="wholeClassActivities"
+                                            id="wca-excellent" value="5" required>
+                                        <label class="form-check-label" for="wca-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="wholeClassActivities"
+                                            id="wca-good" value="4">
+                                        <label class="form-check-label" for="wca-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="wholeClassActivities"
+                                            id="wca-average" value="3">
+                                        <label class="form-check-label" for="wca-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="wholeClassActivities"
+                                            id="wca-poor" value="2">
+                                        <label class="form-check-label" for="wca-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="wholeClassActivities"
+                                            id="wca-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="wca-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="wcaComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="wcaComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Group Activities</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="groupActivities"
+                                            id="ga-excellent" value="5" required>
+                                        <label class="form-check-label" for="ga-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="groupActivities" id="ga-good"
+                                            value="4">
+                                        <label class="form-check-label" for="ga-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="groupActivities"
+                                            id="ga-average" value="3">
+                                        <label class="form-check-label" for="ga-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="groupActivities" id="ga-poor"
+                                            value="2">
+                                        <label class="form-check-label" for="ga-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="groupActivities"
+                                            id="ga-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="ga-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="gaComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="gaComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Pupils Written Work</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="pupilsWrittenWork"
+                                            id="pww-excellent" value="5" required>
+                                        <label class="form-check-label" for="pww-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="pupilsWrittenWork"
+                                            id="pww-good" value="4">
+                                        <label class="form-check-label" for="pww-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="pupilsWrittenWork"
+                                            id="pww-average" value="3">
+                                        <label class="form-check-label" for="pww-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="pupilsWrittenWork"
+                                            id="pww-poor" value="2">
+                                        <label class="form-check-label" for="pww-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="pupilsWrittenWork"
+                                            id="pww-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="pww-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="pwwComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="pwwComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Knowledge of Subject Matter</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="knowledgeSubjectMatter"
+                                            id="ksm-excellent" value="5" required>
+                                        <label class="form-check-label" for="ksm-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="knowledgeSubjectMatter"
+                                            id="ksm-good" value="4">
+                                        <label class="form-check-label" for="ksm-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="knowledgeSubjectMatter"
+                                            id="ksm-average" value="3">
+                                        <label class="form-check-label" for="ksm-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="knowledgeSubjectMatter"
+                                            id="ksm-poor" value="2">
+                                        <label class="form-check-label" for="ksm-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="knowledgeSubjectMatter"
+                                            id="ksm-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="ksm-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="ksmComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="ksmComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Availability of Teaching/Learning Resources</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="availabilityResources"
+                                            id="ar-excellent" value="5" required>
+                                        <label class="form-check-label" for="ar-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="availabilityResources"
+                                            id="ar-good" value="4">
+                                        <label class="form-check-label" for="ar-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="availabilityResources"
+                                            id="ar-average" value="3">
+                                        <label class="form-check-label" for="ar-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="availabilityResources"
+                                            id="ar-poor" value="2">
+                                        <label class="form-check-label" for="ar-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="availabilityResources"
+                                            id="ar-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="ar-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="arComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="arComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Appropriateness of Teaching Materials</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="appropriatenessMaterials"
+                                            id="am-excellent" value="5" required>
+                                        <label class="form-check-label" for="am-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="appropriatenessMaterials"
+                                            id="am-good" value="4">
+                                        <label class="form-check-label" for="am-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="appropriatenessMaterials"
+                                            id="am-average" value="3">
+                                        <label class="form-check-label" for="am-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="appropriatenessMaterials"
+                                            id="am-poor" value="2">
+                                        <label class="form-check-label" for="am-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="appropriatenessMaterials"
+                                            id="am-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="am-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="amComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="amComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Knowledge of Handling SEN</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="knowledgeSEN"
+                                            id="sen-excellent" value="5" required>
+                                        <label class="form-check-label" for="sen-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="knowledgeSEN" id="sen-good"
+                                            value="4">
+                                        <label class="form-check-label" for="sen-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="knowledgeSEN"
+                                            id="sen-average" value="3">
+                                        <label class="form-check-label" for="sen-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="knowledgeSEN" id="sen-poor"
+                                            value="2">
+                                        <label class="form-check-label" for="sen-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="knowledgeSEN"
+                                            id="sen-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="sen-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="senComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="senComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Class Management</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="classManagement"
+                                            id="cm-excellent" value="5" required>
+                                        <label class="form-check-label" for="cm-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="classManagement" id="cm-good"
+                                            value="4">
+                                        <label class="form-check-label" for="cm-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="classManagement"
+                                            id="cm-average" value="3">
+                                        <label class="form-check-label" for="cm-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="classManagement" id="cm-poor"
+                                            value="2">
+                                        <label class="form-check-label" for="cm-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="classManagement"
+                                            id="cm-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="cm-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="cmComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="cmComments" rows="3"></textarea>
+                                </div> -->
+
+                                <h5 class="mb-3">Teacher Pupil Relationship</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="teacherPupilRelationship"
+                                            id="tpr-excellent" value="5" required>
+                                        <label class="form-check-label" for="tpr-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="teacherPupilRelationship"
+                                            id="tpr-good" value="4">
+                                        <label class="form-check-label" for="tpr-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="teacherPupilRelationship"
+                                            id="tpr-average" value="3">
+                                        <label class="form-check-label" for="tpr-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="teacherPupilRelationship"
+                                            id="tpr-poor" value="2">
+                                        <label class="form-check-label" for="tpr-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="teacherPupilRelationship"
+                                            id="tpr-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="tpr-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="tprComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="tprComments" rows="3"></textarea>
+                                </div> -->
+
+
+
+
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary prev-tab-btn"
+                                        data-prev-tab="teaching-tab">
+                                        <i class="bi bi-arrow-left"></i> Previous
+                                    </button>
+                                    <button type="button" class="btn btn-primary next-tab-btn"
+                                        data-next-tab="performance-tab">
+                                        Next <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Performance Data Tab -->
+                            <div class="tab-pane fade" id="performance" role="tabpanel">
+                                <h5 class="mb-3">Schemes of Work</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="schemesOfWork"
+                                            id="sow-excellent" value="5" required>
+                                        <label class="form-check-label" for="sow-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="schemesOfWork" id="sow-good"
+                                            value="4">
+                                        <label class="form-check-label" for="sow-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="schemesOfWork"
+                                            id="sow-average" value="3">
+                                        <label class="form-check-label" for="sow-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="schemesOfWork" id="sow-poor"
+                                            value="2">
+                                        <label class="form-check-label" for="sow-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="schemesOfWork"
+                                            id="sow-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="sow-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="sowComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="sowComments" rows="3"></textarea>
+                                </div> -->
+                                <div class="mb-3 file-upload">
+                                    <!-- <label for="sowUpload" class="form-label">Upload Document</label> -->
+                                    <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                    <p>Click to upload files</p>
+                                    <input class="d-none" type="file" id="sowUpload" accept=".pdf,.doc,.docx">
+                                </div>
+
+                                <h5 class="mb-3">Records of Work / Weekly Forecast</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="recordsOfWork"
+                                            id="row-excellent" value="5" required>
+                                        <label class="form-check-label" for="row-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="recordsOfWork" id="row-good"
+                                            value="4">
+                                        <label class="form-check-label" for="row-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="recordsOfWork"
+                                            id="row-average" value="3">
+                                        <label class="form-check-label" for="row-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="recordsOfWork" id="row-poor"
+                                            value="2">
+                                        <label class="form-check-label" for="row-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="recordsOfWork"
+                                            id="row-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="row-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="rowComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="rowComments" rows="3"></textarea>
+                                </div> -->
+                                <div class="mb-3 file-upload">
+                                    <!-- <label for="rowUpload" class="form-label">Upload Document</label> -->
+                                    <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                    <p>Click to upload files</p>
+                                    <input class="d-none" type="file" id="rowUpload" accept=".pdf,.doc,.docx">
+                                </div>
+
+                                <h5 class="mb-3">Individual Work Plan</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="individualWorkPlan"
+                                            id="iwp-excellent" value="5" required>
+                                        <label class="form-check-label" for="iwp-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="individualWorkPlan"
+                                            id="iwp-good" value="4">
+                                        <label class="form-check-label" for="iwp-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="individualWorkPlan"
+                                            id="iwp-average" value="3">
+                                        <label class="form-check-label" for="iwp-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="individualWorkPlan"
+                                            id="iwp-poor" value="2">
+                                        <label class="form-check-label" for="iwp-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="individualWorkPlan"
+                                            id="iwp-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="iwp-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="iwpComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="iwpComments" rows="3"></textarea>
+                                </div> -->
+                                <div class="mb-3 file-upload">
+                                    <!-- <label for="iwpUpload" class="form-label">Upload Document</label> -->
+                                    <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                    <p>Click to upload files</p>
+                                    <input class="d-none" type="file" id="iwpUpload" accept=".pdf,.doc,.docx">
+                                </div>
+
+                                <h5 class="mb-3">Lesson Plan</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="lessonPlan" id="lp-excellent"
+                                            value="5" required>
+                                        <label class="form-check-label" for="lp-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="lessonPlan" id="lp-good"
+                                            value="4">
+                                        <label class="form-check-label" for="lp-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="lessonPlan" id="lp-average"
+                                            value="3">
+                                        <label class="form-check-label" for="lp-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="lessonPlan" id="lp-poor"
+                                            value="2">
+                                        <label class="form-check-label" for="lp-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="lessonPlan"
+                                            id="lp-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="lp-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="lpComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="lpComments" rows="3"></textarea>
+                                </div> -->
+                                <div class="mb-3 file-upload">
+                                    <!-- <label for="lpUpload" class="form-label">Upload Document</label> -->
+                                    <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                    <p>Click to upload files</p>
+                                    <input class="d-none" type="file" id="lpUpload" accept=".pdf,.doc,.docx">
+                                </div>
+
+                                <h5 class="mb-3">Time Table</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="timeTable" id="tt-excellent"
+                                            value="5" required>
+                                        <label class="form-check-label" for="tt-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="timeTable" id="tt-good"
+                                            value="4">
+                                        <label class="form-check-label" for="tt-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="timeTable" id="tt-average"
+                                            value="3">
+                                        <label class="form-check-label" for="tt-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="timeTable" id="tt-poor"
+                                            value="2">
+                                        <label class="form-check-label" for="tt-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="timeTable"
+                                            id="tt-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="tt-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="ttComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="ttComments" rows="3"></textarea>
+                                </div> -->
+                                <div class="mb-3 file-upload">
+                                    <!-- <label for="ttUpload" class="form-label">Upload Document</label> -->
+                                    <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                    <p>Click to upload files</p>
+                                    <input class="d-none" type="file" id="ttUpload" accept=".pdf,.doc,.docx,.xls,.xlsx">
+                                </div>
+
+                                <h5 class="mb-3">Pupils Assessment Records</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="pupilsAssessmentRecords"
+                                            id="par-excellent" value="5" required>
+                                        <label class="form-check-label" for="par-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="pupilsAssessmentRecords"
+                                            id="par-good" value="4">
+                                        <label class="form-check-label" for="par-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="pupilsAssessmentRecords"
+                                            id="par-average" value="3">
+                                        <label class="form-check-label" for="par-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="pupilsAssessmentRecords"
+                                            id="par-poor" value="2">
+                                        <label class="form-check-label" for="par-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="pupilsAssessmentRecords"
+                                            id="par-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="par-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="parComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="parComments" rows="3"></textarea>
+                                </div> -->
+                                <div class="mb-3 file-upload">
+                                    <!-- <label for="parUpload" class="form-label">Upload Document</label> -->
+                                    <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                    <p>Click to upload files</p>
+                                    <input class="d-none" type="file" id="parUpload"
+                                        accept=".pdf,.doc,.docx,.xls,.xlsx">
+                                </div>
+
+                                <h5 class="mb-3">Class Register</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="classRegister"
+                                            id="cr-excellent" value="5" required>
+                                        <label class="form-check-label" for="cr-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="classRegister" id="cr-good"
+                                            value="4">
+                                        <label class="form-check-label" for="cr-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="classRegister"
+                                            id="cr-average" value="3">
+                                        <label class="form-check-label" for="cr-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="classRegister" id="cr-poor"
+                                            value="2">
+                                        <label class="form-check-label" for="cr-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="classRegister"
+                                            id="cr-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="cr-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="crComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="crComments" rows="3"></textarea>
+                                </div> -->
+                                <div class="mb-3 file-upload">
+                                    <!-- <label for="crUpload" class="form-label">Upload Document</label> -->
+                                    <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                    <p>Click to upload files</p>
+                                    <input class="d-none" type="file" id="crUpload" accept=".pdf,.doc,.docx,.xls,.xlsx">
+                                </div>
+
+                                <h5 class="mb-3">Individual Set Goals</h5>
+                                <div class="rating-options">
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="individualSetGoals"
+                                            id="isg-excellent" value="5" required>
+                                        <label class="form-check-label" for="isg-excellent">Excellent</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="individualSetGoals"
+                                            id="isg-good" value="4">
+                                        <label class="form-check-label" for="isg-good">Good</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="individualSetGoals"
+                                            id="isg-average" value="3">
+                                        <label class="form-check-label" for="isg-average">Average</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="individualSetGoals"
+                                            id="isg-poor" value="2">
+                                        <label class="form-check-label" for="isg-poor">Poor</label>
+                                    </div>
+                                    <div class="form-check rating-option">
+                                        <input class="form-check-input" type="radio" name="individualSetGoals"
+                                            id="isg-unsatisfactory" value="1">
+                                        <label class="form-check-label" for="isg-unsatisfactory">Unsatisfactory</label>
+                                    </div>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="isgComments" class="form-label">Comments</label>
+                                    <textarea class="form-control" id="isgComments" rows="3"></textarea>
+                                </div> -->
+                                <div class="mb-3 file-upload">
+                                    <!-- <label for="isgUpload" class="form-label">Upload Document</label> -->
+                                    <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                    <p>Click to upload files</p>
+                                    <input class="d-none" type="file" id="isgUpload" accept=".pdf,.doc,.docx">
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary prev-tab-btn"
+                                        data-prev-tab="environment-tab">
+                                        <i class="bi bi-arrow-left"></i> Previous
+                                    </button>
+                                    <button type="button" class="btn btn-primary next-tab-btn"
+                                        data-next-tab="summary-tab">
+                                        Next <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Summary Tab -->
+                            <div class="tab-pane fade" id="summary" role="tabpanel">
+                                <div class="mb-3">
+                                    <label for="strengths" class="form-label required-field">Strengths Observed</label>
+                                    <textarea class="form-control" id="strengths" rows="3" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="weaknesses" class="form-label required-field">Weaknesses
+                                        Observed</label>
+                                    <textarea class="form-control" id="weaknesses" rows="3" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="recommendations"
+                                        class="form-label required-field">Recommendations</label>
+                                    <textarea class="form-control" id="recommendations" rows="3" required></textarea>
+                                </div>
+                                <!-- <div class="mb-3">
+                                    <label for="followupDate" class="form-label required-field">Follow-up Date</label>
+                                    <input type="date" class="form-control" id="followupDate" required>
+                                </div> -->
+
+                                <!-- <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="officerName" class="form-label required-field">Name Of Monitoring
+                                            Officer</label>
+                                        <input type="number" class="form-control" id="officerId" value="<%= user.user_id %>" hidden readonly required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="monitorPosition" class="form-label required-field">Position Of
+                                            Monitor</label>
+                                        <input type="text" class="form-control" id="monitorPosition" required>
+                                    </div>
+                                </div> -->
+
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <div class="signature-pad-container">
+                                            <label class="form-label required-field">Monitoring Officer
+                                                Signature</label>
+                                            <canvas id="officerSignature" class="signature-pad"></canvas>
+                                            <div class="signature-actions">
+                                                <button type="button" id="clearOfficerSig"
+                                                    class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-eraser"></i> Clear
+                                                </button>
+                                                <button type="button" id="saveOfficerSig"
+                                                    class="btn btn-sm btn-outline-success">
+                                                    <i class="bi bi-check-circle"></i> Save
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="signature-pad-container">
+                                            <label class="form-label required-field">Teacher Signature</label>
+                                            <canvas id="schoolSignature" class="signature-pad"></canvas>
+                                            <div class="signature-actions">
+                                                <button type="button" id="clearSchoolSig"
+                                                    class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-eraser"></i> Clear
+                                                </button>
+                                                <button type="button" id="saveSchoolSig"
+                                                    class="btn btn-sm btn-outline-success">
+                                                    <i class="bi bi-check-circle"></i> Save
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary prev-tab-btn"
+                                        data-prev-tab="performance-tab">
+                                        <i class="bi bi-arrow-left"></i> Previous
+                                    </button>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="bi bi-check-circle"></i> Submit Report
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- Intervention Plans View -->
+            <div class="card fade-in hidden" id="intervention-view">
+                <div class="card-header">
+                    <h3 class="mb-0"><i class="bi bi-clipboard2-heart"></i> Intervention Plans</h3>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <!-- Table -->
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle table-striped" id="plansTable">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Teacher</th>
+                                        <th>School</th>
+                                        <th>Focus Area</th>
+                                        <th>Notes</th>
+                                        <th>Date</th>
+                                        <th>time</th>
+                                        <th>Assigned Monitor</th>
+                                        <th>Date Created</th>
+                                        <th>Status</th>
+                                        <th colspan="2" class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic content will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container py-5 hidden" id="intervention-content-view">
+                <div id="intervention-content"></div>
+            </div>
+
+            <!-- Modal for Intervention Plan -->
+            <div class="modal fade" id="planModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-primary text-white">
+                            <h5 class="modal-title" id="planModalTitle">Create Intervention Plan</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body" id="planModalBody">
+                            <!-- Form will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- reports view -->
+            <div class="card fade-in hidden" id="reports-view">
+                <div class="card-header">
+                    <h3 class="mb-0">
+                        <i class="bi bi-clipboard2-heart"></i> Teacher reports
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Teacher</th>
+                                    <th>Monitor</th>
+                                    <th>School</th>
+                                    <th>Monitoring Date</th>
+                                    <th>Score</th>
+                                    <th>Comment</th>
+                                    <th>Status</th>
+                                    <th>Resolution</th>
+                                    <th colspan="3" id="action-btn">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic content will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- reports view -->
+            <div class="card fade-in hidden" id="intervention-reports-view">
+                <div class="card-header">
+                    <h3 class="mb-0">
+                        <i class="bi bi-clipboard2-heart"></i>Intervention Monitoring Reports
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Report ID</th>
+                                    <th>School Name</th>
+                                    <th>Teacher Name</th>
+                                    <th>Initial Monitor</th>
+                                    <th>Follow-Up Monitor</th>
+                                    <th>Round</th>
+                                    <th>Date</th>
+                                    <th>Evaluation Score</th>
+                                    <th>Reviewer Comment</th>
+                                    <th>Current Status</th>
+                                    <th>Resolution</th>
+                                    <th colspan="3" id="action-btn">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic content will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- monitoring documents Modal -->
+            <div class="modal fade" id="documentsModal" tabindex="-1" aria-labelledby="documentsModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content shadow-lg rounded-3">
+                        <!-- Modal Header -->
+                        <div class="modal-header bg-primary text-white">
+                            <h5 class="modal-title fw-bold" id="documentsModalLabel">Monitoring Documents</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+
+                        <!-- Modal Body -->
+                        <div class="modal-body p-4">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-hover align-middle mb-0">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col" class="ps-3">File Type</th>
+                                                    <!-- <th scope="col">File Name</th> -->
+                                                    <th scope="col" class="text-center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="fileTable">
+                                                <!-- Rows dynamically inserted by JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modal Footer -->
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- intervention monitoring documents Modal -->
+            <div class="modal fade" id="interventionDocumentsModal" tabindex="-1"
+                aria-labelledby="interventionDocumentsLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content shadow-lg rounded-3">
+                        <!-- Modal Header -->
+                        <div class="modal-header bg-primary text-white">
+                            <h5 class="modal-title fw-bold" id="interventionDocumentsLabel">Intervention Monitoring
+                                Documents</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+
+                        <!-- Modal Body -->
+                        <div class="modal-body p-4">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-hover align-middle mb-0">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col" class="ps-3">File Type</th>
+                                                    <!-- <th scope="col">File Name</th> -->
+                                                    <th scope="col" class="text-center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="intervetionFileTable">
+                                                <!-- Rows dynamically inserted by JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modal Footer -->
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- scheduled monitoring Modal -->
+            <div class="modal fade" id="scheduledMonitoringModal" tabindex="-1"
+                aria-labelledby="scheduledMonitoringModalModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="scheduledMonitoringModalModalLabel">Monitoring Schedule Details
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <!-- Content will be injected dynamically -->
+                            <div id="monitoring-schedule-content">
+                                <p class="text-center text-muted">Loading...</p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reschedule Modal -->
+            <div class="modal fade" id="rescheduleModal" tabindex="-1" aria-labelledby="rescheduleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <form id="rescheduleForm">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="rescheduleModalLabel">
+                                    <i class="fa fa-calendar-alt me-2"></i> Reschedule Monitoring
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+
+                            <div class="modal-body">
+                                <input type="hidden" id="rescheduleScheduleId">
+
+                                <div class="mb-3">
+                                    <label for="newDate" class="form-label">New Date</label>
+                                    <input type="date" class="form-control" id="newDate" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="newTime" class="form-label">New Time</label>
+                                    <input type="time" class="form-control" id="newTime" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="rescheduleNote" class="form-label">Reason / Note (optional)</label>
+                                    <textarea id="rescheduleNote" class="form-control" rows="2"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa fa-save me-1"></i> Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                    <form class="modal-content" id="cancelForm">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Cancel Schedule</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="cancelScheduleId">
+                            <div class="mb-3">
+                                <label for="cancelReason" class="form-label">Reason (optional)</label>
+                                <textarea id="cancelReason" class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-danger">Confirm Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- monitor Assignment view -->
+            <div class="modal fade" id="monitorModal" tabindex="-1" aria-labelledby="monitorModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form id="monitorModalForm">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="monitorModalLabel">Assign Monitor</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+
+                            <div class="modal-body">
+                                <!-- Plan ID (readonly) -->
+                                <div class="mb-3">
+                                    <label for="modalPlanId" class="form-label">Schedule Number</label>
+                                    <input type="text" class="form-control" id="modalPlanId" name="report_id" readonly>
+                                </div>
+
+                                <!-- Assigned To (dynamic select) -->
+                                <div class="mb-3">
+                                    <label for="modalAssignedTo" class="form-label">Assign To</label>
+                                    <select id="modalAssignedTo" name="monitor_id" class="form-select" required>
+                                        <!-- <option value="">-- Select Monitor --</option> -->
+                                    </select>
+                                </div>
+
+                                <!-- Target Completion Date -->
+                                <div class="mb-3">
+                                    <label for="modalCompletionDate" class="form-label">Target Completion Date</label>
+                                    <input type="date" class="form-control" id="modalCompletionDate"
+                                        name="target_completion_date" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="modalCompletionTime" class="form-label">Target Completion Time</label>
+                                    <input type="time" class="form-control" id="modalCompletionTime"
+                                        name="target_completion_time" required>
+                                </div>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="submit" class="btn btn-primary">Save Assignment</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignment Modal -->
+            <div class="modal fade" id="assignmentModal" tabindex="-1" aria-labelledby="assignmentModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-lg"> <!-- modal-lg makes it wider -->
+                    <div class="modal-content shadow-lg rounded-3 border-0">
+                        <form id="assignmentModalForm" class="needs-validation">
+
+                            <!-- Header -->
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title fw-bold" id="assignmentModalLabel">
+                                    <i class="bi bi-journal-check me-2"></i> Schedule Monitoring
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+
+                            <!-- Body -->
+                            <div class="modal-body">
+                                <div class="row g-3"><!-- g-3 adds spacing between fields -->
+
+                                    <!-- Assignment Type -->
+                                    <div class="col-md-6">
+                                        <label for="modalAssignmentType" class="form-label">Assignment Type</label>
+                                        <select id="modalAssignmentType" name="assignment_type" class="form-select"
+                                            required>
+                                            <!-- dynamica content here -->
+                                        </select>
+                                    </div>
+
+                                    <!-- Plan ID -->
+                                    <!-- <div class="col-md-6">
+                                        <label for="modalReportId" class="form-label">Monitoring Report Number</label>
+                                        <span id="msg"></span>
+                                        <input type="number" class="form-control" id="modalReportId" name="report_id">
+                                    </div> -->
+
+                                    <!-- School -->
+                                    <div class="col-md-6">
+                                        <label for="zone_id" class="form-label">Zone</label>
+                                        <select id="zone_id" name="zone_id" class="form-select" required>
+
+                                        </select>
+                                    </div>
+
+                                    <!-- School -->
+                                    <div class="col-md-6">
+                                        <label for="modalSchoolId" class="form-label">School</label>
+                                        <select id="school_id" name="school_id" class="form-select" required>
+
+                                        </select>
+                                    </div>
+
+                                    <!-- Teacher -->
+                                    <div class="col-md-6">
+                                        <label for="modalTeacherId" class="form-label">Teacher</label>
+                                        <select id="teacher_id" name="teacher_id" class="form-select">
+
+                                        </select>
+                                    </div>
+
+                                    <!-- Monitor -->
+                                    <div class="col-md-6">
+                                        <label for="modalMonitor" class="form-label">Monitor</label>
+                                        <select id="monitor" name="monitor" class="form-select" required>
+                                            <option value="">Select Monitor</option>
+                                        </select>
+                                    </div>
+                                    <!-- Date -->
+                                    <div class="col-md-6">
+                                        <label for="modalCompletionDate" class="form-label">Date</label>
+                                        <input type="date" class="form-control" id="modalCompletionDate"
+                                            name="target_completion_date" required>
+                                    </div>
+
+                                    <!-- Time -->
+                                    <div class="col-md-6">
+                                        <label for="modalCompletionTime" class="form-label">Time</label>
+                                        <input type="time" class="form-control" id="modalCompletionTime"
+                                            name="target_completion_time" required>
+                                    </div>
+
+                                    <!-- Focus Area -->
+                                    <div class="col-md-12">
+                                        <label for="modalFocusArea" class="form-label">Focus Area</label>
+                                        <textarea class="form-control" id="modalFocusArea" name="focus_area" rows="3"
+                                            required></textarea>
+                                    </div>
+                                    <!-- notes Area -->
+                                    <div class="col-md-12">
+                                        <label for="modalNotes" class="form-label">Notes</label>
+                                        <textarea class="form-control" id="notes" name="notes" rows="3"
+                                            required></textarea>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Footer -->
+                            <div class="modal-footer">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-save me-1"></i> Save
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                    <i class="bi bi-x-circle me-1"></i> Close
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Comment Modal -->
+            <div class="modal fade" id="commentModal" tabindex="-1" aria-labelledby="commentModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="commentModalLabel">Comments</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body" id="commentModalBody">
+                            <!-- Comments will be inserted here -->
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-light py-4 mt-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><i class="bi bi-info-circle"></i> Teacher Performance Monitoring System</h5>
+                        <p class="text-muted">A comprehensive solution for tracking and improving teacher performance.
+                        </p>
+                    </div>
+                    <div class="col-md-3">
+                        <h5>Quick Links</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="text-decoration-none"><i class="bi bi-chevron-right"></i>
+                                    Documentation</a></li>
+                            <li><a href="#" class="text-decoration-none"><i class="bi bi-chevron-right"></i> Support</a>
+                            </li>
+                            <li><a href="#" class="text-decoration-none"><i class="bi bi-chevron-right"></i> Privacy
+                                    Policy</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3">
+                        <h5>Contact</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-envelope"></i> support@edutrack.gov</li>
+                            <li><i class="bi bi-telephone"></i> +2 (260) 123-4567</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr>
+                <div class="text-center text-muted">
+                    <small>&copy; <span id="monitorind-dashboard-date"></span> Education Monitoring System. All rights
+                        reserved.</small>
+                </div>
+            </div>
+        </footer>
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+    <!-- FullCalendar -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="/scripts/schoolAdminMonitoring.js"></script>
+    <script src="/scripts/generalMonitoringScripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+
+</html>

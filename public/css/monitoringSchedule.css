@@ -1,0 +1,106 @@
+body {
+    background: #f8f9fa;
+}
+
+/* Card styling */
+.card {
+    margin-bottom: 1.5rem;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+
+.new-schedule-btn {
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: all 0.25s ease;
+}
+
+.new-schedule-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.new-schedule-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+}
+
+
+
+/* Schedule item inside card */
+.schedule-item {
+    border-bottom: 1px solid #eee;
+    padding: 0.5rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.schedule-item:last-child {
+    border-bottom: none;
+}
+
+.schedule-item > div:first-child {
+    flex: 1 1 auto;
+}
+
+/* Status badge inside card */
+.schedule-item .badge {
+    font-size: 0.75rem;
+    padding: 0.35em 0.5em;
+}
+
+/* Buttons group responsiveness */
+.schedule-item .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+}
+
+/* Header styling */
+.status-header {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .schedule-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .schedule-item .btn-group {
+        width: 100%;
+    }
+
+    .schedule-item .btn-group .btn {
+        flex: 1 1 45%;
+        min-width: 45%;
+    }
+}
+
+@media (max-width: 576px) {
+    .schedule-item .badge {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 375px) {
+    .schedule-item .btn-group .btn {
+        flex: 1 1 100%;
+        min-width: 100%;
+    }
+}

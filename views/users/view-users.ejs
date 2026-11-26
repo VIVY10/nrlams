@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/css/view-users.css">
+  <title>Admin — Users (Province → District → Zone → School)</title>
+</head>
+
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h2 class="page-title" id="user-role">
+        <%= userRole %>
+      </h2>
+      <div class="topbar-actions">
+        <button id="exportBtn">Export CSV</button>
+        <button id="addUserBtn" class="ghost" hidden>Add user</button>
+      </div>
+    </div>
+    <div class="card layout">
+      <aside class="sidebar" id="filter-card">
+        <div class="card filter-card">
+          <h4>Filters</h4>
+          <div class="field">
+            <label>Province</label><br>
+            <select id="provinceSelect">
+              <option value="">All provinces</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>District</label><br>
+            <select id="districtSelect" disabled>
+              <option value="">All districts</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Zone</label><br>
+            <select id="zoneSelect" disabled>
+              <option value="">All zones</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>School</label><br>
+            <select id="schoolSelect" disabled>
+              <option value="">All schools</option>
+            </select>
+          </div>
+
+          <hr class="divider">
+          <div class="muted">Quick role</div>
+          <div class="role-quick">
+            <select id="roleQuick">
+              <option value="">All roles</option>
+            </select>
+          </div>
+          <div class="clear-filter-wrapper">
+            <button id="clearFilters" class="ghost">Clear filters</button>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="card table-card">
+          <div class="table-topbar">
+            <input id="searchInput" type="text" placeholder="Search by name or email..." />
+            <select id="roleFilter">
+              <option value="">All roles</option>
+            </select>
+            <div class="table-actions">
+              <button id="batchDeactivate" class="danger">Deactivate</button>
+              <button id="batchActivate">Activate</button>
+            </div>
+          </div>
+
+          <div class="chips" id="appliedChips" aria-live="polite"></div>
+
+          <div class="table-wrapper">
+            <table aria-describedby="user-table">
+              <thead>
+                <tr>
+                  <th class="col-small"><input id="selectAll" type="checkbox"></th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Province / District / Zone / School</th>
+                  <th>Status</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pager">
+            <div class="muted">Rows per page:</div>
+            <select id="rowsPerPage">
+              <option>5</option>
+              <option selected>8</option>
+              <option>15</option>
+            </select>
+            <div class="pager-gap"></div>
+            <button id="prevPage" class="ghost">◀ Prev</button>
+            <div class="muted" id="pageInfo">Page 1</div>
+            <button id="nextPage" class="ghost">Next ▶</button>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="/scripts/view-users.js"></script>
+</body>
+
+</html>

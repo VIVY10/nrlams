@@ -1,0 +1,102 @@
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2c3e50;
+      --success-color: #27ae60;
+      --light-bg: #f8f9fa;
+    }
+
+    body {
+      background-color: var(--light-bg);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-container {
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .form-header {
+      background-color: var(--secondary-color);
+      color: white;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-section {
+      padding: 1.5rem;
+      background-color: white;
+    }
+
+    .form-footer {
+      background-color: #f8f9fa;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #eee;
+      text-align: right;
+    }
+
+    .progress-indicator {
+      height: 5px;
+      background: linear-gradient(90deg, var(--success-color) 85%, #eee 85%);
+      margin-bottom: 2rem;
+    }
+
+    .file-upload-container {
+      border: 2px dashed #ddd;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      transition: all 0.3s;
+    }
+
+    .file-upload-container:hover {
+      border-color: var(--primary-color);
+    }
+
+    .file-upload-container.dragover {
+      border-color: var(--success-color);
+      background-color: rgba(39, 174, 96, 0.05);
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--secondary-color);
+    }
+
+    .required-field::after {
+      content: " *";
+      color: #e74c3c;
+    }
+
+    .btn-submit {
+      background-color: var(--success-color);
+      border-color: var(--success-color);
+      padding: 0.5rem 2rem;
+      font-weight: 600;
+    }
+
+    .btn-submit:hover {
+      background-color: #219653;
+      border-color: #219653;
+    }
+
+    .score-indicator {
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(to right, #e74c3c, #f39c12, #27ae60);
+      border-radius: 5px;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .form-container {
+        border-radius: 0;
+      }
+    }
+
+    .im-logo {
+        height: 100px
+    }

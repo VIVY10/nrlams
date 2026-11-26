@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        .header { color: #2c3e50; }
+        .important { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2 class="header">Assignment Reminder</h2>
+    <p>Dear <%= recipientName %>,</p>
+    
+    <p>This is a reminder about your pending assignment for <strong><%= schoolName %></strong>.</p>
+    
+    <% if (daysRemaining === 'OVERDUE') { %>
+        <p class="important">⚠️ This assignment is OVERDUE!</p>
+    <% } else { %>
+        <p>You have <span class="important"><%= daysRemaining %></span> day(s) remaining.</p>
+    <% } %>
+    
+    <p>Due Date: <%= dueDate %></p>
+    <p>Assignment ID: <%= assignmentId %></p>
+    
+    <p>Please complete this assignment at your earliest convenience.</p>
+    
+    <p>Best regards,<br>Your Education Team</p>
+</body>
+</html>

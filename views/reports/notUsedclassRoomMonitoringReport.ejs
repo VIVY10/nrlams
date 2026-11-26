@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Monitoring Instrument</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #16a085;
+            --light-gray: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .form-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-header {
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+        }
+        
+        .progress-bar {
+            background-color: var(--accent-color);
+            transition: width 0.5s ease;
+        }
+        
+        .step-indicators {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background-color: #ced4da;
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--accent-color);
+        }
+        
+        .step.completed .step-number {
+            background-color: var(--primary-color);
+        }
+        
+        .step-label {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+        
+        /* Form Steps */
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .example-text {
+            font-size: 0.8rem;
+            color: #6c757d;
+            font-style: italic;
+            margin-top: -5px;
+            margin-bottom: 10px;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 6px;
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .btn-next {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+        }
+        
+        .btn-next:hover {
+            background-color: #138a72;
+            transform: translateY(-2px);
+        }
+        
+        .btn-prev {
+            background-color: var(--light-gray);
+            color: var(--secondary-color);
+            border: 1px solid #ced4da;
+        }
+        
+        .btn-prev:hover {
+            background-color: #e9ecef;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+        
+        .btn-submit:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        
+        .form-col {
+            flex: 0 0 33.333%;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+        
+        @media (max-width: 992px) {
+            .form-col {
+                flex: 0 0 50%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 20px;
+                margin: 15px;
+            }
+            
+            .form-col {
+                flex: 0 0 100%;
+            }
+            
+            .step-label {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .form-container {
+                padding: 15px;
+            }
+            
+            .section-title {
+                font-size: 1.2rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h1 class="form-header">Comprehensive Lesson Plan</h1>
+            
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar" role="progressbar" style="width: 25%;"></div>
+                </div>
+                <div class="step-indicators">
+                    <div class="step active" id="step1Indicator">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Basic Info</div>
+                    </div>
+                    <div class="step" id="step2Indicator">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Lesson Details</div>
+                    </div>
+                    <div class="step" id="step3Indicator">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Objectives</div>
+                    </div>
+                    <div class="step" id="step4Indicator">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Review</div>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="lessonPlanForm">
+                <!-- Step 1: Basic Information -->
+                <div class="form-step active" id="step1">
+                    <h3 class="section-title">Basic Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="subject" class="form-label">Subject</label>
+                            <p class="example-text">e.g., Integrated Science</p>
+                            <input type="text" class="form-control" id="subject" placeholder="Enter subject name" required>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="gradeLevel" class="form-label">Grade Level</label>
+                            <p class="example-text">e.g., Grade 9</p>
+                            <select class="form-select" id="gradeLevel" required>
+                                <option value="" selected disabled>Select grade level</option>
+                                <option>Grade 8</option>
+                                <option>Grade 9</option>
+                                <option>Grade 10</option>
+                                <option>Grade 11</option>
+                                <option>Grade 12</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="strand" class="form-label">Strand</label>
+                            <p class="example-text">e.g., Physical Science</p>
+                            <input type="text" class="form-control" id="strand" placeholder="Enter strand" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="topic" class="form-label">Main Topic</label>
+                            <p class="example-text">e.g., Matter and Its States</p>
+                            <input type="text" class="form-control" id="topic" placeholder="Enter main topic" required>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="subTopic" class="form-label">Sub-Topic</label>
+                            <p class="example-text">e.g., Changes in States</p>
+                            <input type="text" class="form-control" id="subTopic" placeholder="Enter sub-topic" required>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="mainConcept" class="form-label">Key Concept</label>
+                            <p class="example-text">e.g., Physical Changes</p>
+                            <input type="text" class="form-control" id="mainConcept" placeholder="Enter key concept" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="duration" class="form-label">Duration</label>
+                            <p class="example-text">e.g., 1 week</p>
+                            <select class="form-select" id="duration" required>
+                                <option value="" selected disabled>Select duration</option>
+                                <option>1 week</option>
+                                <option>2 weeks</option>
+                                <option>3 weeks</option>
+                                <option>1 month</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="startDate" class="form-label">Start Date</label>
+                            <input type="date" class="form-control" id="startDate" required>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="endDate" class="form-label">End Date</label>
+                            <input type="date" class="form-control" id="endDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="classSize" class="form-label">Class Size</label>
+                            <p class="example-text">e.g., 30 students</p>
+                            <input type="number" class="form-control" id="classSize" placeholder="Enter number of students" required>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="teacherName" class="form-label">Teacher Name</label>
+                            <input type="text" class="form-control" id="teacherName" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="schoolName" class="form-label">School Name</label>
+                            <input type="text" class="form-control" id="schoolName" placeholder="Enter school name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="term" class="form-label">Academic Term</label>
+                            <select class="form-select" id="term" required>
+                                <option value="" selected disabled>Select term</option>
+                                <option>1st Term</option>
+                                <option>2nd Term</option>
+                                <option>3rd Term</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="weekNumber" class="form-label">Week Number</label>
+                            <input type="number" class="form-control" id="weekNumber" placeholder="Enter week number" required>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="lessonNumber" class="form-label">Lesson Number</label>
+                            <input type="number" class="form-control" id="lessonNumber" placeholder="Enter lesson number" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="subConcepts" class="form-label">Sub-Concepts</label>
+                            <p class="example-text">e.g., Melting, Freezing, Evaporation</p>
+                            <textarea class="form-control" id="subConcepts" rows="2" placeholder="Enter sub-concepts" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="priorKnowledge" class="form-label">Prior Knowledge</label>
+                            <p class="example-text">What students should already know</p>
+                            <textarea class="form-control" id="priorKnowledge" rows="2" placeholder="Enter prior knowledge" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="keywords" class="form-label">Key Vocabulary</label>
+                            <p class="example-text">Important terms for this lesson</p>
+                            <textarea class="form-control" id="keywords" rows="2" placeholder="Enter key vocabulary" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-prev" disabled>
+                            <i class="fas fa-arrow-left me-2"></i>Previous
+                        </button>
+                        <button type="button" class="btn btn-next" onclick="nextStep(1, 2)">
+                            Next<i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Lesson Details -->
+                <div class="form-step" id="step2">
+                    <h3 class="section-title">Lesson Details</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="learningObjectives" class="form-label">Learning Objectives</label>
+                            <p class="example-text">What students will learn</p>
+                            <textarea class="form-control" id="learningObjectives" rows="3" placeholder="Enter learning objectives" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="successCriteria" class="form-label">Success Criteria</label>
+                            <p class="example-text">How students will demonstrate learning</p>
+                            <textarea class="form-control" id="successCriteria" rows="3" placeholder="Enter success criteria" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="essentialQuestion" class="form-label">Essential Question</label>
+                            <p class="example-text">The big question for the lesson</p>
+                            <textarea class="form-control" id="essentialQuestion" rows="3" placeholder="Enter essential question" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="materials" class="form-label">Materials Needed</label>
+                            <p class="example-text">List all required materials</p>
+                            <textarea class="form-control" id="materials" rows="3" placeholder="Enter materials list" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="technology" class="form-label">Technology Integration</label>
+                            <p class="example-text">Apps, websites, or tools used</p>
+                            <textarea class="form-control" id="technology" rows="3" placeholder="Enter technology tools" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="differentiation" class="form-label">Differentiation Strategies</label>
+                            <p class="example-text">How you'll support all learners</p>
+                            <textarea class="form-control" id="differentiation" rows="3" placeholder="Enter differentiation strategies" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="warmupActivity" class="form-label">Warm-up Activity</label>
+                            <p class="example-text">How you'll start the lesson</p>
+                            <textarea class="form-control" id="warmupActivity" rows="3" placeholder="Enter warm-up activity" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="instructionalStrategies" class="form-label">Instructional Strategies</label>
+                            <p class="example-text">Teaching methods you'll use</p>
+                            <textarea class="form-control" id="instructionalStrategies" rows="3" placeholder="Enter instructional strategies" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="guidedPractice" class="form-label">Guided Practice</label>
+                            <p class="example-text">Activities with teacher support</p>
+                            <textarea class="form-control" id="guidedPractice" rows="3" placeholder="Enter guided practice" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="independentPractice" class="form-label">Independent Practice</label>
+                            <p class="example-text">Activities students do alone</p>
+                            <textarea class="form-control" id="independentPractice" rows="3" placeholder="Enter independent practice" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="assessmentMethods" class="form-label">Assessment Methods</label>
+                            <p class="example-text">How you'll evaluate learning</p>
+                            <textarea class="form-control" id="assessmentMethods" rows="3" placeholder="Enter assessment methods" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="closureActivity" class="form-label">Closure Activity</label>
+                            <p class="example-text">How you'll end the lesson</p>
+                            <textarea class="form-control" id="closureActivity" rows="3" placeholder="Enter closure activity" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="homework" class="form-label">Homework Assignment</label>
+                            <p class="example-text">Work to complete after class</p>
+                            <textarea class="form-control" id="homework" rows="3" placeholder="Enter homework assignment"></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="extensionActivities" class="form-label">Extension Activities</label>
+                            <p class="example-text">For students who finish early</p>
+                            <textarea class="form-control" id="extensionActivities" rows="3" placeholder="Enter extension activities"></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="crossCurricular" class="form-label">Cross-Curricular Links</label>
+                            <p class="example-text">Connections to other subjects</p>
+                            <textarea class="form-control" id="crossCurricular" rows="3" placeholder="Enter cross-curricular links"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-prev" onclick="prevStep(2, 1)">
+                            <i class="fas fa-arrow-left me-2"></i>Previous
+                        </button>
+                        <button type="button" class="btn btn-next" onclick="nextStep(2, 3)">
+                            Next<i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Objectives & Standards -->
+                <div class="form-step" id="step3">
+                    <h3 class="section-title">Objectives & Standards</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="standard1" class="form-label">Curriculum Standard 1</label>
+                            <p class="example-text">Primary standard addressed</p>
+                            <textarea class="form-control" id="standard1" rows="3" placeholder="Enter standard code and description" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="standard2" class="form-label">Curriculum Standard 2</label>
+                            <p class="example-text">Secondary standard addressed</p>
+                            <textarea class="form-control" id="standard2" rows="3" placeholder="Enter standard code and description"></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="standard3" class="form-label">Curriculum Standard 3</label>
+                            <p class="example-text">Additional standard addressed</p>
+                            <textarea class="form-control" id="standard3" rows="3" placeholder="Enter standard code and description"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="cognitiveDomain" class="form-label">Cognitive Domain</label>
+                            <p class="example-text">Bloom's taxonomy level</p>
+                            <select class="form-select" id="cognitiveDomain" required>
+                                <option value="" selected disabled>Select cognitive level</option>
+                                <option>Remembering</option>
+                                <option>Understanding</option>
+                                <option>Applying</option>
+                                <option>Analyzing</option>
+                                <option>Evaluating</option>
+                                <option>Creating</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="affectiveDomain" class="form-label">Affective Domain</label>
+                            <p class="example-text">Attitudinal outcomes</p>
+                            <select class="form-select" id="affectiveDomain">
+                                <option value="" selected disabled>Select affective level</option>
+                                <option>Receiving</option>
+                                <option>Responding</option>
+                                <option>Valuing</option>
+                                <option>Organization</option>
+                                <option>Characterization</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="psychomotorDomain" class="form-label">Psychomotor Domain</label>
+                            <p class="example-text">Skill-based outcomes</p>
+                            <select class="form-select" id="psychomotorDomain">
+                                <option value="" selected disabled>Select psychomotor level</option>
+                                <option>Perception</option>
+                                <option>Set</option>
+                                <option>Guided Response</option>
+                                <option>Mechanism</option>
+                                <option>Complex Overt Response</option>
+                                <option>Adaptation</option>
+                                <option>Origination</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="knowledgeObjective" class="form-label">Knowledge Objective</label>
+                            <p class="example-text">What students will know</p>
+                            <textarea class="form-control" id="knowledgeObjective" rows="3" placeholder="Enter knowledge objective" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="skillObjective" class="form-label">Skill Objective</label>
+                            <p class="example-text">What students will be able to do</p>
+                            <textarea class="form-control" id="skillObjective" rows="3" placeholder="Enter skill objective" required></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="attitudeObjective" class="form-label">Attitude Objective</label>
+                            <p class="example-text">How students will feel/think</p>
+                            <textarea class="form-control" id="attitudeObjective" rows="3" placeholder="Enter attitude objective"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="culturalRelevance" class="form-label">Cultural Relevance</label>
+                            <p class="example-text">Connections to diverse cultures</p>
+                            <textarea class="form-control" id="culturalRelevance" rows="3" placeholder="Enter cultural relevance"></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="realWorldConnection" class="form-label">Real-World Connection</label>
+                            <p class="example-text">How this applies outside school</p>
+                            <textarea class="form-control" id="realWorldConnection" rows="3" placeholder="Enter real-world connection"></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="careerConnection" class="form-label">Career Connection</label>
+                            <p class="example-text">Related careers or professions</p>
+                            <textarea class="form-control" id="careerConnection" rows="3" placeholder="Enter career connections"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label for="specialNeeds" class="form-label">Special Needs Considerations</label>
+                            <p class="example-text">Accommodations/modifications</p>
+                            <textarea class="form-control" id="specialNeeds" rows="3" placeholder="Enter special needs considerations"></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="giftedStrategies" class="form-label">Gifted Student Strategies</label>
+                            <p class="example-text">Enrichment activities</p>
+                            <textarea class="form-control" id="giftedStrategies" rows="3" placeholder="Enter gifted strategies"></textarea>
+                        </div>
+                        
+                        <div class="form-col">
+                            <label for="ellStrategies" class="form-label">ELL Strategies</label>
+                            <p class="example-text">Support for English learners</p>
+                            <textarea class="form-control" id="ellStrategies" rows="3" placeholder="Enter ELL strategies"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-prev" onclick="prevStep(3, 2)">
+                            <i class="fas fa-arrow-left me-2"></i>Previous
+                        </button>
+                        <button type="button" class="btn btn-next" onclick="nextStep(3, 4)">
+                            Next<i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Review -->
+                <div class="form-step" id="step4">
+                    <h3 class="section-title">Review Your Lesson Plan</h3>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>Please review all information before submitting your lesson plan.
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Basic Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <p><strong>Subject:</strong> <span id="reviewSubject"></span></p>
+                                    <p><strong>Grade Level:</strong> <span id="reviewGrade"></span></p>
+                                    <p><strong>Strand:</strong> <span id="reviewStrand"></span></p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p><strong>Topic:</strong> <span id="reviewTopic"></span></p>
+                                    <p><strong>Sub-Topic:</strong> <span id="reviewSubTopic"></span></p>
+                                    <p><strong>Key Concept:</strong> <span id="reviewConcept"></span></p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p><strong>Duration:</strong> <span id="reviewDuration"></span></p>
+                                    <p><strong>Dates:</strong> <span id="reviewDates"></span></p>
+                                    <p><strong>Class Size:</strong> <span id="reviewClassSize"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Lesson Details</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Learning Objectives</h6>
+                                    <p id="reviewObjectives"></p>
+                                    
+                                    <h6 class="mt-3">Success Criteria</h6>
+                                    <p id="reviewSuccessCriteria"></p>
+                                    
+                                    <h6 class="mt-3">Essential Question</h6>
+                                    <p id="reviewEssentialQuestion"></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Materials Needed</h6>
+                                    <p id="reviewMaterials"></p>
+                                    
+                                    <h6 class="mt-3">Assessment Methods</h6>
+                                    <p id="reviewAssessment"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Standards & Objectives</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Primary Standard</h6>
+                                    <p id="reviewStandard1"></p>
+                                    
+                                    <h6 class="mt-3">Knowledge Objective</h6>
+                                    <p id="reviewKnowledgeObj"></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Skill Objective</h6>
+                                    <p id="reviewSkillObj"></p>
+                                    
+                                    <h6 class="mt-3">Cognitive Domain</h6>
+                                    <p id="reviewCognitiveDomain"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="finalNotes" class="form-label">Additional Notes</label>
+                        <textarea class="form-control" id="finalNotes" rows="3" placeholder="Enter any final notes or comments"></textarea>
+                    </div>
+                    
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="confirmInfo" required>
+                        <label class="form-check-label" for="confirmInfo">
+                            I confirm all information is accurate and complete
+                        </label>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-prev" onclick="prevStep(4, 3)">
+                            <i class="fas fa-arrow-left me-2"></i>Previous
+                        </button>
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Lesson Plan
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>Success!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <i class="fas fa-check-circle text-success mb-3" style="font-size: 3rem;"></i>
+                    <h4 class="mb-3">Lesson plan submitted successfully!</h4>
+                    <p>You can now view or print your lesson plan.</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-success px-4" data-bs-dismiss="modal">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Initialize modal
+        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+        
+        // Form submission
+        document.getElementById('lessonPlanForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.btn-submit');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Submitting...';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                // In a real app, you would send data to server here
+                const formData = {
+                    basicInfo: {
+                        subject: document.getElementById('subject').value,
+                        gradeLevel: document.getElementById('gradeLevel').value,
+                        strand: document.getElementById('strand').value,
+                        topic: document.getElementById('topic').value,
+                        subTopic: document.getElementById('subTopic').value,
+                        mainConcept: document.getElementById('mainConcept').value,
+                        duration: document.getElementById('duration').value,
+                        startDate: document.getElementById('startDate').value,
+                        endDate: document.getElementById('endDate').value,
+                        classSize: document.getElementById('classSize').value,
+                        teacherName: document.getElementById('teacherName').value,
+                        schoolName: document.getElementById('schoolName').value,
+                        term: document.getElementById('term').value,
+                        weekNumber: document.getElementById('weekNumber').value,
+                        lessonNumber: document.getElementById('lessonNumber').value,
+                        subConcepts: document.getElementById('subConcepts').value,
+                        priorKnowledge: document.getElementById('priorKnowledge').value,
+                        keywords: document.getElementById('keywords').value
+                    },
+                    lessonDetails: {
+                        learningObjectives: document.getElementById('learningObjectives').value,
+                        successCriteria: document.getElementById('successCriteria').value,
+                        essentialQuestion: document.getElementById('essentialQuestion').value,
+                        materials: document.getElementById('materials').value,
+                        technology: document.getElementById('technology').value,
+                        differentiation: document.getElementById('differentiation').value,
+                        warmupActivity: document.getElementById('warmupActivity').value,
+                        instructionalStrategies: document.getElementById('instructionalStrategies').value,
+                        guidedPractice: document.getElementById('guidedPractice').value,
+                        independentPractice: document.getElementById('independentPractice').value,
+                        assessmentMethods: document.getElementById('assessmentMethods').value,
+                        closureActivity: document.getElementById('closureActivity').value,
+                        homework: document.getElementById('homework').value,
+                        extensionActivities: document.getElementById('extensionActivities').value,
+                        crossCurricular: document.getElementById('crossCurricular').value
+                    },
+                    objectivesStandards: {
+                        standard1: document.getElementById('standard1').value,
+                        standard2: document.getElementById('standard2').value,
+                        standard3: document.getElementById('standard3').value,
+                        cognitiveDomain: document.getElementById('cognitiveDomain').value,
+                        affectiveDomain: document.getElementById('affectiveDomain').value,
+                        psychomotorDomain: document.getElementById('psychomotorDomain').value,
+                        knowledgeObjective: document.getElementById('knowledgeObjective').value,
+                        skillObjective: document.getElementById('skillObjective').value,
+                        attitudeObjective: document.getElementById('attitudeObjective').value,
+                        culturalRelevance: document.getElementById('culturalRelevance').value,
+                        realWorldConnection: document.getElementById('realWorldConnection').value,
+                        careerConnection: document.getElementById('careerConnection').value,
+                        specialNeeds: document.getElementById('specialNeeds').value,
+                        giftedStrategies: document.getElementById('giftedStrategies').value,
+                        ellStrategies: document.getElementById('ellStrategies').value
+                    },
+                    finalNotes: document.getElementById('finalNotes').value
+                };
+                
+                console.log('Form submitted:', formData);
+                
+                // Show success message
+                successModal.show();
+                
+                // Reset button state
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+        
+        // Step navigation functions
+        function nextStep(currentStep, nextStep) {
+            // Validate current step before proceeding
+            if (!validateStep(currentStep)) {
+                return;
+            }
+            
+            // Update progress bar
+            updateProgressBar(nextStep);
+            
+            // Update step indicators
+            updateStepIndicators(currentStep, nextStep);
+            
+            // Hide current step and show next step
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${nextStep}`).classList.add('active');
+            
+            // If going to review step, populate review fields
+            if (nextStep === 4) {
+                populateReviewFields();
+            }
+        }
+        
+        function prevStep(currentStep, prevStep) {
+            // Update progress bar
+            updateProgressBar(prevStep);
+            
+            // Update step indicators
+            updateStepIndicators(currentStep, prevStep);
+            
+            // Hide current step and show previous step
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${prevStep}`).classList.add('active');
+        }
+        
+        function updateProgressBar(step) {
+            const progressPercentage = (step - 1) * (100 / 3); // 4 steps = 0%, 33%, 66%, 100%
+            document.getElementById('progressBar').style.width = `${progressPercentage}%`;
+        }
+        
+        function updateStepIndicators(currentStep, newStep) {
+            document.getElementById(`step${currentStep}Indicator`).classList.remove('active');
+            document.getElementById(`step${newStep}Indicator`).classList.add('active');
+            
+            // Mark previous steps as completed
+            for (let i = 1; i < newStep; i++) {
+                document.getElementById(`step${i}Indicator`).classList.add('completed');
+            }
+            
+            // Remove completed from steps after the current one
+            for (let i = newStep + 1; i <= 4; i++) {
+                document.getElementById(`step${i}Indicator`).classList.remove('completed');
+            }
+        }
+        
+        function validateStep(step) {
+            let isValid = true;
+            const stepFields = {
+                1: ['subject', 'gradeLevel', 'strand', 'topic', 'subTopic', 'mainConcept', 'duration', 'startDate', 'endDate', 'classSize', 'teacherName', 'schoolName', 'term', 'weekNumber', 'lessonNumber'],
+                2: ['learningObjectives', 'successCriteria', 'essentialQuestion', 'materials', 'differentiation', 'warmupActivity', 'instructionalStrategies', 'guidedPractice', 'assessmentMethods'],
+                3: ['standard1', 'cognitiveDomain', 'knowledgeObjective', 'skillObjective']
+            };
+            
+            if (stepFields[step]) {
+                stepFields[step].forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (field && !field.value) {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                });
+            }
+            
+            if (!isValid) {
+                alert('Please fill in all required fields before proceeding.');
+            }
+            
+            return isValid;
+        }
+        
+        function populateReviewFields() {
+            // Basic Information
+            document.getElementById('reviewSubject').textContent = document.getElementById('subject').value;
+            document.getElementById('reviewGrade').textContent = document.getElementById('gradeLevel').value;
+            document.getElementById('reviewStrand').textContent = document.getElementById('strand').value;
+            document.getElementById('reviewTopic').textContent = document.getElementById('topic').value;
+            document.getElementById('reviewSubTopic').textContent = document.getElementById('subTopic').value;
+            document.getElementById('reviewConcept').textContent = document.getElementById('mainConcept').value;
+            document.getElementById('reviewDuration').textContent = document.getElementById('duration').value;
+            
+            const startDate = new Date(document.getElementById('startDate').value);
+            const endDate = new Date(document.getElementById('endDate').value);
+            document.getElementById('reviewDates').textContent = 
+                `${startDate.toLocaleDateString()} to ${endDate.toLocaleDateString()}`;
+                
+            document.getElementById('reviewClassSize').textContent = document.getElementById('classSize').value;
+            
+            // Lesson Details
+            document.getElementById('reviewObjectives').textContent = document.getElementById('learningObjectives').value;
+            document.getElementById('reviewSuccessCriteria').textContent = document.getElementById('successCriteria').value;
+            document.getElementById('reviewEssentialQuestion').textContent = document.getElementById('essentialQuestion').value;
+            document.getElementById('reviewMaterials').textContent = document.getElementById('materials').value;
+            document.getElementById('reviewAssessment').textContent = document.getElementById('assessmentMethods').value;
+            
+            // Standards & Objectives
+            document.getElementById('reviewStandard1').textContent = document.getElementById('standard1').value;
+            document.getElementById('reviewKnowledgeObj').textContent = document.getElementById('knowledgeObjective').value;
+            document.getElementById('reviewSkillObj').textContent = document.getElementById('skillObjective').value;
+            document.getElementById('reviewCognitiveDomain').textContent = document.getElementById('cognitiveDomain').value;
+        }
+        
+        // Add real-time validation
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value) {
+                    this.classList.remove('is-invalid');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

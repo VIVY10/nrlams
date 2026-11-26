@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Standards Monitoring Form</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Signature Pad CSS -->
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #16a085;
+            --light-gray: #f8f9fa;
+            --dark-gray: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .form-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-header {
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .subsection-title {
+            color: var(--accent-color);
+            margin: 20px 0 15px;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .form-control, .form-select, .form-check-input {
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .rating-option {
+            text-align: center;
+            flex: 1;
+            min-width: 80px;
+            max-width: 100px;
+        }
+        
+        .rating-option input[type="radio"] {
+            display: none;
+        }
+        
+        .rating-option label {
+            display: block;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        .rating-option input[type="radio"]:checked + label {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        
+        .rating-option label:hover {
+            background-color: #e9ecef;
+        }
+        
+        .observation-card {
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--light-gray);
+            border-radius: 6px;
+        }
+        
+        .evidence-card {
+            background-color: white;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+        }
+        
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .btn-submit:hover {
+            background-color: #138a72;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .signature-pad-container {
+            border: 1px dashed #ced4da;
+            border-radius: 6px;
+            padding: 15px;
+            background-color: white;
+            margin-bottom: 15px;
+        }
+        
+        .signature-pad {
+            width: 100%;
+            height: 150px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .file-upload {
+            border: 2px dashed #ced4da;
+            border-radius: 6px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: var(--light-gray);
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        .file-upload i {
+            color: var(--primary-color);
+        }
+        
+        .signature-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .signature-preview {
+            max-width: 100%;
+            max-height: 100px;
+            display: none;
+            margin-top: 10px;
+        }
+        
+        /* Enhanced file preview styles */
+        .file-preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .file-preview {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .file-preview img {
+            max-width: 100%;
+            max-height: 70px;
+            object-fit: contain;
+        }
+        
+        .file-preview video {
+            max-width: 100%;
+            max-height: 70px;
+            background: #000;
+        }
+        
+        .file-info {
+            width: 100%;
+            padding: 5px;
+            background-color: rgba(0,0,0,0.05);
+            text-align: center;
+            font-size: 11px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .file-icon {
+            font-size: 2rem;
+            color: #495057;
+            margin-bottom: 5px;
+        }
+        
+        .remove-file {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 10px;
+        }
+        
+        .remove-file:hover {
+            background: rgba(255,0,0,0.8);
+        }
+        
+        .file-count {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        /* Additional styles for progress bar */
+        .upload-progress {
+            margin-top: 15px;
+            display: none;
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875em;
+            margin-top: 5px;
+        }
+        .is-invalid {
+            border-color: #dc3545;
+        }
+        
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 20px;
+                margin: 15px;
+            }
+            
+            .rating-option {
+                flex: 0 0 calc(33.333% - 10px);
+                min-width: calc(33.333% - 10px);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .form-container {
+                padding: 15px;
+            }
+            
+            .rating-option {
+                flex: 0 0 calc(50% - 10px);
+                min-width: calc(50% - 10px);
+            }
+            
+            .signature-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h1 class="form-header">Education Standards Monitoring Form</h1>
+            
+            <form id="monitoringForm">
+                <!-- School Information Section -->
+                <div class="mb-4">
+                    <h3 class="section-title">School Information</h3>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="schoolName" class="form-label">School Name</label>
+                            <input type="text" class="form-control" id="schoolName" required>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="schoolCode" class="form-label">School Code</label>
+                            <input type="text" class="form-control" id="schoolCode" required>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="district" class="form-label">District</label>
+                            <input type="text" class="form-control" id="district" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="visitDate" class="form-label">Visit Date</label>
+                            <input type="date" class="form-control" id="visitDate" required>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="officerName" class="form-label">Standards Officer Name</label>
+                            <input type="text" class="form-control" id="officerName" required>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="officerId" class="form-label">Officer ID</label>
+                            <input type="text" class="form-control" id="officerId" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="principalName" class="form-label">Principal/Head Teacher Name</label>
+                            <input type="text" class="form-control" id="principalName" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="contactNumber" class="form-label">School Contact Number</label>
+                            <input type="tel" class="form-control" id="contactNumber" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Teaching Standards Assessment -->
+                <div class="mb-4">
+                    <h3 class="section-title">Teaching Standards Assessment</h3>
+                    
+                    <div class="observation-card">
+                        <h5 class="subsection-title">1. Lesson Planning</h5>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Are lesson plans available and up to date?</label>
+                            <div class="rating-scale">
+                                <div class="rating-option">
+                                    <input type="radio" id="lp1" name="lessonPlans" value="4" required>
+                                    <label for="lp1">Excellent</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="lp2" name="lessonPlans" value="3">
+                                    <label for="lp2">Good</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="lp3" name="lessonPlans" value="2">
+                                    <label for="lp3">Satisfactory</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="lp4" name="lessonPlans" value="1">
+                                    <label for="lp4">Needs Improvement</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="lp5" name="lessonPlans" value="0">
+                                    <label for="lp5">Not Available</label>
+                                </div>
+                            </div>
+                            
+                            <label for="lpComments" class="form-label">Comments/Observations</label>
+                            <textarea class="form-control" id="lpComments" rows="2"></textarea>
+                            
+                            <div class="evidence-card mt-3">
+                                <label class="form-label">Evidence (photos, documents)</label>
+                                <div class="file-upload" id="lpEvidenceUpload">
+                                    <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                    <p>Click to upload files</p>
+                                    <input type="file" class="d-none" id="lpEvidence" multiple>
+                                </div>
+                                <div id="lpEvidencePreview" class="mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="observation-card">
+                        <h5 class="subsection-title">2. Classroom Instruction</h5>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Quality of teaching and learning activities</label>
+                            <div class="rating-scale">
+                                <div class="rating-option">
+                                    <input type="radio" id="ci1" name="classroomInstruction" value="4" required>
+                                    <label for="ci1">Excellent</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="ci2" name="classroomInstruction" value="3">
+                                    <label for="ci2">Good</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="ci3" name="classroomInstruction" value="2">
+                                    <label for="ci3">Satisfactory</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="ci4" name="classroomInstruction" value="1">
+                                    <label for="ci4">Needs Improvement</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="ci5" name="classroomInstruction" value="0">
+                                    <label for="ci5">Poor</label>
+                                </div>
+                            </div>
+                            
+                            <label for="ciComments" class="form-label">Comments/Observations</label>
+                            <textarea class="form-control" id="ciComments" rows="2"></textarea>
+                            
+                            <div class="evidence-card mt-3">
+                                <label class="form-label">Evidence (photos, videos)</label>
+                                <div class="file-upload" id="ciEvidenceUpload">
+                                    <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                    <p>Click to upload files</p>
+                                    <input type="file" class="d-none" id="ciEvidence" multiple accept="image/*,video/*">
+                                </div>
+                                <div id="ciEvidencePreview" class="mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="observation-card">
+                        <h5 class="subsection-title">3. Student Engagement</h5>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Level of student participation and engagement</label>
+                            <div class="rating-scale">
+                                <div class="rating-option">
+                                    <input type="radio" id="se1" name="studentEngagement" value="4" required>
+                                    <label for="se1">Excellent</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="se2" name="studentEngagement" value="3">
+                                    <label for="se2">Good</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="se3" name="studentEngagement" value="2">
+                                    <label for="se3">Satisfactory</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="se4" name="studentEngagement" value="1">
+                                    <label for="se4">Needs Improvement</label>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="radio" id="se5" name="studentEngagement" value="0">
+                                    <label for="se5">Poor</label>
+                                </div>
+                            </div>
+                            
+                            <label for="seComments" class="form-label">Comments/Observations</label>
+                            <textarea class="form-control" id="seComments" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Learning Environment Assessment -->
+                <div class="mb-4">
+                    <h3 class="section-title">Learning Environment Assessment</h3>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="observation-card">
+                                <h5 class="subsection-title">1. Classroom Environment</h5>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="ce1">
+                                    <label class="form-check-label" for="ce1">Adequate seating arrangement</label>
+                                </div>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="ce2">
+                                    <label class="form-check-label" for="ce2">Proper lighting and ventilation</label>
+                                </div>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="ce3">
+                                    <label class="form-check-label" for="ce3">Clean and organized classroom</label>
+                                </div>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="ce4">
+                                    <label class="form-check-label" for="ce4">Learning materials displayed</label>
+                                </div>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="ce5">
+                                    <label class="form-check-label" for="ce5">Safety measures in place</label>
+                                </div>
+                                
+                                <label for="ceComments" class="form-label">Additional Comments</label>
+                                <textarea class="form-control" id="ceComments" rows="2"></textarea>
+                                
+                                <div class="evidence-card mt-3">
+                                    <label class="form-label">Classroom Photos</label>
+                                    <div class="file-upload" id="ceEvidenceUpload">
+                                        <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                        <p>Click to upload photos</p>
+                                        <input type="file" class="d-none" id="ceEvidence" multiple accept="image/*">
+                                    </div>
+                                    <div id="ceEvidencePreview" class="mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="observation-card">
+                                <h5 class="subsection-title">2. School Facilities</h5>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="sf1">
+                                    <label class="form-check-label" for="sf1">Adequate sanitation facilities</label>
+                                </div>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="sf2">
+                                    <label class="form-check-label" for="sf2">Functional library</label>
+                                </div>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="sf3">
+                                    <label class="form-check-label" for="sf3">Science lab equipment</label>
+                                </div>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="sf4">
+                                    <label class="form-check-label" for="sf4">Sports facilities</label>
+                                </div>
+                                
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="sf5">
+                                    <label class="form-check-label" for="sf5">ICT facilities</label>
+                                </div>
+                                
+                                <label for="sfComments" class="form-label">Additional Comments</label>
+                                <textarea class="form-control" id="sfComments" rows="2"></textarea>
+                                
+                                <div class="evidence-card mt-3">
+                                    <label class="form-label">Facility Photos</label>
+                                    <div class="file-upload" id="sfEvidenceUpload">
+                                        <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                                        <p>Click to upload photos</p>
+                                        <input type="file" class="d-none" id="sfEvidence" multiple accept="image/*">
+                                    </div>
+                                    <div id="sfEvidencePreview" class="mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Student Performance -->
+                <div class="mb-4">
+                    <h3 class="section-title">Student Performance</h3>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="attendanceRate" class="form-label">Average Attendance Rate (%)</label>
+                            <input type="number" class="form-control" id="attendanceRate" min="0" max="100">
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="passRate" class="form-label">Last Term Pass Rate (%)</label>
+                            <input type="number" class="form-control" id="passRate" min="0" max="100">
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="dropoutRate" class="form-label">Dropout Rate (%)</label>
+                            <input type="number" class="form-control" id="dropoutRate" min="0" max="100">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="performanceTrends" class="form-label">Performance Trends Analysis</label>
+                        <textarea class="form-control" id="performanceTrends" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="evidence-card">
+                        <label class="form-label">Upload Performance Reports</label>
+                        <div class="file-upload" id="performanceReportsUpload">
+                            <i class="fas fa-cloud-upload-alt fa-2x mb-2"></i>
+                            <p>Click to upload files</p>
+                            <input type="file" class="d-none" id="performanceReports" multiple accept=".pdf,.doc,.docx,.xls,.xlsx">
+                        </div>
+                        <div id="performanceReportsPreview" class="mt-2"></div>
+                    </div>
+                </div>
+                
+                <!-- Recommendations & Signatures -->
+                <div class="mb-4">
+                    <h3 class="section-title">Recommendations & Signatures</h3>
+                    
+                    <div class="mb-3">
+                        <label for="strengths" class="form-label">Key Strengths Observed</label>
+                        <textarea class="form-control" id="strengths" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="recommendations" class="form-label">Recommendations for Improvement</label>
+                        <textarea class="form-control" id="recommendations" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="followupDate" class="form-label">Proposed Follow-up Date</label>
+                        <input type="date" class="form-control" id="followupDate" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="signature-pad-container">
+                                <label class="form-label">Standards Officer Signature</label>
+                                <canvas id="officerSignature" class="signature-pad"></canvas>
+                                <div class="signature-actions">
+                                    <button type="button" id="clearOfficerSig" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-eraser me-1"></i>Clear
+                                    </button>
+                                    <button type="button" id="saveOfficerSig" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-save me-1"></i>Save
+                                    </button>
+                                </div>
+                                <img id="officerSigPreview" class="signature-preview">
+                                <input type="hidden" id="officerSignatureData" name="officerSignature">
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="signature-pad-container">
+                                <label class="form-label">School Representative Signature</label>
+                                <canvas id="schoolSignature" class="signature-pad"></canvas>
+                                <div class="signature-actions">
+                                    <button type="button" id="clearSchoolSig" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-eraser me-1"></i>Clear
+                                    </button>
+                                    <button type="button" id="saveSchoolSig" class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-save me-1"></i>Save
+                                    </button>
+                                </div>
+                                <img id="schoolSigPreview" class="signature-preview">
+                                <input type="hidden" id="schoolSignatureData" name="schoolSignature">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="additionalComments" class="form-label">Additional Comments</label>
+                        <textarea class="form-control" id="additionalComments" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="confirmInfo" required>
+                        <label class="form-check-label" for="confirmInfo">
+                            I confirm that all information provided is accurate and complete
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Monitoring Report
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add progress bar -->
+    <div class="upload-progress mt-3">
+        <div class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                 role="progressbar" style="width: 0%"></div>
+        </div>
+        <small class="upload-status text-muted">Uploading files...</small>
+    </div>
+    
+    <!-- <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-submit">
+            <i class="fas fa-paper-plane me-2"></i>Submit Monitoring Report
+        </button>
+    </div> -->
+</div>
+</div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>Report Submitted</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <i class="fas fa-check-circle text-success mb-3" style="font-size: 3rem;"></i>
+                    <h4 class="mb-3">Monitoring report submitted successfully!</h4>
+                    <p>Your report has been saved and will be reviewed.</p>
+                    <div class="mt-3">
+                        <button type="button" class="btn btn-outline-success me-2" id="printReport">
+                            <i class="fas fa-print me-1"></i>Print Report
+                        </button>
+                        <button type="button" class="btn btn-success" id="downloadPDF">
+                            <i class="fas fa-download me-1"></i>Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Signature Pad -->
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+
+    <script>
+        // Initialize modal
+        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+        
+        // Form validation function
+        function validateForm() {
+            let isValid = true;
+            const requiredFields = [
+                'schoolName', 'schoolCode', 'district', 'visitDate',
+                'officerName', 'officerId', 'principalName', 'contactNumber',
+                'strengths', 'recommendations', 'followupDate'
+            ];
+            
+            // Clear previous error states
+            document.querySelectorAll('.is-invalid').forEach(el => {
+                el.classList.remove('is-invalid');
+            });
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.remove();
+            });
+            
+            // Check required fields
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    const errorMsg = document.createElement('div');
+                    errorMsg.className = 'error-message';
+                    errorMsg.textContent = 'This field is required';
+                    field.parentNode.appendChild(errorMsg);
+                    isValid = false;
+                }
+            });
+            
+            // Check at least one rating is selected
+            const ratingGroups = ['lessonPlans', 'classroomInstruction', 'studentEngagement'];
+            ratingGroups.forEach(group => {
+                const checked = document.querySelector(`input[name="${group}"]:checked`);
+                if (!checked) {
+                    const firstRadio = document.querySelector(`input[name="${group}"]`);
+                    firstRadio.classList.add('is-invalid');
+                    const errorMsg = document.createElement('div');
+                    errorMsg.className = 'error-message';
+                    errorMsg.textContent = 'Please select a rating';
+                    firstRadio.closest('.rating-scale').parentNode.appendChild(errorMsg);
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+        
+        // Initialize signature pads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Officer signature pad
+            const officerCanvas = document.getElementById('officerSignature');
+            const officerSigPad = new SignaturePad(officerCanvas, {
+                backgroundColor: 'rgb(255, 255, 255)',
+                penColor: 'rgb(0, 0, 0)',
+                minWidth: 1,
+                maxWidth: 3,
+                throttle: 16
+            });
+            
+            // School representative signature pad
+            const schoolCanvas = document.getElementById('schoolSignature');
+            const schoolSigPad = new SignaturePad(schoolCanvas, {
+                backgroundColor: 'rgb(255, 255, 255)',
+                penColor: 'rgb(0, 0, 0)',
+                minWidth: 1,
+                maxWidth: 3,
+                throttle: 16
+            });
+            
+            // Make signature pads responsive
+            function resizeCanvas(canvas, signaturePad) {
+                const ratio = Math.max(window.devicePixelRatio || 1, 1);
+                canvas.width = canvas.offsetWidth * ratio;
+                canvas.height = canvas.offsetHeight * ratio;
+                canvas.getContext('2d').scale(ratio, ratio);
+                signaturePad.clear();
+            }
+            
+            // Initial resize
+            resizeCanvas(officerCanvas, officerSigPad);
+            resizeCanvas(schoolCanvas, schoolSigPad);
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                resizeCanvas(officerCanvas, officerSigPad);
+                resizeCanvas(schoolCanvas, schoolSigPad);
+            });
+            
+            // Clear buttons
+            document.getElementById('clearOfficerSig').addEventListener('click', function() {
+                officerSigPad.clear();
+                document.getElementById('officerSigPreview').style.display = 'none';
+                document.getElementById('officerSignatureData').value = '';
+            });
+            
+            document.getElementById('clearSchoolSig').addEventListener('click', function() {
+                schoolSigPad.clear();
+                document.getElementById('schoolSigPreview').style.display = 'none';
+                document.getElementById('schoolSignatureData').value = '';
+            });
+            
+            // Save buttons
+            document.getElementById('saveOfficerSig').addEventListener('click', function() {
+                if (officerSigPad.isEmpty()) {
+                    alert('Please provide a signature first.');
+                } else {
+                    const officerSigData = officerSigPad.toDataURL('image/png');
+                    document.getElementById('officerSignatureData').value = officerSigData;
+                    const preview = document.getElementById('officerSigPreview');
+                    preview.src = officerSigData;
+                    preview.style.display = 'block';
+                }
+            });
+            
+            document.getElementById('saveSchoolSig').addEventListener('click', function() {
+                if (schoolSigPad.isEmpty()) {
+                    alert('Please provide a signature first.');
+                } else {
+                    const schoolSigData = schoolSigPad.toDataURL('image/png');
+                    document.getElementById('schoolSignatureData').value = schoolSigData;
+                    const preview = document.getElementById('schoolSigPreview');
+                    preview.src = schoolSigData;
+                    preview.style.display = 'block';
+                }
+            });
+            
+            // Form submission with all enhancements
+            document.getElementById('monitoringForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                if (!validateForm()) {
+                    return;
+                }
+                
+                // Validate signatures
+                if (!document.getElementById('officerSignatureData').value || 
+                    !document.getElementById('schoolSignatureData').value) {
+                    alert('Please provide both signatures before submitting.');
+                    return;
+                }
+                
+                // Validate confirmation checkbox
+                if (!document.getElementById('confirmInfo').checked) {
+                    alert('Please confirm that all information is accurate and complete.');
+                    return;
+                }
+                
+                // Show loading state
+                const submitBtn = document.querySelector('.btn-submit');
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Submitting...';
+                submitBtn.disabled = true;
+                
+                // Show progress bar
+                const progressBar = document.querySelector('.progress-bar');
+                const uploadStatus = document.querySelector('.upload-status');
+                const progressContainer = document.querySelector('.upload-progress');
+                progressContainer.style.display = 'block';
+                progressBar.style.width = '0%';
+                uploadStatus.textContent = 'Preparing files...';
+    
+                try {
+                    // Create FormData object
+                    const formData = new FormData();
+                    
+                    // School Information
+                    formData.append('schoolName', document.getElementById('schoolName').value);
+                    formData.append('schoolCode', document.getElementById('schoolCode').value);
+                    formData.append('district', document.getElementById('district').value);
+                    formData.append('visitDate', document.getElementById('visitDate').value);
+                    formData.append('officerName', document.getElementById('officerName').value);
+                    formData.append('officerId', document.getElementById('officerId').value);
+                    formData.append('principalName', document.getElementById('principalName').value);
+                    formData.append('contactNumber', document.getElementById('contactNumber').value);
+                    
+                    // Teaching Standards
+                    formData.append('lessonPlans', document.querySelector('input[name="lessonPlans"]:checked')?.value || '');
+                    formData.append('lpComments', document.getElementById('lpComments').value);
+                    formData.append('classroomInstruction', document.querySelector('input[name="classroomInstruction"]:checked')?.value || '');
+                    formData.append('ciComments', document.getElementById('ciComments').value);
+                    formData.append('studentEngagement', document.querySelector('input[name="studentEngagement"]:checked')?.value || '');
+                    formData.append('seComments', document.getElementById('seComments').value);
+                    
+                    // Learning Environment
+                    formData.append('classroomEnvironment[]', document.getElementById('ce1').checked);
+                    formData.append('classroomEnvironment[]', document.getElementById('ce2').checked);
+                    formData.append('classroomEnvironment[]', document.getElementById('ce3').checked);
+                    formData.append('classroomEnvironment[]', document.getElementById('ce4').checked);
+                    formData.append('classroomEnvironment[]', document.getElementById('ce5').checked);
+                    formData.append('ceComments', document.getElementById('ceComments').value);
+                    
+                    formData.append('schoolFacilities[]', document.getElementById('sf1').checked);
+                    formData.append('schoolFacilities[]', document.getElementById('sf2').checked);
+                    formData.append('schoolFacilities[]', document.getElementById('sf3').checked);
+                    formData.append('schoolFacilities[]', document.getElementById('sf4').checked);
+                    formData.append('schoolFacilities[]', document.getElementById('sf5').checked);
+                    formData.append('sfComments', document.getElementById('sfComments').value);
+                    
+                    // Student Performance
+                    formData.append('attendanceRate', document.getElementById('attendanceRate').value);
+                    formData.append('passRate', document.getElementById('passRate').value);
+                    formData.append('dropoutRate', document.getElementById('dropoutRate').value);
+                    formData.append('performanceTrends', document.getElementById('performanceTrends').value);
+                    
+                    // Recommendations
+                    formData.append('strengths', document.getElementById('strengths').value);
+                    formData.append('recommendations', document.getElementById('recommendations').value);
+                    formData.append('followupDate', document.getElementById('followupDate').value);
+                    formData.append('additionalComments', document.getElementById('additionalComments').value);
+                    
+                    // Signatures
+                    formData.append('officerSignature', document.getElementById('officerSignatureData').value);
+                    formData.append('schoolSignature', document.getElementById('schoolSignatureData').value);
+                    
+                    // File Uploads
+                    const lpFiles = document.getElementById('lpEvidence').files;
+                    for (let i = 0; i < lpFiles.length; i++) {
+                        formData.append('evidence', lpFiles[i]);
+                    }
+                    
+                    const ciFiles = document.getElementById('ciEvidence').files;
+                    for (let i = 0; i < ciFiles.length; i++) {
+                        formData.append('evidence', ciFiles[i]);
+                    }
+                    
+                    const ceFiles = document.getElementById('ceEvidence').files;
+                    for (let i = 0; i < ceFiles.length; i++) {
+                        formData.append('evidence', ceFiles[i]);
+                    }
+                    
+                    const sfFiles = document.getElementById('sfEvidence').files;
+                    for (let i = 0; i < sfFiles.length; i++) {
+                        formData.append('evidence', sfFiles[i]);
+                    }
+                    
+                    const reportFiles = document.getElementById('performanceReports').files;
+                    for (let i = 0; i < reportFiles.length; i++) {
+                        formData.append('evidence', reportFiles[i]);
+                    }
+                    
+                    // Create AbortController for timeout
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
+                    
+                    // Track upload progress
+                    let uploadComplete = false;
+                    const xhr = new XMLHttpRequest();
+                    
+                    xhr.upload.onprogress = function(e) {
+                        if (e.lengthComputable) {
+                            const percentComplete = Math.round((e.loaded / e.total) * 100);
+                            progressBar.style.width = `${percentComplete}%`;
+                            uploadStatus.textContent = `Uploading: ${percentComplete}%`;
+                            
+                            // Switch to processing message when upload completes
+                            if (percentComplete === 100 && !uploadComplete) {
+                                uploadStatus.textContent = 'Processing submission...';
+                                uploadComplete = true;
+                            }
+                        }
+                    };
+                    
+                    xhr.open('POST', 'http://localhost:3000/api/visits', true);
+                    xhr.onload = function() {
+                        clearTimeout(timeoutId);
+                        if (xhr.status === 200) {
+                            const response = JSON.parse(xhr.responseText);
+                            console.log('Submission successful:', response);
+                            successModal.show();
+                        } else {
+                            const error = JSON.parse(xhr.responseText).error || 'Failed to submit form';
+                            throw new Error(error);
+                        }
+                    };
+                    
+                    xhr.onerror = function() {
+                        throw new Error('Network error occurred');
+                    };
+                    
+                    xhr.send(formData);
+                    
+                } catch (error) {
+                    console.error('Submission error:', error);
+                    
+                    if (error.name === 'AbortError') {
+                        alert('Request timed out. Please try again.');
+                    } else {
+                        alert(`Error: ${error.message}`);
+                    }
+                    
+                    // Reset progress bar
+                    progressBar.style.width = '0%';
+                    progressContainer.style.display = 'none';
+                    
+                } finally {
+                    // Reset button state
+                    submitBtn.innerHTML = originalBtnText;
+                    submitBtn.disabled = false;
+                }
+            });
+            
+            // Print and download buttons in modal
+            document.getElementById('printReport').addEventListener('click', function() {
+                // Generate a printable version of the form data
+                const printContent = generatePrintableContent();
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(`
+                    <html>
+                        <head>
+                            <title>Education Standards Monitoring Report</title>
+                            <style>
+                                body { font-family: Arial, sans-serif; line-height: 1.6; }
+                                h1 { color: #2c3e50; }
+                                .section { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+                                .subsection { margin-left: 15px; }
+                                table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+                                th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                                th { background-color: #f2f2f2; }
+                                .signature-container { margin-top: 30px; }
+                                .signature-img { max-width: 200px; max-height: 80px; }
+                            </style>
+                        </head>
+                        <body>
+                            ${printContent}
+                        </body>
+                    </html>
+                `);
+                printWindow.document.close();
+                printWindow.focus();
+                setTimeout(() => {
+                    printWindow.print();
+                    printWindow.close();
+                }, 500);
+            });
+            
+            document.getElementById('downloadPDF').addEventListener('click', function() {
+                // Collect all form data
+                const formData = {
+                    schoolInfo: {
+                        name: document.getElementById('schoolName').value,
+                        code: document.getElementById('schoolCode').value,
+                        district: document.getElementById('district').value,
+                        visitDate: document.getElementById('visitDate').value,
+                        officerName: document.getElementById('officerName').value,
+                        officerId: document.getElementById('officerId').value,
+                        principalName: document.getElementById('principalName').value,
+                        contactNumber: document.getElementById('contactNumber').value
+                    },
+                    teachingStandards: {
+                        lessonPlans: document.querySelector('input[name="lessonPlans"]:checked')?.value,
+                        lessonPlansComments: document.getElementById('lpComments').value,
+                        classroomInstruction: document.querySelector('input[name="classroomInstruction"]:checked')?.value,
+                        classroomInstructionComments: document.getElementById('ciComments').value,
+                        studentEngagement: document.querySelector('input[name="studentEngagement"]:checked')?.value,
+                        studentEngagementComments: document.getElementById('seComments').value
+                    },
+                    // Include all other sections similarly
+                    signatures: {
+                        officer: document.getElementById('officerSignatureData').value,
+                        school: document.getElementById('schoolSignatureData').value
+                    }
+                };
+                
+                // In a real implementation, you would:
+                // 1. Send formData to a PDF generation endpoint
+                // 2. Receive the PDF as a blob
+                // 3. Trigger download
+                alert('PDF generation would connect to backend service in production');
+                console.log('Data for PDF generation:', formData);
+            });
+            
+            function generatePrintableContent() {
+                // Helper function to format rating
+                const formatRating = (value) => {
+                    const ratings = {
+                        '4': 'Excellent',
+                        '3': 'Good',
+                        '2': 'Satisfactory',
+                        '1': 'Needs Improvement',
+                        '0': 'Poor/Not Available'
+                    };
+                    return ratings[value] || 'Not Rated';
+                };
+                
+                // Helper function to format checkboxes
+                const formatCheckboxes = (checks, labels) => {
+                    return checks.map((checked, index) => 
+                        `${labels[index]}: ${checked ? '✓' : '✗'}`).join('<br>');
+                };
+                
+                // Get all form values
+                const teachingAssessment = {
+                    lessonPlans: formatRating(document.querySelector('input[name="lessonPlans"]:checked')?.value),
+                    lessonPlansComments: document.getElementById('lpComments').value,
+                    classroomInstruction: formatRating(document.querySelector('input[name="classroomInstruction"]:checked')?.value),
+                    classroomInstructionComments: document.getElementById('ciComments').value,
+                    studentEngagement: formatRating(document.querySelector('input[name="studentEngagement"]:checked')?.value),
+                    studentEngagementComments: document.getElementById('seComments').value
+                };
+                
+                const classroomEnvironment = formatCheckboxes(
+                    [
+                        document.getElementById('ce1').checked,
+                        document.getElementById('ce2').checked,
+                        document.getElementById('ce3').checked,
+                        document.getElementById('ce4').checked,
+                        document.getElementById('ce5').checked
+                    ],
+                    ['Adequate seating', 'Proper lighting', 'Clean classroom', 
+                     'Learning materials', 'Safety measures']
+                );
+                
+                const schoolFacilities = formatCheckboxes(
+                    [
+                        document.getElementById('sf1').checked,
+                        document.getElementById('sf2').checked,
+                        document.getElementById('sf3').checked,
+                        document.getElementById('sf4').checked,
+                        document.getElementById('sf5').checked
+                    ],
+                    ['Sanitation facilities', 'Functional library', 'Science lab',
+                     'Sports facilities', 'ICT facilities']
+                );
+                
+                // Generate the printable content
+                return `
+                    <h1>Education Standards Monitoring Report</h1>
+                    <div class="section">
+                        <h2>School Information</h2>
+                        <table>
+                            <tr><th>School Name:</th><td>${document.getElementById('schoolName').value}</td></tr>
+                            <tr><th>School Code:</th><td>${document.getElementById('schoolCode').value}</td></tr>
+                            <tr><th>District:</th><td>${document.getElementById('district').value}</td></tr>
+                            <tr><th>Visit Date:</th><td>${document.getElementById('visitDate').value}</td></tr>
+                            <tr><th>Officer Name:</th><td>${document.getElementById('officerName').value}</td></tr>
+                            <tr><th>Officer ID:</th><td>${document.getElementById('officerId').value}</td></tr>
+                            <tr><th>Principal Name:</th><td>${document.getElementById('principalName').value}</td></tr>
+                            <tr><th>Contact Number:</th><td>${document.getElementById('contactNumber').value}</td></tr>
+                        </table>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>Teaching Standards Assessment</h2>
+                        <table>
+                            <tr><th>Lesson Plans:</th><td>${teachingAssessment.lessonPlans}</td></tr>
+                            <tr><th>Lesson Plans Comments:</th><td>${teachingAssessment.lessonPlansComments}</td></tr>
+                            <tr><th>Classroom Instruction:</th><td>${teachingAssessment.classroomInstruction}</td></tr>
+                            <tr><th>Instruction Comments:</th><td>${teachingAssessment.classroomInstructionComments}</td></tr>
+                            <tr><th>Student Engagement:</th><td>${teachingAssessment.studentEngagement}</td></tr>
+                            <tr><th>Engagement Comments:</th><td>${teachingAssessment.studentEngagementComments}</td></tr>
+                        </table>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>Learning Environment</h2>
+                        <h3>Classroom Environment</h3>
+                        ${classroomEnvironment}
+                        <p>${document.getElementById('ceComments').value}</p>
+                        
+                        <h3>School Facilities</h3>
+                        ${schoolFacilities}
+                        <p>${document.getElementById('sfComments').value}</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>Student Performance</h2>
+                        <table>
+                            <tr><th>Attendance Rate:</th><td>${document.getElementById('attendanceRate').value}%</td></tr>
+                            <tr><th>Pass Rate:</th><td>${document.getElementById('passRate').value}%</td></tr>
+                            <tr><th>Dropout Rate:</th><td>${document.getElementById('dropoutRate').value}%</td></tr>
+                            <tr><th>Performance Trends:</th><td>${document.getElementById('performanceTrends').value}</td></tr>
+                        </table>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>Recommendations</h2>
+                        <h3>Strengths</h3>
+                        <p>${document.getElementById('strengths').value}</p>
+                        
+                        <h3>Recommendations</h3>
+                        <p>${document.getElementById('recommendations').value}</p>
+                        
+                        <h3>Follow-up Date</h3>
+                        <p>${document.getElementById('followupDate').value}</p>
+                        
+                        <h3>Additional Comments</h3>
+                        <p>${document.getElementById('additionalComments').value}</p>
+                    </div>
+                    
+                    <div class="signature-container">
+                        <h3>Signatures</h3>
+                        <div style="display: flex; justify-content: space-between;">
+                            <div>
+                                <p><strong>Standards Officer:</strong></p>
+                                <img src="${document.getElementById('officerSignatureData').value}" class="signature-img">
+                                <p>${document.getElementById('officerName').value}</p>
+                            </div>
+                            <div>
+                                <p><strong>School Representative:</strong></p>
+                                <img src="${document.getElementById('schoolSignatureData').value}" class="signature-img">
+                                <p>${document.getElementById('principalName').value}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

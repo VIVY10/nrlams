@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Generate Intervention Plan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Create Intervention Plan for <%= performance.fname %> <%= performance.lname %></h4>
+      </div>
+      <div class="card-body">
+        <form action="/api/reports/saveinterventionplan" method="POST">
+          <input type="hidden" name="report_id" value="<%= performance.monitoring_id %>">
+          <input type="hidden" name="teacher_id" value="<%= performance.teacher_id %>">
+
+          <div class="mb-3">
+            <label class="form-label">Problem Areas</label>
+            <textarea name="problem_areas" class="form-control" rows="3" required><%= performance.weaknesses || '' %></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Improvement Strategies</label>
+            <textarea name="strategies" class="form-control" rows="3" placeholder="E.g. Attend workshops, peer observation, coaching..." required></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Expected Outcomes</label>
+            <textarea name="expected_outcomes" class="form-control" rows="2" placeholder="E.g. Improved student engagement..." required></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Monitoring Schedule</label>
+            <input type="text" name="monitoring_schedule" class="form-control" placeholder="E.g. Bi-weekly observations" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Target Completion Date</label>
+            <input type="date" name="target_completion_date" class="form-control"  required>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Save Intervention Plan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

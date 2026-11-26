@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>eduTrack</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <!-- <link href="img/favicon.ico" rel="icon"> -->
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" /> 
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="/styles/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-xxl position-relative bg-white d-flex p-0">
+        <!-- Spinner Start -->
+        <div id="spinner"
+            class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+        <!-- Sidebar Start -->
+        <div class="sidebar pe-4 pb-3 mb-2">
+            <nav class="navbar bg-light navbar-light">
+                <h3 class="text-primary m-3" id="dashboardBtn"><i class="me-2"></i>EDUTRACK</h3>
+
+                <!-- User Profile Section -->
+                <div class="d-flex align-items-center ms-4 mb-4">
+                    <div class="position-relative">
+                        <img class="rounded-circle" src="/images/logo.png" alt="logo"
+                            style="width: 40px; height: 40px;">
+                        <div
+                            class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1">
+                        </div>
+                    </div>
+                    <div class="ms-3">
+                        <!-- <h6 class="mb-2">
+                            <%= user.full_name %>
+                        </h6> -->
+                        <span>
+                            <%= user.role_name %>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Main Navigation -->
+                <div class="navbar-nav w-100">
+                    <!-- Dashboard -->
+                    <a href="/api/dashboard/home" class="nav-item nav-link active">
+                        <i class="fa fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+
+                    <!-- Monitoring Section -->
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-clipboard-check me-2"></i>Monitoring
+                        </a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/api/assignments/" class="dropdown-item">Assignments</a>
+                            <a href="/api/reports/generate" class="dropdown-item">Teacher Performance</a>
+                        </div>
+                    </div>
+
+                    <!-- Schools -->
+                    <!-- <a href="/api/school/schools" class="nav-item nav-link">
+                        <i class="fa fa-school me-2"></i>Schools
+                    </a> -->
+
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-clipboard-check me-2"></i>Schools
+                        </a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="#" class="dropdown-item">view Schools</a>
+                            <a href="#" class="dropdown-item">School Managers</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Personnel Management -->
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-users me-2"></i>Users
+                        </a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/teachers" class="dropdown-item">Teachers</a>
+                            <a href="/officers" class="dropdown-item">Standards Officers</a>
+                        </div>
+                    </div>
+
+                    <!-- Analytics -->
+                    <a href="/api/analytics/show" class="nav-item nav-lin12322qk">
+                        <i class="fa fa-chart-bar me-2"></i>Reports
+                    </a>
+
+                    <!-- System Settings -->
+                    <div class="nav-item dropdown mt-auto">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-cog me-2"></i>System
+                        </a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            <a href="/settings" class="dropdown-item">Settings</a>
+                            <a href="/logs" class="dropdown-item">Activity Logs</a>
+                        </div>
+                    </div>
+
+                    <!-- Logout -->
+                    <a href="/logout" class="nav-item nav-link">
+                        <i class="fa fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </div>
+            </nav>
+        </div>
+        <!-- Sidebar End -->
+
+    </div>
+
+    <!-- Content Start -->
+    <div class="content">
+       <!-- Navbar Start -->
+<nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+    <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+        <h2 class="text-primary mb-0"><i class="fa fa-hashtag"></i></h2>
+    </a>
+    <a href="#" class="sidebar-toggler flex-shrink-0">
+        <i class="fa fa-bars"></i>
+    </a>
+    <form class="d-none d-md-flex ms-4">
+        <input class="form-control border-0" type="search" placeholder="Search">
+    </form>
+    <div class="navbar-nav align-items-center ms-auto">
+        <div class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="fa fa-envelope me-lg-2"></i>
+                <span class="d-none d-lg-inline-flex">Message</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                <a href="#" class="dropdown-item">
+                    <div class="d-flex align-items-center">
+                        <img class="rounded-circle" src="/images/logo.png" alt="" style="width: 40px; height: 40px;">
+                        <div class="ms-2">
+                            <h6 class="fw-normal mb-0">johan send you a message</h6>
+                            <small>15 minutes ago</small>
+                        </div>
+                    </div>
+                </a>
+                <hr class="dropdown-divider">
+                <a href="#" class="dropdown-item">
+                    <div class="d-flex align-items-center">
+                        <img class="rounded-circle" src="/images/logo.png" alt="" style="width: 40px; height: 40px;">
+                        <div class="ms-2">
+                            <h6 class="fw-normal mb-0">John send you a message</h6>
+                            <small>15 minutes ago</small>
+                        </div>
+                    </div>
+                </a>
+                <hr class="dropdown-divider">
+                <a href="#" class="dropdown-item">
+                    <div class="d-flex align-items-center">
+                        <img class="rounded-circle" src="/images/logo.png" alt="" style="width: 40px; height: 40px;">
+                        <div class="ms-2">
+                            <h6 class="fw-normal mb-0">Jhon send you a message</h6>
+                            <small>15 minutes ago</small>
+                        </div>
+                    </div>
+                </a>
+                <hr class="dropdown-divider">
+                <a href="#" class="dropdown-item text-center">See all message</a>
+            </div>
+        </div>
+        <div class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="fa fa-bell me-lg-2"></i>
+                <span class="d-none d-lg-inline-flex">Notificatin</span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                <a href="#" class="dropdown-item">
+                    <h6 class="fw-normal mb-0">Profile updated</h6>
+                    <small>15 minutes ago</small>
+                </a>
+                <hr class="dropdown-divider">
+                <a href="#" class="dropdown-item">
+                    <h6 class="fw-normal mb-0">New user added</h6>
+                    <small>15 minutes ago</small>
+                </a>
+                <hr class="dropdown-divider">
+                <a href="#" class="dropdown-item">
+                    <h6 class="fw-normal mb-0">Password changed</h6>
+                    <small>15 minutes ago</small>
+                </a>
+                <hr class="dropdown-divider">
+                <a href="#" class="dropdown-item text-center">See all notifications</a>
+            </div>
+        </div>
+        <div class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <img class="rounded-circle me-lg-2" src="/images/logo.png" alt="" style="width: 40px; height: 40px;">
+                <span class="d-none d-lg-inline-flex"><%= user.fname %></span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                <a href="#" class="dropdown-item">My Profile</a>
+                <a href="#" class="dropdown-item">Settings</a>
+                <a href="/api/auth/logout" class="dropdown-item">Log Out</a>
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- Navbar End -->
+            <!-- Main Dashboard Content -->
+            <div class="container-fluid">
+                <!-- District Summary Cards -->
+                <div class="row g-4 m-4">
+                    <div class="col-md-4">
+                        <div class="card border-primary">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary bg-opacity-10 p-3 rounded me-3">
+                                        <i class="fas fa-school text-primary fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="card-subtitle mb-1">Total District Schools</h6>
+                                        <h3 class="card-title mb-0" id="total-schools">
+                                            <%= districtSchools.totalDistrictSchools %>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-success">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-success bg-opacity-10 p-3 rounded me-3">
+                                        <i class="fas fa-chalkboard-teacher text-success fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="card-subtitle mb-1">Total District Teachers</h6>
+                                        <h3 class="card-title mb-0" id="total-teachers">
+                                            <%= districtUsers.totalDistrictUsers %>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-info">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-info bg-opacity-10 p-3 rounded me-3">
+                                        <i class="fas fa-users text-info fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="card-subtitle mb-1">Today's Attendance</h6>
+                                        <h3 class="card-title mb-0" id="attendance">
+                                            <%= todaysAttendance.todays_count %>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-info">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-info bg-opacity-10 p-3 rounded me-3">
+                                        <i class="fas fa-users text-info fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="card-subtitle mb-1">Monitoring Reports</h6>
+                                        <h3 class="card-title mb-0" id="active-assignments">
+                                            <%= districtReportCount.total_district_reports %>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-info">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-info bg-opacity-10 p-3 rounded me-3">
+                                        <i class="fas fa-map text-info fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="card-subtitle mb-1">Zones</h6>
+                                        <h3 class="card-title mb-0" id="district-zones">
+                                            <%= districtReportCount.total_district_reports %>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Data Section -->
+                <div class="row g-4 m-4">
+                    <!-- Performance Charts -->
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header bg-light">
+                                <ul class="nav nav-tabs card-header-tabs">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" href="#scores-tab" data-bs-toggle="tab">Average
+                                            Scores</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#passrate-tab" data-bs-toggle="tab">Pass Rates</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#submissions-tab" data-bs-toggle="tab">Submissions</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="card-body">
+                                <div class="tab-content">
+                                    <div class="tab-pane fade show active" id="scores-tab">
+                                        <canvas id="subjectScoresChart" height="300"></canvas>
+                                    </div>
+                                    <div class="tab-pane fade" id="passrate-tab">
+                                        <canvas id="passRateChart" height="300"></canvas>
+                                    </div>
+                                    <div class="tab-pane fade" id="submissions-tab">
+                                        <canvas id="submissionHeatmap" height="300"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0">Standards Officers Assignments Status</h6>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <% <!-- Calculate all metrics once -->
+                                    const completed = completedAssignmentsCount?.total_completed_assignments || 0;
+                                    const active = activeAssignmentsCount?.total_active_assignments || 0;
+                                    const total = completed + active;
+                                    const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
+                                    const pendingSchools = active;
+                                    %>
+
+                                    <!-- Progress Visualization -->
+                                    <div class="text-center mb-4">
+                                        <div class="progress-circle progress-<%= completionRate %>">
+                                            <span class="progress-circle-value">
+                                                <%= completionRate %>%
+                                            </span>
+                                        </div>
+                                        <p class="mt-2 mb-0 text-muted">Overall Completion Rate</p>
+                                    </div>
+                                    <!-- Key Metrics -->
+                                    <div class="mt-auto">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Completed</span>
+                                            <strong class="text-success">
+                                                <%= completed %>/<%= total %>
+                                            </strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="text-muted">Pending</span>
+                                            <strong class="text-danger">
+                                                <%= pendingSchools %>
+                                            </strong>
+                                        </div>
+                                    </div>
+                            </div>
+
+                            <!-- Card Footer with Action Button -->
+                            <div class="card-footer bg-light d-flex justify-content-end">
+                                <button class="btn btn-sm btn-primary" id="sendRemindersBtn">
+                                    <i class="fas fa-bell me-1"></i> Send Reminders
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Alerts and Warnings Section -->
+                    <div class="row g-4 m-4">
+                        <!-- <div class="col-md-6">
+                            <div class="card border-warning">
+                                <div class="card-header bg-warning bg-opacity-10">
+                                    <h6 class="mb-0"><i class="fas fa-exclamation-triangle text-warning me-2"></i>Low
+                                        Performing Teachers</h6>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            ABC Primary School
+                                            <span class="badge bg-danger">Avg: 55%</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            Riverside Academy
+                                            <span class="badge bg-danger">Avg: 58%</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            Mountain View School
+                                            <span class="badge bg-danger">Avg: 52%</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer bg-warning bg-opacity-10">
+                                    <a href="/api/Reports/lowPerformingTeachers">
+                                        <button class="btn btn-sm btn-warning">Generate Intervention Plan</button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="col-md-6">
+                            <div class="card border-danger">
+                                <div
+                                    class="card-header bg-danger bg-opacity-10 d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0"><i class="fas fa-flag text-danger me-2"></i>Data Issues</h6>
+                                    <span class="badge bg-danger rounded-pill">
+                                        <%= dataIssues.length %> issue<%= dataIssues.length !==1 ? 's' : '' %>
+                                    </span>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-group list-group-flush">
+                                        <% if(locals.dataIssues && dataIssues.length> 0) { %>
+                                            <% dataIssues.slice(0, 3).forEach((element, index)=> { %>
+                                                <li
+                                                    class="list-group-item d-flex justify-content-between align-items-center">
+                                                    <div class="text-truncate">
+                                                        <i class="fas fa-school text-muted me-2"></i>
+                                                        <%= element.school_name %>
+                                                    </div>
+                                                    <span class="badge bg-danger">
+                                                        <%= element.issue_type %>
+                                                    </span>
+                                                </li>
+                                                <% }) %>
+
+                                                    <% if(dataIssues.length> 3) { %>
+                                                        <li class="list-group-item text-center text-muted">
+                                                            +<%= dataIssues.length - 3 %> more issue<%=
+                                                                    dataIssues.length - 3 !==1 ? 's' : '' %>
+                                                        </li>
+                                                        <% } %>
+                                                            <% } else { %>
+                                                                <li class="list-group-item text-center text-muted">
+                                                                    No data issues found
+                                                                </li>
+                                                                <% } %>
+                                    </ul>
+                                </div>
+                                <% if(dataIssues.length> 0) { %>
+                                    <div class="card-footer bg-danger bg-opacity-10 text-center">
+                                        <a href="/api/school/dataIssues" class="btn btn-sm btn-danger">
+                                            <i class="fas fa-list me-1"></i> Show All Issues
+                                        </a>
+                                    </div>
+                                    <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+
+
+
+    <%- include('../../partials/deso-footer')%>

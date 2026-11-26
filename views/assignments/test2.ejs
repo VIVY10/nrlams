@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESO Intervention Monitoring</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .table-filters input, .table-filters select {
+            font-size: 0.9rem;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">DESO Monitoring</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <!-- Interventions Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="interventionDropdown" role="button" data-bs-toggle="dropdown">
+                        Interventions
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">All Plans</a></li>
+                        <li><a class="dropdown-item" href="#">In Progress</a></li>
+                        <li><a class="dropdown-item" href="#">Needs Review</a></li>
+                        <li><a class="dropdown-item" href="#">Completed</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-success" href="#">➕ Create New Plan</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <!-- Search -->
+            <form class="d-flex">
+                <input class="form-control me-2" type="search" placeholder="Search Teacher/School">
+                <button class="btn btn-outline-light" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Content -->
+<div class="container mt-4">
+
+    <h4 class="mb-3">Intervention Plans - Needs Review</h4>
+
+    <!-- Filters Row -->
+    <div class="row mb-3 table-filters">
+        <div class="col-md-3">
+            <input type="text" class="form-control" placeholder="Teacher Name">
+        </div>
+        <div class="col-md-3">
+            <select class="form-select">
+                <option value="">Select School</option>
+                <option>School A</option>
+                <option>School B</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select">
+                <option value="">Status</option>
+                <option>In Progress</option>
+                <option>Needs Review</option>
+                <option>Completed</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <input type="date" class="form-control">
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <table class="table table-bordered table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Plan ID</th>
+                <th>Teacher</th>
+                <th>School</th>
+                <th>Status</th>
+                <th>Monitor</th>
+                <th>Due Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>#101</td>
+                <td>Jane Doe</td>
+                <td>School A</td>
+                <td><span class="badge bg-warning text-dark">Needs Review</span></td>
+                <td>ESO - Special</td>
+                <td>2025-08-15</td>
+                <td>
+                    <button class="btn btn-sm btn-primary">View</button>
+                    <button class="btn btn-sm btn-success">Assign Monitor</button>
+                </td>
+            </tr>
+            <tr>
+                <td>#102</td>
+                <td>John Smith</td>
+                <td>School B</td>
+                <td><span class="badge bg-info">In Progress</span></td>
+                <td>HOD - Math</td>
+                <td>2025-08-20</td>
+                <td>
+                    <button class="btn btn-sm btn-primary">View</button>
+                    <button class="btn btn-sm btn-success">Assign Monitor</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

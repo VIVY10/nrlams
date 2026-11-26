@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eMonitoring Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- FullCalendar -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .sidebar {
+      background: #fff;
+      border-left: 1px solid #dee2e6;
+      padding: 1rem;
+    }
+    .stats-card {
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .fc {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid py-4">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold text-primary"><i class="bi bi-speedometer2 me-2"></i> eMonitoring Dashboard</h3>
+    <div>
+      <button class="btn btn-sm btn-outline-secondary me-2"><i class="bi bi-file-earmark-text"></i> Export PDF</button>
+      <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#newScheduleModal">
+        <i class="bi bi-calendar-plus me-1"></i> New Schedule
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Main Content -->
+    <div class="col-lg-9">
+      <!-- Tabs -->
+      <ul class="nav nav-tabs mb-3" id="monitoringTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="calendar-tab" data-bs-toggle="tab" data-bs-target="#calendarView" type="button" role="tab">
+            <i class="bi bi-calendar3 me-1"></i> Calendar
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="schedule-tab" data-bs-toggle="tab" data-bs-target="#scheduleView" type="button" role="tab">
+            <i class="bi bi-list-task me-1"></i> Schedule List
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="reports-tab" data-bs-toggle="tab" data-bs-target="#reportsView" type="button" role="tab">
+            <i class="bi bi-clipboard-check me-1"></i> Reports
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Calendar View -->
+        <div class="tab-pane fade show active" id="calendarView" role="tabpanel">
+          <div id="calendar"></div>
+        </div>
+
+        <!-- Schedule List -->
+        <div class="tab-pane fade" id="scheduleView" role="tabpanel">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Monitor</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="scheduleTable">
+                  <!-- Rows populated by backend -->
+                  <tr>
+                    <td>2025-09-10</td>
+                    <td>Classroom Monitoring</td>
+                    <td>Mr. Banda</td>
+                    <td><span class="badge bg-warning">Pending</span></td>
+                    <td><button class="btn btn-sm btn-outline-primary submit-report-btn">Submit Report</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="tab-pane fade" id="reportsView" role="tabpanel">
+          <ul class="nav nav-pills mb-3" id="reportTabs">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#completedReports">✅ Completed</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#flaggedReports">⚠️ Flagged</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#escalatedReports">🔄 Escalated</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="completedReports">Completed reports go here</div>
+            <div class="tab-pane fade" id="flaggedReports">Flagged reports go here</div>
+            <div class="tab-pane fade" id="escalatedReports">Escalated reports go here</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-3 sidebar">
+      <h6 class="fw-bold mb-3">Quick Stats</h6>
+      <div class="stats-card bg-light">
+        <p class="mb-1"><strong>12</strong> Scheduled</p>
+        <p class="mb-1"><strong>8</strong> Completed</p>
+        <p class="mb-1"><strong>3</strong> Flagged</p>
+        <p class="mb-0"><strong>1</strong> Escalated</p>
+      </div>
+      <h6 class="fw-bold mt-4 mb-3">Filters</h6>
+      <select class="form-select mb-2">
+        <option>All Types</option>
+        <option>Classroom</option>
+        <option>Intervention</option>
+        <option>Inspection</option>
+      </select>
+      <input type="date" class="form-control mb-2">
+      <button class="btn btn-sm btn-outline-secondary w-100">Apply Filter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Submit Report Modal -->
+<div class="modal fade" id="submitReportModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form id="reportForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Submit Monitoring Report</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Performance Score (%)</label>
+            <input type="number" class="form-control" name="score" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Comments</label>
+            <textarea class="form-control" rows="3" name="comments"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Upload Evidence</label>
+            <input type="file" class="form-control" name="evidence">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- FullCalendar -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Init calendar
+    const calendarEl = document.getElementById("calendar");
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: "dayGridMonth",
+      events: "/api/assignments/calendar-events",
+      eventClick: function(info) {
+        Swal.fire("Upcoming Event", `Monitoring schedule for ${info.event.title}`, "info");
+      }
+    });
+    calendar.render();
+
+    // Handle submit report button
+    document.querySelectorAll(".submit-report-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        new bootstrap.Modal(document.getElementById("submitReportModal")).show();
+      });
+    });
+
+    // Handle form submission
+    document.getElementById("reportForm").addEventListener("submit", e => {
+      e.preventDefault();
+      Swal.fire("Success", "Report submitted successfully!", "success");
+      bootstrap.Modal.getInstance(document.getElementById("submitReportModal")).hide();
+    });
+  });
+</script>
+
+</body>
+</html>

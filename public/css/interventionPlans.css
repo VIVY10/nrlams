@@ -1,0 +1,111 @@
+/* interventionPlans.css */
+
+.intervention-container {
+    background-color: #f8f9fc;
+    min-height: 100vh;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+  
+  .header-section h2 {
+    font-size: 2.5rem;
+  }
+  
+  .header-section p {
+    font-size: 1.1rem;
+  }
+  
+  .card {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .card-header {
+    font-weight: bold;
+    font-size: 1.25rem;
+  }
+  
+  .table thead th {
+    font-weight: 600;
+    font-size: 0.95rem;
+    background-color: #f1f3f7;
+    color: #495057;
+  }
+  
+  .table tbody tr:hover {
+    background-color: #f8f9fa;
+  }
+  
+  .avatar-sm {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .avatar-initials {
+    display: inline-flex;
+    width: 100%;
+    height: 100%;
+    font-weight: bold;
+    font-size: 1rem;
+    background-color: #cfe2ff;
+    color: #0d6efd;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  
+  .btn-primary {
+    background-color: #0d6efd;
+    border: none;
+  }
+  
+  .btn-primary:hover {
+    background-color: #0b5ed7;
+  }
+  
+  .badge {
+    font-size: 0.85rem;
+    padding: 0.5em 0.7em;
+    border-radius: 20px;
+  }
+  
+  .empty-state {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 50px 30px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+  }
+  
+  .empty-state-icon i {
+    color: #28a745;
+  }
+  
+  .empty-state h3 {
+    font-weight: 600;
+  }
+  
+  .empty-state button {
+    margin-top: 20px;
+  }
+  
+  .card-footer small {
+    font-size: 0.85rem;
+  }
+  
+  .table-responsive {
+    overflow-x: auto;
+  }
+  
+  @media (max-width: 768px) {
+    .header-section h2 {
+      font-size: 2rem;
+    }
+    
+    .header-section p {
+      font-size: 1rem;
+    }
+  }
+  

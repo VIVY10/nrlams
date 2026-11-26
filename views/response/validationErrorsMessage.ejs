@@ -1,0 +1,56 @@
+<style nonce="<%= nonce %>">
+    .alert {
+        --alert-bg: #fef2f2;
+        --alert-border: #fecaca;
+        --alert-text: #991b1b;
+        --alert-accent: #dc2626;
+
+        background-color: var(--alert-bg);
+        border: 1px solid var(--alert-border);
+        color: var(--alert-text);
+        padding: 16px 20px;
+        margin: 0 0 24px;
+        border-radius: 10px;
+        font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+        line-height: 1.5;
+        text-align: center;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: all 0.35s ease;
+    }
+
+    .alert.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .alert ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .alert li {
+        margin: 8px 0;
+    }
+
+    .alert li:not(:last-child) {
+        border-bottom: 1px solid rgba(220, 38, 38, 0.12);
+        padding-bottom: 8px;
+    }
+
+    .alert li:last-child {
+        margin-bottom: 0;
+    }
+</style>
+
+<% if (errors && errors.length > 0) { %>
+    <div class="alert alert-danger show" role="alert">
+        <ul>
+            <% errors.forEach(function(error) { %>
+                <li><%= error.msg %></li>
+            <% }); %>
+        </ul>
+    </div>
+<% } %>

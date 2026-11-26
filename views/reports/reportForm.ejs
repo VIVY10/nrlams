@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Report: Lesson Plan Implementation Analysis</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #16a085;
+            --light-gray: #f8f9fa;
+            --dark-gray: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 800px;
+            padding: 25px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+        
+        h1 {
+            color: var(--dark-gray);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 12px;
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            font-weight: 600;
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            margin-top: 25px;
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            font-weight: 500;
+        }
+        
+        h3 {
+            color: var(--accent-color);
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            color: #495057;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 0 5px;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            padding: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+            outline: none;
+        }
+        
+        .upload-section {
+            border-top: 1px dashed #ced4da;
+            padding-top: 25px;
+            margin-top: 35px;
+        }
+        
+        /* Custom Upload Button Styles */
+        .upload-container {
+            margin-bottom: 25px;
+        }
+        
+        .upload-btn-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .custom-upload-btn {
+            border: 2px dashed #ced4da;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            background-color: var(--light-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+        
+        .custom-upload-btn:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        .custom-upload-btn i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .custom-upload-btn .btn-text {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .custom-upload-btn .sub-text {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .file-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-info-container {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            display: none;
+        }
+        
+        .file-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .file-name {
+            font-weight: 500;
+            color: var(--dark-gray);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 70%;
+        }
+        
+        .file-size {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .remove-file {
+            color: #dc3545;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .remove-file:hover {
+            color: #c82333;
+        }
+        
+        /* Submit Button */
+        #submitBtn {
+            background-color: var(--accent-color);
+            border: none;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+        
+        #submitBtn:hover {
+            background-color: #138a72;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin-top: 15px;
+            }
+            
+            textarea {
+                min-height: 100px;
+                padding: 12px;
+            }
+            
+            .custom-upload-btn {
+                padding: 25px 15px;
+            }
+            
+            .custom-upload-btn i {
+                font-size: 2rem;
+            }
+            
+            .custom-upload-btn .btn-text {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+                border-radius: 8px;
+            }
+            
+            .section {
+                margin-bottom: 25px;
+            }
+            
+            .upload-section {
+                padding-top: 20px;
+                margin-top: 25px;
+            }
+            
+            .d-flex.justify-content-between {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            #submitBtn {
+                width: 100%;
+                margin-top: 10px;
+            }
+            
+            .form-check {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form id="reportForm">
+            <h1 class="mb-4">Technical Report: Lesson Plan Implementation Analysis</h1>
+            
+            <h2 class="mb-3">Table of Contents</h2>
+            
+            <div class="section mb-4">
+                <h3 class="mb-3">1. Executive Summary</h3>
+                <h4 class="mb-2">Key Findings from Lesson Plan Analysis</h4>
+                <h4 class="mb-3">Summary of Teaching Effectiveness Across Associations</h4>
+                <textarea class="form-control mb-3" id="executiveSummary" placeholder="Enter summary..." rows="4"></textarea>
+            </div>
+            
+            <div class="section mb-4">
+                <h2 class="mb-3">Top Performing Subjects and Topics</h2>
+                <textarea class="form-control mb-3" id="topSubjects" placeholder="Enter top subjects and topics..." rows="4"></textarea>
+                
+                <h3 class="mb-3">Geographic Distribution Patterns</h3>
+                <textarea class="form-control mb-3" id="geographicPatterns" placeholder="Enter geographic patterns..." rows="4"></textarea>
+                
+                <h3 class="mb-3">Priority Recommendations</h3>
+                <textarea class="form-control mb-3" id="recommendations" placeholder="Enter recommendations..." rows="4"></textarea>
+            </div>
+            
+            <div class="upload-section mt-4">
+
+                <h3 class="mb-3">Upload Filled Word Document</h3>
+                
+                <div class="upload-container">
+                    <div class="upload-btn-wrapper">
+                        <div class="custom-upload-btn">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <div class="btn-text">Click to upload file</div>
+                            <div class="sub-text">DOC, DOCX (Max. 10MB)</div>
+                            <input type="file" class="file-input" id="fileUpload" accept=".doc,.docx">
+                        </div>
+                    </div>
+                    <div class="file-info-container" id="fileInfoContainer">
+                        <div class="file-info">
+                            <div>
+                                <span class="file-name" id="fileName">filename.docx</span>
+                                <span class="file-size" id="fileSize">2.4 MB</span>
+                            </div>
+                            <i class="fas fa-times remove-file" id="removeFile"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <label class="form-check-label" for="agreeTerms">
+                            I confirm all information is accurate
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Report
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>Success!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <i class="fas fa-check-circle text-success mb-3" style="font-size: 3rem;"></i>
+                    <h4 class="mb-3">Your report has been submitted successfully!</h4>
+                    <p>You will receive a confirmation email shortly.</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-success px-4" data-bs-dismiss="modal">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 for responses -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // File upload handling
+            const fileUpload = document.getElementById('fileUpload');
+            const fileInfoContainer = document.getElementById('fileInfoContainer');
+            const fileName = document.getElementById('fileName');
+            const fileSize = document.getElementById('fileSize');
+            const removeFile = document.getElementById('removeFile');
+            
+            fileUpload.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    const file = this.files[0];
+                    fileName.textContent = file.name;
+                    
+                    // Format file size
+                    const sizeInMB = (file.size / (1024*1024)).toFixed(2);
+                    fileSize.textContent = sizeInMB + ' MB';
+                    
+                    fileInfoContainer.style.display = 'block';
+                }
+            });
+            
+            removeFile.addEventListener('click', function() {
+                fileUpload.value = '';
+                fileInfoContainer.style.display = 'none';
+            });
+            
+            // Form submission handling
+            const reportForm = document.getElementById('reportForm');
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            
+            reportForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                if (!document.getElementById('agreeTerms').checked) {
+                    alert('Please confirm that all information is accurate');
+                    return;
+                }
+                
+                // Create FormData object
+                const formData = new FormData();
+                formData.append('executiveSummary', document.getElementById('executiveSummary').value);
+                formData.append('topSubjects', document.getElementById('topSubjects').value);
+                formData.append('geographicPatterns', document.getElementById('geographicPatterns').value);
+                formData.append('recommendations', document.getElementById('recommendations').value);
+                
+                if (fileUpload.files.length > 0) {
+                    formData.append('document', fileUpload.files[0]);
+                }
+                
+                // Simulate form submission with loading state
+                const submitBtn = document.getElementById('submitBtn');
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Processing...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    console.log('Form submitted with:', Object.fromEntries(formData));
+                    successModal.show();
+                    
+                    // Reset form
+                    reportForm.reset();
+                    fileInfoContainer.style.display = 'none';
+                    submitBtn.innerHTML = originalBtnText;
+                    submitBtn.disabled = false;
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
+
+<!-- <!DOCTYPE html> -->
+<!-- <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Report: Lesson Plan Implementation Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 20px;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+        }
+        h3 {
+            color: #16a085;
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+        }
+        h4 {
+            font-size: clamp(1rem, 2.2vw, 1.1rem);
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 100px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        .upload-section {
+            border-top: 1px dashed #ccc;
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+        .upload-btn {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+        .no-file {
+            color: #777;
+            font-style: italic;
+            margin-left: 10px;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+        .file-input-wrapper {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+            textarea {
+                min-height: 80px;
+            }
+            .upload-section {
+                padding-top: 15px;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .file-input-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .no-file {
+                margin-left: 0;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container mt-3 mt-md-5 mb-5">
+        <form id="reportForm">
+            <h1 class="mb-4">Technical Report: Lesson Plan Implementation Analysis</h1>
+            
+            <h2 class="mb-3">Table of Contents</h2>
+            
+            <div class="section mb-4">
+                <h3 class="mb-3">1. Executive Summary</h3>
+                <h4 class="mb-2">Key Findings from Lesson Plan Analysis</h4>
+                <h4 class="mb-3">Summary of Teaching Effectiveness Across Associations</h4>
+                <textarea class="form-control mb-3" id="executiveSummary" placeholder="Enter summary..." rows="4"></textarea>
+            </div>
+            
+            <div class="section mb-4">
+                <h2 class="mb-3">Top Performing Subjects and Topics</h2>
+                <textarea class="form-control mb-3" id="topSubjects" placeholder="Enter top subjects and topics..." rows="4"></textarea>
+                
+                <h3 class="mb-3">Geographic Distribution Patterns</h3>
+                <textarea class="form-control mb-3" id="geographicPatterns" placeholder="Enter geographic patterns..." rows="4"></textarea>
+                
+                <h3 class="mb-3">Priority Recommendations</h3>
+                <textarea class="form-control mb-3" id="recommendations" placeholder="Enter recommendations..." rows="4"></textarea>
+            </div>
+            
+            <div class="upload-section mt-4">
+                <h4 class="mb-3">Upload Filled Word Document</h4>
+                
+                <div class="input-group mb-3">
+                    <input type="file" class="form-control" id="fileUpload" accept=".doc,.docx">
+                </div>                
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <label class="form-check-label" for="agreeTerms">
+                            I confirm all information is accurate
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4 upload-btn" id="upload-btn">Submit Report</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html> -->

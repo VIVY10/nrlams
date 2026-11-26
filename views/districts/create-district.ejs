@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register District</title>
+    <link rel="stylesheet" href="/css/main2.css">
+</head>
+
+<body>
+
+    <div class="user_registration_container">
+
+        <div class="user_registration_title">
+            District Registration
+        </div>
+
+        <div class="content">
+
+            <% if (locals.errors && locals.errors.length > 0) { %>
+                <div class="error-messages">
+                    <% locals.errors.forEach(error => { %>
+                        <p class="error"><%= error.msg %></p>
+                    <% }) %>
+                </div>
+            <% } %>
+
+            <form class="user-registration-form" id="district-registration-form">
+                <div class="user-details">
+                    <div class="input-box">
+                        <% if (locals.provinces && locals.provinces.length > 0) { %>
+                            <span class="details">Province</span>
+                            <select class="form-select" name="province_id" id="province_id" required>
+                                <option selected disabled value="">Choose province</option>
+                                <% provinces.forEach(p => { %>
+                                    <option value="<%= p.province_id %>"><%= p.province_name %></option>
+                                <% }) %>
+                            </select>
+                        <% } %>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">District Name</span>
+                        <input type="text" name="district_name" id="district_name" placeholder="Enter district name" required>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">District Code</span>
+                        <input type="text" name="district_code" id="district_code" placeholder="Enter district code" required>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">Education Office Address</span>
+                        <input type="text" name="education_office_address" id="education_office_address" placeholder="Enter office address" required>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">Phone Number</span>
+                        <input type="tel" name="contact_number" id="contact_number" placeholder="Enter office phone number" required>
+                    </div>
+
+                </div>
+
+                <div class="save-btn button" id="save-dist">
+                    <input type="submit" id="dist-btn" value="Save">
+                </div>
+
+            </form>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="/scripts/districts.js"></script>
+
+</body>
+</html>

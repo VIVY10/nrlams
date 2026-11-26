@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Province Registration
+    </title>
+    <link rel="stylesheet" href="/css/main2.css">
+</head>
+
+<body>
+    <div class="user_registration_container">
+        <div class="user_registration_title">
+            Province Registration
+        </div>
+        <div class="content">
+            <% if (locals.errors && locals.errors.length> 0) { %>
+                <div class="error-messages">
+                    <% errors.forEach(error=> { %>
+                        <p class="error">
+                            <%= error.msg %>
+                        </p>
+                        <% }) %>
+                </div>
+                <% } %>
+                    <form class="user-registration-form" id="province-registration-form">
+                        <div class="user-details">
+                            <div class="input-box">
+                                <span class="details">Province Name</span>
+                                <input type="text" name="province_name" id="province_name" placeholder="Enter province name" required>
+                            </div>
+                            <div class="input-box">
+                                <span class="details">Province Code</span>
+                                <input type="text" name="province_code" id="province_code" placeholder="Enter province code" required>
+                            </div>
+                        </div>
+                        <!-- Submit button -->
+                        <div class="save-btn button" id="save-pr">
+                            <input type="submit" id="pr-btn" value="Save">
+                        </div>
+                    </form>
+
+                    <!-- Scripts -->
+                    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+                    <script src="/scripts/create-province.js"></script>
+
+</body>
+
+</html>

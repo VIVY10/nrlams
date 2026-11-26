@@ -1,0 +1,83 @@
+<style nonce="<%= nonce %>">
+    .alert {
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 0 0 24px;
+        font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+        line-height: 1.5;
+        text-align: center;
+        transition: opacity 0.4s ease, transform 0.3s ease;
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    .alert.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .alert-danger {
+        color: #721c24;                    /* dark red - good contrast */
+        background-color: #f8d7da;         /* soft red background */
+        border: 1px solid #f5c6cb;
+        box-shadow: 0 2px 8px rgba(220, 53, 69, 0.08);
+    }
+
+    .alert-info {
+        color: #0c5460;
+        background-color: #d1ecf1;
+        border: 1px solid #bee5eb;
+    }
+
+    .alert-success {
+        color: #155724;
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+    }
+
+    .alert ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .alert li {
+        margin: 0;
+    }
+
+    .alert a {
+        color: inherit;
+        text-decoration: underline;
+        font-weight: 500;
+    }
+
+    .alert a:hover {
+        text-decoration: none;
+        opacity: 0.9;
+    }
+
+    @media (max-width: 576px) {
+        .alert {
+            padding: 14px 16px;
+            font-size: 0.98rem;
+        }
+    }
+</style>
+
+<% if (message && message.length > 0) { %>
+    <div class="alert alert-danger show" role="alert">
+        <ul>
+            <li><%= message %></li>
+        </ul>
+    </div>
+<% } %>
+
+<script nonce="<%= nonce %>">
+    document.addEventListener('DOMContentLoaded', () => {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            // Small delay so transition is visible
+            setTimeout(() => alert.classList.add('show'), 100);
+        });
+    });
+</script>

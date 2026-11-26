@@ -1,0 +1,94 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/styles/interventionPlans.css">
+<div class="intervention-container">
+  <div class="container py-4">
+    <div class="header-section mb-5 text-center">
+      <h2 class="display-5 fw-bold text-primary mb-3">Intervention Plans for Low Performing Teachers</h2>
+      <p class="lead text-muted">Monitor and support teacher improvement with targeted intervention plans</p>
+    </div>
+
+    <% if (lowPerformingTeacher.length> 0) { %>
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Active Intervention Cases</h5>
+            <span class="badge bg-white text-primary">
+              <%= lowPerformingTeacher.length %> cases
+            </span>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="ps-4">School Name</th>
+                  <th>Teacher Name</th>
+                  <th>Teacher Email</th>
+                  <th>Supervising Officer</th>
+                  <th>Target Areas</th>
+                  <th class="text-end pe-4">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% lowPerformingTeacher.forEach(item=> { %>
+                  <tr class="intervention-row">
+                    <td class="ps-4 fw-semibold">
+                      <%= item.school_name %>
+                    </td>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-sm me-2">
+                          <span class="avatar-initials bg-light-primary text-primary rounded-circle">
+                              <% const full_name = (item.fname || '') + ' ' + (item.lname || '') %>
+                              <%= full_name.split(' ').filter(n => n).map(n => n[0]).join('').toUpperCase() %>
+                          </span>
+                        </div>
+                        <%= item.fname %> <%= item.lname %>
+                      </div>
+                    </td>
+                    <td><a href="mailto:<%= item.email %>" class="text-decoration-none"><%= item.email %></a></td>
+                    <td><span class="badge bg-light text-dark"><%= item.officer_name %></span></td>
+                    <td><span class="badge bg-light text-dark"><%= item.comments %></span></td>
+                    <td class="text-end pe-4">
+                      <a href="/api/reports/generateinterventionplan/<%= item.monitoring_id %>" class="btn btn-sm btn-primary rounded-pill px-3 py-1">
+                        <i class="fas fa-file-contract me-1"></i> Generate Plan
+                      </a> 
+                       <!-- <button class="btn btn-sm btn-primary rounded-pill px-3 py-1" id="generatePlanBtn">
+                        <i class="fas fa-file-contract me-1"></i> Generate Plan
+                       </button> -->
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-footer bg-light py-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">Last updated: <%= new Date().toLocaleString() %></small>
+            <button class="btn btn-sm btn-outline-primary">
+              <i class="fas fa-download me-1"></i> Export Data
+            </button>
+          </div>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="empty-state text-center py-5">
+        <div class="empty-state-icon mb-4">
+          <i class="fas fa-check-circle fa-4x text-success"></i>
+        </div>
+        <h3 class="h4 text-success mb-3">No intervention needed!</h3>
+        <p class="text-muted mb-4">All teachers have assigned plans or are currently meeting performance expectations. 🎉</p>
+        <button class="btn btn-outline-primary" id="viewPerformanceDashboardBtn">
+          <i class="fas fa-chart-line me-1"></i> View Performance Dashboard
+        </button>
+      </div>
+    <% } %>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<!-- <script src="/scripts/main2.js"></script> -->
+ <!-- SweetAlert2 for responses -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
