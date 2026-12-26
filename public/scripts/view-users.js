@@ -1,5 +1,7 @@
 let users = [];
 
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
+
 const userData = async () => {
     return await (await fetch('/allusers')).json();
 };
@@ -28,7 +30,13 @@ const els = {
     selectAll: document.getElementById('selectAll')
 };
 
-const ALLOWEDTOREGISTER = ['Super Admin', 'Provincial Admin', 'DESO', 'District Admin']
+const ALLOWEDTOREGISTER = [
+    'Super Admin', 
+    'National Resource Centre Coordinator', 
+    'Provincial Resource Centre Coordinator', 
+    'District Resource Centre Coordinator'
+]
+
 const userRoleElement = document.getElementById('user-role');
 const userRole = userRoleElement.textContent.trim()
 
@@ -52,8 +60,8 @@ async function init() {
         district: u.district_name || '',
         zone: u.zone_name || '',
         school: u.school_name || '',
-        role: u.role_name || 'User', // fallback if no role
-        active: true // or u.active if from API
+        role: u.role_name || 'User', 
+        active: u.active || true
     }));
 
     populateProvinceOptions();
@@ -152,15 +160,14 @@ function populateSchools(province, district, zone) {
     schools.forEach(s => els.schoolSelect.add(new Option(s, s)));
     els.schoolSelect.disabled = schools.length === 0;
 }
-
+ 
 /* populate roles */
 const HIERARCHY = {
-    'Super Admin': ['Provincial Admin', 'SESO', 'PESO', 'District Admin', 'DESO', 'ESO GI', 'ESO ODL', 'School Admin', 'Teacher', 'HOD'],
-    'Provincial Admin': ['Provincial Admin', 'SESO', 'PESO', 'District Admin', 'DESO', 'ESO GI', 'ESO ODL', 'School Admin', 'Teacher', 'HOD'],
-    'PESO': ['Provincial Admin', 'SESO', 'PESO', 'District Admin', 'DESO', 'ESO GI', 'ESO ODL', 'School Admin', 'Teacher', 'HOD'],
-    'District Admin': ['District Admin', 'DESO', 'ESO GI', 'ESO ODL', 'School Admin', 'Teacher', 'HOD'],
-    'DESO': ['District Admin', 'DESO', 'ESO GI', 'ESO ODL', 'School Admin', 'Teacher', 'HOD'],
-    'School Admin': ['School Admin', 'Teacher', 'HOD']
+    'super_admin': ['Super Admin', 'National Resource Centre Cordinator', 'Provincial Resource Centre Cordinator', 'District Resource Centre Cordinator', 'School User'],
+    'NRCC': ['National Resource Centre Cordinator', 'Provincial Resource Centre Cordinator', 'District Resource Centre Cordinator', 'School User'],
+    'PRCC': ['Provincial Resource Centre Cordinator', 'District Resource Centre Cordinator', 'School User'],
+    'DRCC': ['District Resource Centre Cordinator', 'School User'],
+    'School': ['School User']
 };
 
 const loadRoles = () => {

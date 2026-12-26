@@ -16,13 +16,11 @@
             Province Registration
         </div>
         <div class="content">
-            <% if (locals.errors && locals.errors.length> 0) { %>
-                <div class="error-messages">
-                    <% errors.forEach(error=> { %>
+            <% if (flash) { %>
+                <div class="error-messages">                    
                         <p class="error">
-                            <%= error.msg %>
+                            <%= flash %>
                         </p>
-                        <% }) %>
                 </div>
                 <% } %>
                     <form class="user-registration-form" id="province-registration-form">
@@ -30,6 +28,7 @@
                             <div class="input-box">
                                 <span class="details">Province Name</span>
                                 <input type="text" name="province_name" id="province_name" placeholder="Enter province name" required>
+                                <input type="hidden" name="_csrf" value="<%= csrf %>">
                             </div>
                             <div class="input-box">
                                 <span class="details">Province Code</span>

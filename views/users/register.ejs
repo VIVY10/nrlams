@@ -26,6 +26,7 @@
         </div>
         <% } %>
           <form class="user-registration-form" id="user-registration-form">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
             <input type="number" id="user_id" name="user_id" value="<%= user_id %>" hidden readonly>
             <input type="text" id="registration_officer_role_name" name="registration_officer_role_name" value="<%= user_role_name %>" hidden readonly>
             <div class="user-details">
@@ -67,7 +68,7 @@
               <!-- User Role -->
               <div class="input-box">
                 <span class="details">UserType</span>
-                <% if(locals.userRoles && locals.userRoles.length> 0){ %>
+                <% if(userRoles && userRoles.length > 0){ %>
                   <select class="form-select" name="role" id="userRole" required>
                     <option selected disabled value="">Choose user type</option>
                     <% userRoles.forEach(role=> { %>

@@ -82,7 +82,7 @@ class Analytics {
       // INSERT into user_activity_logs
       // Note: include id column explicitly because your CREATE TABLE shows id NOT auto_increment.
       const insertActivitySql = `
-        INSERT INTO user_activity_logs
+        INSERT INTO system_logs
         (id, user_id, session_id, activity_type, details, ip_address, user_agent, url, method,
          country, country_code, city, timezone, created_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
@@ -248,7 +248,7 @@ static async logUserActivity(user, type, start, end) {
                 l.created_at,
                 u.username AS user_name,
                 u.email AS user_email
-            FROM user_activity_logs l
+            FROM system_logs l
             LEFT JOIN users u ON l.user_id = u.user_id
             WHERE (u.username LIKE ? OR ? = '')
             AND (l.activity_type LIKE ? OR ? = '')
@@ -276,11 +276,11 @@ static async logUserActivity(user, type, start, end) {
   /**
    * Get heatmap (most visited pages last 24h)
    */
-  static async getHeatmap(limit = 20) {
+  static async heatmap(limit = 20) {
     try {
       const [rows] = await db.execute(
         `SELECT url AS page, COUNT(*) AS count
-         FROM user_activity_logs
+         FROM system_logs
          WHERE created_at >= NOW() - INTERVAL 24 HOUR
          GROUP BY url
          ORDER BY count DESC
@@ -300,7 +300,7 @@ static async logUserActivity(user, type, start, end) {
     try {
       const [rows] = await db.execute(
         `SELECT user_id, session_id, activity_type, details, ip_address, url, method, created_at
-         FROM user_activity_logs
+         FROM system_logs
          ORDER BY created_at DESC
          LIMIT ?`,
         [Number(limit)]

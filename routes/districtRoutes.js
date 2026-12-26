@@ -5,11 +5,13 @@ const { saveDistrict, updateDistrict, idValidator, provinceIdValidator } = requi
 const { validate } = require('../validators/validate.js');
 const { authenticateUser, authorize } = require('../middleware/authMiddleware.js');
 const districtController = require('../controllers/districtController');
+const drcc = require("../controllers/drccController");
+
 const provinceController = require('../controllers/provinceController');
 const { matchedData } = require('express-validator');
 
 // Routes
-router.get('/create-district', authenticateUser('/login'), authorize('Super Admin'),
+router.get('/create-district', authenticateUser(), authorize('super_admin'),
     async (req, res) => {
         let errors = [];
 
@@ -21,7 +23,7 @@ router.get('/create-district', authenticateUser('/login'), authorize('Super Admi
                 errors.push({ msg: "You cannot register a district without a province." });
             }
 
-            return res.render('./districts/create-district', {
+            return res.render('./district/create-district', {
                 provinces,
                 errors
             });
@@ -29,7 +31,7 @@ router.get('/create-district', authenticateUser('/login'), authorize('Super Admi
         } catch (err) {
             errors.push({ msg: "An unexpected error occurred while loading provinces." });
 
-            return res.render('./districts/create-district', {
+            return res.render('./district/create-district', {
                 provinces: [],
                 errors
             });
@@ -38,7 +40,7 @@ router.get('/create-district', authenticateUser('/login'), authorize('Super Admi
 
 
 router.post('/create-district',
-    authenticateUser('/login'), authorize('Super Admin'),
+    authenticateUser(), authorize('super_admin'),
     saveDistrict(), validate, async (req, res) => {
         let connection;
 
@@ -86,7 +88,7 @@ router.post('/create-district',
     });
 
 router.get('/view-districts', authenticateUser('/login'), async (req, res) => {
-    res.render('./districts/view-districts')
+    res.render('./district/view-districts')
 })
  
 
@@ -109,6 +111,14 @@ router.get('/districtsByProvinceId/:provinceId', authenticateUser('/login'),
         }
     });
 
+
+router.use("/district", authenticateUser, authorize("drcc"));
+router.get("/district", drcc.dashboard);
+router.post("/district/aggregate", drcc.generate);
+router.get("/district/schools", drcc.schools);
+router.post("/district/schools", drcc.registerUser);
+router.get("/district/school/:id", drcc.school);
+router.post("/district/interventions/:id", drcc.updateIntervention);
 
 // router.get('/admins/:id', authenticateUser('/login'),
 //     idValidator(), validate, districtController.getAdmins);

@@ -1,0 +1,8 @@
+<% if (!dist.total) { %><p class="muted">No assessment data for this period yet.</p><% } else { %>
+<div class="scroll"><table class="dist"><thead><tr><th>Grade</th><% LEVELS.forEach(l => { %><th><%= l.label %></th><% }) %><th>Total</th><th>% at benchmark</th><th>Distribution</th></tr></thead><tbody>
+<% [1,2,3].forEach(g => { const row = dist.grades[g], t = row.reduce((a, b) => a + b, 0), p = rowPct(row); %>
+<tr><td>Grade <%= g %></td><% row.forEach(n => { %><td><%= n %></td><% }) %><td><%= t %></td><td><%= p === null ? '–' : p + '%' %></td>
+<td><div class="bar"><% row.forEach((n, i) => { if (t && n) { %><span class="c<%= i %>" style="width:<%= n * 100 / t %>%" title="<%= LEVELS[i].label %>: <%= n %>"></span><% } }) %></div></td></tr>
+<% }) %></tbody></table></div>
+<p class="muted">Benchmark = <%= LEVELS[BENCHMARK].label %> level or above. Overall: <strong><%= pct(dist) %>%</strong> of <%= dist.total %> assessed learners.</p>
+<div class="legend"><% LEVELS.forEach((l, i) => { %><span><i class="c<%= i %>"></i><%= l.label %></span><% }) %></div><% } %>

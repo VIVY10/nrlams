@@ -1,17 +1,19 @@
-const express = require('express');
-const { saveSchool,
+const express = require("express");
+const {
+  saveSchool,
   updateSchool,
   idValidator,
   schoolIdValidator,
-  zoneIdValidator } = require('../validators/schools.js');
-const { districtIdValidator } = require('../validators/districts.js');
-const { validate } = require('../validators/validate.js');
-const { matchedData } = require('express-validator');
-const { authenticateUser, authorize } = require('../middleware/authMiddleware');
-const schoolController = require('../controllers/schoolController');
+  zoneIdValidator,
+} = require("../validators/schools.js");
+const { districtIdValidator } = require("../validators/districts.js");
+const { validate } = require("../validators/validate.js");
+const { matchedData } = require("express-validator");
+const { authenticateUser, authorize } = require("../middleware/authMiddleware");
+const schoolController = require("../controllers/schoolController");
 // const assignmentController = require('../controllers/assignmentController');
 // const userController = require('../controllers/userController');
-const logger = require('../utils/logger');
+const logger = require("../utils/logger");
 
 const router = express.Router();
 
@@ -22,32 +24,46 @@ const router = express.Router();
 // router.get('/districtSchools/:district_id', authenticateUser('/api/auth/login'),
 //   districtIdValidator(), validate, schoolController.GetSchoolsByDistrictId);
 
-router.get('/create-school', authenticateUser('/login'), authorize('Super Admin'),
+router.get(
+  "/create-school",
+  authenticateUser(),
+  authorize("super_admin"),
   async (req, res) => {
-    res.render('./schools/create-school')
-  })
+    res.render("./school/create-school");
+  },
+);
 
-
-router.post('/create-school', authenticateUser('/login'), authorize('Super Admin'),
-  saveSchool(), validate,
+router.post(
+  "/create-school",
+  authenticateUser(),
+  authorize("super_admin"),
+  saveSchool(),
+  validate,
   async (req, res) => {
+    const data = matchedData(req);
 
-    const data = matchedData(req)
+    const { school_name, school_code, district_id, zone_id } = data;
+    const schoolCode = await schoolController.generateSchoolCode();
 
-    const { school_name, school_code, district_id, zone_id } = data
-    const schoolCode = await schoolController.generateSchoolCode()
-
-    const results = await schoolController.getSchoolByCode(school_code)
+    const results = await schoolController.getSchoolByCode(school_code);
     if (results && results.length > 0) {
-      return res.status(400).json({ message: 'School already registered' })
-    } 
-    const resp = await schoolController.createSchool(school_name, schoolCode, district_id, zone_id)
-    res.status(201).json({ message: `school created successfully ID: ${resp}` })
-  })
+      return res.status(400).json({ message: "School already registered" });
+    }
+    const resp = await schoolController.createSchool(
+      school_name,
+      schoolCode,
+      district_id,
+      zone_id,
+    );
+    res
+      .status(201)
+      .json({ message: `school created successfully ID: ${resp}` });
+  },
+);
 
-router.get('/view-zone-schools', async (req, res) => {
-  res.render('./schools/view-schools')
-})
+router.get("/view-zone-schools", async (req, res) => {
+  res.render("./school/view-schools");
+});
 
 // router.put('/update', authenticateUser('/api/auth/login'), authorize('Supper Admin'),
 //   updateSchool(), validate,
@@ -65,27 +81,43 @@ router.get('/view-zone-schools', async (req, res) => {
 // router.delete('/delete/:id', authenticateUser('/api/auth/login'), authorize('Supper Admin'),
 //   idValidator(), validate, schoolController.deleteSchool);
 
-router.get('/zoneSchools/:zone_id', authenticateUser('/login'),
-  zoneIdValidator(), validate, async (req, res) => {
-    const sanitizedData = matchedData(req)
-    const { zone_id } = sanitizedData;
-    let data = ''
+const allowedStaff = [
+  authenticateUser(),
+  authorize(["super_admin", "NRCC", "PRCC", "DRCC"]),
+];
+
+router.get(
+  "/zoneSchools/:zone_id",
+  ...allowedStaff,
+  zoneIdValidator(),
+  validate,
+  async (req, res) => {
     try {
-      if (req.user.role_name == 'Super Admin') {
-        data = await schoolController.getSchoolsByZoneId(zone_id)
-      }
-      else if (req.user.role_name == 'DESO') {
-        data = await schoolController.getSchoolsByZoneId(zone_id)
-      }
-      else if (req.user.role_name == 'School Admin') {
-        const results = await schoolController.getSchoolUserById(req.user.user_id)
-        data = [results]
-      }
+      const sanitizedData = matchedData(req);
+      const { zone_id } = sanitizedData;
+      
+      const data = await schoolController.getSchoolsByZoneId(zone_id);
+       res.json(data);
+       
     } catch (err) {
-      res.status(500).json({ success: false, message: 'Error fetching schools', error: err.message });
+      res
+        .status(500)
+        .json({
+          success: false,
+          message: "Error fetching schools",
+          error: err.message,
+        });
     }
-    res.json(data)
-  });
+   
+  },
+);
+
+router.get("/school", schoolController.dashboard);
+router.get("/school/learners", schoolController.learners);
+router.post("/school/learners", schoolController.addLearner);
+router.post("/school/learners/:id/remove", schoolController.removeLearner);
+router.get("/school/assess", schoolController.assessForm);
+router.post("/school/assess", schoolController.assessSave);
 
 // // Performance
 // router.get('school-performance/:id', authenticateUser('/api/auth/login'),
@@ -159,7 +191,7 @@ router.get('/zoneSchools/:zone_id', authenticateUser('/login'),
 //   }
 // });
 
-// // Bulk 
+// // Bulk
 // router.post('/import', authenticateUser('/api/auth/login'), authorize('admin'), schoolController.importSchools);
 
 module.exports = router;

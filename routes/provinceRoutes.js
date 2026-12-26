@@ -5,25 +5,24 @@ const { saveProvince, updateProvince, idValidator } = require('../validators/pro
 const { validate } = require('../validators/validate.js');
 const { authenticateUser, authorize } = require('../middleware/authMiddleware');
 const provinceController = require('../controllers/provinceController');
+const prcc = require("../controllers/prccController");
 const { matchedData } = require('express-validator');
 
 // Routes 
-router.get('/create-province', authenticateUser('/login'), authorize('Super Admin'),
+router.get('/create-province', authenticateUser(), authorize('super_admin'),
     async (req, res) => {
-        res.render("./provinces/create-province")
+        res.render("./province/create-province")
     });
 
 
-router.post('/create-province', authenticateUser('/login'),
-    authorize('Super Admin'), saveProvince(), validate, async (req, res) => {
+router.post('/create-province', authenticateUser(),
+    authorize('super_admin'), saveProvince(), validate, async (req, res) => {
         const connection = await db.getConnection();
         await connection.beginTransaction();
 
         try {
             const data = matchedData(req);
             const { province_name, province_code } = data;
-
-            console.log(data)
 
             // Make sure to await DB calls
             const prov = await provinceController.getProvinceByName(province_name, province_code, connection);
@@ -50,7 +49,7 @@ router.post('/create-province', authenticateUser('/login'),
 
 
 router.get('/view-provinces', authenticateUser('/login'), async (req, res) => {
-    res.render('./provinces/view-provinces')
+    res.render('./province/view-provinces')
 })
 
 
@@ -83,5 +82,7 @@ router.delete('/provinces/:id',
     authenticateUser('/login'), authorize('Super Admin'),
     idValidator(), validate, provinceController.delete
 );
+
+router.get("/province", authenticateUser, authorize("prcc"), prcc.dashboard);
 
 module.exports = router;

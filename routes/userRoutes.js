@@ -10,13 +10,9 @@ const schoolController = require('../controllers/schoolController');
 const roleController = require('../controllers/roleController');
 const logger = require('../utils/logger');
  
-router.get('/register',
-  authenticateUser('/login'),
-  authorize('Super Admin'), 
-  validate,
-  userController.showRegistrationForm);
+router.get('/register', authenticateUser(), authorize('super_admin'), validate, userController.showRegistrationForm);
 
-router.post('/register', authenticateUser('/login'), authorize('Super Admin'),
+router.post('/register', authenticateUser('/login'), authorize('super_admin'),
   registerUsers(), validate,
   async (req, res) => {
     const connection = await db.getConnection(); // get connection for transaction
@@ -49,8 +45,6 @@ router.post('/register', authenticateUser('/login'), authorize('Super Admin'),
       const existingUser = await userController.findUserByEmail(email);
       const existUser = await userController.findByUsername(username);
 
-      console.log(existUser)
-
       if (existingUser.length > 0 || existUser.length > 0) {
         await connection.rollback();
         return res.status(400).json({ message: existingUser.length > 0 ? 'Email already registered' : 'Username already registered' });
@@ -60,50 +54,50 @@ router.post('/register', authenticateUser('/login'), authorize('Super Admin'),
       const [userRole] = await roleController.getRoleById(roleId);
 
       // 3. Role-based field checks
-      if (['DEBS', 'ESO GI', 'DESO', 'ESO ODL'].includes(userRole.role_name) && !finalDistrictId) {
+      if (['DRCC', 'ESO GI', 'DESO'].includes(userRole.role_name) && !finalDistrictId) {
         await connection.rollback();
         return res.status(400).json({ message: 'District is required for this role.' });
       }
 
-      if (['Provincial Admin', 'SESO', 'PESO', 'PEO'].includes(userRole.role_name) && !finalProvinceId) {
+      if (['PRCC', 'SESO', 'PESO', 'PEO'].includes(userRole.role_name) && !finalProvinceId) {
         await connection.rollback();
         return res.status(400).json({ message: 'Province is required for this role.' });
       }
 
-      if (['Teacher', 'School Admin'].includes(userRole.role_name) && !finalSchoolId) {
+      if (['school', 'School Admin'].includes(userRole.role_name) && !finalSchoolId) {
         await connection.rollback();
         return res.status(400).json({ message: 'School is required for this role.' });
       }
 
       // 4. School admin rules
-      if (userRole.role_name === 'School Admin') {
-        const schoolAdmin = await schoolController.schoolHeadTeacher(finalSchoolId);
+      // if (userRole.role_name === 'School Admin') {
+      //   const schoolAdmin = await schoolController.schoolHeadTeacher(finalSchoolId);
 
-        if (schoolAdmin.length > 0) {
-          await connection.rollback();
-          return res.status(400).json({ message: 'School Admin already exists for this school.' });
-        }
+      //   if (schoolAdmin.length > 0) {
+      //     await connection.rollback();
+      //     return res.status(400).json({ message: 'School Admin already exists for this school.' });
+      //   }
 
-        // Register School Admin
-        const [results] = await userController.registerUser(
-          final_fname, final_lname, gender, username, email, password,
-          roleId, finalProvinceId, finalDistrictId, finalZoneId, finalSchoolId,
-          connection
-        );
+      //   // Register School Admin
+      //   const [results] = await userController.registerUser(
+      //     final_fname, final_lname, gender, username, email, password,
+      //     roleId, finalProvinceId, finalDistrictId, finalZoneId, finalSchoolId,
+      //     connection
+      //   );
 
-        await schoolController.createSchoolAdmin(finalSchoolId, results.insertId, connection);
+      //   await schoolController.createSchoolAdmin(finalSchoolId, results.insertId, connection);
 
-        await connection.commit();
-        return res.status(201).json({ message: 'School Admin registered successfully' });
-      }
+      //   await connection.commit();
+      //   return res.status(201).json({ message: 'School Admin registered successfully' });
+      // }
 
       // If first user is not admin, block
-      const schoolAdmin = await schoolController.schoolHeadTeacher(finalSchoolId);
+      // const schoolAdmin = await schoolController.schoolHeadTeacher(finalSchoolId);
 
-      if (schoolAdmin.length === 0) {
-        await connection.rollback();
-        return res.status(400).json({ message: 'The first user for a school must be a School Admin.' });
-      }
+      // if (schoolAdmin.length === 0) {
+      //   await connection.rollback();
+      //   return res.status(400).json({ message: 'The first user for a school must be a School Admin.' });
+      // }
 
       // 5. Register non-admin user
       await userController.registerUser(
@@ -123,8 +117,9 @@ router.post('/register', authenticateUser('/login'), authorize('Super Admin'),
     }
   }
 );
-router.get('/view-users', authenticateUser('/login'),
-  authorize('Super Admin', 'DESO', 'School Admin'),
+
+router.get('/view-users', authenticateUser(),
+  authorize('super_admin'),
   async (req, res) => {
     res.render('./users/view-users', {
       userRole: req.user.role_name

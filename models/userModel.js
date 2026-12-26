@@ -7,31 +7,14 @@ class User {
     }
 
         static async findByUsername(username) {
-        const sql = `SELECT 
-                        u.user_id,
-                        u.fname,
-                        u.lname,
-                        u.username,
-                        u.email,
-                        u.password,
-                        r.role_name,
-                        u.status,
-                        u.is_locked,
-                        u.failed_login_attempts,
-                        u.locked_until,
-                        rc.category_name
-                    FROM users u 
-                    JOIN roles r on r.role_id = u.role_id
-                    JOIN role_categories rc on rc.category_id = r.category_id
-                    WHERE username = ?`
-        const rows = await db.execute(sql, [username]);
-        return rows[0];
-    }
-
-        static async getUserById(id) {
-        const [rows] = await db.execute(
-            `SELECT 		
+        const sql = `
+        SELECT 		
             u.user_id,
+            u.password,
+            u.status,
+            u.is_locked,
+            u.failed_login_attempts,
+            u.locked_until,
 			u.fname,
             u.lname,
             u.username,
@@ -52,7 +35,43 @@ class User {
             LEFT JOIN provinces p ON p.province_id = u.province_id
             LEFT JOIN districts d ON d.district_id = u.district_id 
             LEFT JOIN schools s ON s.school_id = u.school_id
-            WHERE u.user_id = ?`, [id]
+            WHERE u.username = ?`
+        const rows = await db.execute(sql, [username]);
+        return rows[0];
+    }
+
+        static async getUserById(id) {
+        const [rows] = await db.execute(
+            `
+            SELECT 		
+            u.user_id,
+            u.password,
+            u.status,
+            u.is_locked,
+            u.failed_login_attempts,
+            u.locked_until,
+			u.fname,
+            u.lname,
+            u.username,
+            u.email,
+            r.role_id,
+			r.role_name, 
+            rc.category_id,
+			rc.category_name,
+            p.province_id,
+            p.province_name,
+            d.district_id,
+            d.district_name,
+            s.school_id,
+            s.school_name
+            FROM users u 
+            JOIN roles r ON u.role_id = r.role_id 
+            JOIN role_categories rc ON r.category_id = rc.category_id 
+            LEFT JOIN provinces p ON p.province_id = u.province_id
+            LEFT JOIN districts d ON d.district_id = u.district_id 
+            LEFT JOIN schools s ON s.school_id = u.school_id
+            WHERE u.user_id = ?
+            `, [id]
         )
         return rows[0];
     }

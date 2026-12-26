@@ -1,0 +1,9 @@
+<%- include('../partials/header') %><h1>New user</h1>
+<form method="post" action="/admin/users" class="card narrow"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>Full name <input name="name" required></label><label>Email <input type="email" name="email" required></label>
+<label>Temporary password (min 10 chars) <input type="password" name="password" minlength="10" required></label>
+<label>Role <select name="role"><% Object.entries(ROLES).forEach(([k, v]) => { %><option value="<%= k %>"><%= v %></option><% }) %></select></label>
+<label>Province (PRCC only) <select name="province_id"><option value="">—</option><% provinces.forEach(p => { %><option value="<%= p.id %>"><%= p.name %></option><% }) %></select></label>
+<label>District (DRCC only) <select name="district_id"><option value="">—</option><% districts.forEach(d => { %><option value="<%= d.id %>"><%= d.name %> (<%= d.province %>)</option><% }) %></select></label>
+<label>School (School user only; one user per school) <select name="school_id"><option value="">—</option><% schools.forEach(s => { %><option value="<%= s.id %>"><%= s.name %> (<%= s.district %>)</option><% }) %></select></label>
+<button>Create user</button></form><%- include('../partials/footer') %>

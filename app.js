@@ -1,107 +1,233 @@
+
 const express = require("express");
 const path = require("path");
 const session = require("express-session");
-const passport = require('passport');
+const passport = require("passport");
 const flash = require("connect-flash");
 const methodOverride = require("method-override");
 
-require('./config/passport.js');
-const { sessionConfig } = require('./config/sessionStore.js');
-const { notFound, errorHandler } = require("./middleware/errorHandler");
-const activityMonitor = require("./middleware/activityMonitor.js")
-const { configureSecurity } = require('./security/security');
+// =======================
+// Configuration
+// =======================
+
+require("./config/passport.js");
+
+const { sessionConfig } = require("./config/sessionStore.js");
+
+const {
+  notFound,
+  errorHandler
+} = require("./middleware/errorHandler");
+
+const { configureSecurity } = require("./security/security");
+const activityMonitor = require('./middleware/activityMonitor.js')
+
+const CONSTANTS = require("./config/constants");
+const Report = require("./models/Report");
+const csrf = require("./middleware/csrf");
+
+// =======================
+// Initialize Express
+// =======================
 
 const app = express();
 
 // =======================
-// Security Middleware (Helmet, CSP, CORS, compression)
+// Security Middleware
+// Helmet, CSP, CORS, compression
 // =======================
-configureSecurity(app); // Must run before sessions, static files, and routes
+
+configureSecurity(app);
+
+// =======================
+// View Engine
+// =======================
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-app.use(express.urlencoded({ extended: false }));
+// =======================
+// Global Application Locals
+// Available in all EJS views
+// =======================
+
+Object.assign(app.locals, {
+  ROLES: CONSTANTS.ROLES,
+  LEVELS: CONSTANTS.LEVELS,
+  PERIODS: CONSTANTS.PERIODS,
+  BENCHMARK: CONSTANTS.BENCHMARK,
+  pct: Report.pct,
+  rowPct: Report.rowPct
+});
+
+// =======================
+// Request Body Middleware
+// =======================
+
+app.use(express.urlencoded({ extended: true }));
+
 app.use(express.json({ limit: "1mb" }));
+
 app.use(methodOverride("_method"));
+
+// =======================
+// Static Files
+// =======================
+
 app.use(express.static(path.join(__dirname, "public")));
+
+// =======================
+// Session Management
+// =======================
 
 app.use(session(sessionConfig));
 
+// =======================
+// Flash Messages
+// =======================
+
+app.use(flash());
 
 // =======================
 // Passport Initialization
 // =======================
-app.use(flash());
-app.use((req, res, next) => {
-  res.locals.currentUser = req.session.user || null;
-  res.locals.successMessages = req.flash("success");
-  res.locals.errorMessages = req.flash("error");
-  next();
-});
+
 app.use(passport.initialize());
 app.use(passport.session());
 
+// =======================
+// CSRF Protection
+// =======================
+
+// Mount your CSRF middleware here if it is not
+// already registered inside configureSecurity().
+// It must execute after session middleware and
+// before routes that require CSRF protection.
+
+app.use(csrf);
 
 // =======================
-// Routes
+// Global Response Locals
 // =======================
-const authRoutes = require('./routes/authRoutes.js');
-const dashboardRoutes = require('./routes/dashboardRoutes.js');
-const homeRoutes = require('./routes/homeRoutes.js')
 
-const userRoutes = require('./routes/userRoutes.js');
-const roleRoutes = require('./routes/roleRoutes.js');
-const provinceRoutes = require('./routes/provinceRoutes.js');
-const districtRoutes = require('./routes/districtRoutes.js');
-const zoneRoutes = require('./routes/zoneRoutes.js');
-const schoolRoutes = require('./routes/schoolRoutes.js');
+app.use((req, res, next) => {
 
-// const analyticsRoutes = require('./routes/analyticsRoutes');
-// const assignmentRoutes = require('./routes/assignmentRoutes');
-// const attendanceRoutes = require('./routes/attendanceRoutes');
+  // Authenticated user supplied by Passport
+  res.locals.user = req.user || null;
 
-// const performanceRoutes = require('./routes/performanceRoutes');
+  // Retrieve flash messages once per request
+  const successMessages = req.flash("success");
+  const errorMessages = req.flash("error");
 
-// const reportRoutes = require('./routes/reportRoutes');
+  res.locals.successMessages = successMessages;
+  res.locals.errorMessages = errorMessages;
 
-// const resetPasswordRoutes = require('./routes/passwordRoutes');
+  // Supports the existing header.ejs flash variable
+  res.locals.flash =
+    successMessages[0] ||
+    errorMessages[0] ||
+    null;
 
-
-// =======================
-// activity Monitor attached globally
-// this will be worked on later
-// =======================
-// app.use(activityMonitor);
+  next();
+});
 
 // =======================
-// attach routes globally
+// Access Logging
 // =======================
-app.use('/', homeRoutes);
-app.use('/', authRoutes);
-app.use('/', dashboardRoutes);
 
-app.use('/', userRoutes);
-app.use('/', roleRoutes);
-app.use('/', provinceRoutes);
-app.use('/', districtRoutes);
-app.use('/', zoneRoutes);
-app.use('/', schoolRoutes);
+// app.use((req, res, next) => {
 
-// app.use('/passwords', resetPasswordRoutes)
-// app.use('/analytics', analyticsRoutes);
-// app.use('/assignments', assignmentRoutes);
-// app.use('/attendance', attendanceRoutes);
-// app.use('/performance', performanceRoutes);
+//   res.on("finish", () => {
 
-// app.use('/reports', reportRoutes);
+//     if (
+//       req.user &&
+//       req.method === "GET" &&
+//       res.statusCode < 400
+//     ) {
+//       Log.write(
+//         req,
+//         "access",
+//         `GET ${req.path}`
+//       ).catch((error) => {
+//         console.error("Access logging failed:", error);
+//       });
+//     }
 
+//   });
 
+//   next();
+// });
 
+// =======================
+// Route Imports
+// =======================
 
+const authRoutes = require("./routes/authRoutes.js");
+const dashboardRoutes = require("./routes/dashboardRoutes.js");
+const homeRoutes = require("./routes/homeRoutes.js");
+const nationalRoutes = require("./routes/nationalRoutes.js");
+const adminRoutes = require("./routes/adminRoutes.js")
 
+const userRoutes = require("./routes/userRoutes.js");
+const roleRoutes = require("./routes/roleRoutes.js");
+const provinceRoutes = require("./routes/provinceRoutes.js");
+const districtRoutes = require("./routes/districtRoutes.js");
+const zoneRoutes = require("./routes/zoneRoutes.js");
+const schoolRoutes = require("./routes/schoolRoutes.js");
+const analyticsRoutes = require("./routes/analyticsRoutes");
+
+// Future routes
+// const assignmentRoutes = require("./routes/assignmentRoutes");
+// const attendanceRoutes = require("./routes/attendanceRoutes");
+// const performanceRoutes = require("./routes/performanceRoutes");
+// const reportRoutes = require("./routes/reportRoutes");
+// const resetPasswordRoutes = require("./routes/passwordRoutes");
+
+// =======================
+// Activity Monitoring
+// =======================
+
+app.use(activityMonitor);
+
+// =======================
+// Application Routes
+// =======================
+
+app.use("/", homeRoutes);
+app.use("/", authRoutes);
+app.use("/", dashboardRoutes);
+app.use("/", nationalRoutes);
+app.use("/", adminRoutes);
+
+app.use("/", userRoutes);
+app.use("/", roleRoutes);
+app.use("/", provinceRoutes);
+app.use("/", districtRoutes);
+app.use("/", zoneRoutes);
+app.use("/", schoolRoutes);
+app.use("/", analyticsRoutes);
+
+// Future routes
+// app.use("/passwords", resetPasswordRoutes);
+// app.use("/assignments", assignmentRoutes);
+// app.use("/attendance", attendanceRoutes);
+// app.use("/performance", performanceRoutes);
+// app.use("/reports", reportRoutes);
+
+// =======================
+// 404 Handler
+// =======================
 
 app.use(notFound);
+
+// =======================
+// Global Error Handler
+// =======================
+
 app.use(errorHandler);
+
+// =======================
+// Export Application
+// =======================
 
 module.exports = app;

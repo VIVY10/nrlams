@@ -3,7 +3,7 @@ const User = require('../models/userModel');
 // const Province = require('../models/provinceModel');
 // const District = require('../models/districtModel');
 const Role = require('../models/roleModel');
-// const { matchedData } = require('express-validator');
+const { matchedData } = require('express-validator');
 // require('dotenv').config();
 
  
@@ -75,34 +75,6 @@ exports.findByUsername = async (username) => {
     }
 };
 
-// exports.getUsersBySchoolId = async (req, res) => {
-//     const data = matchedData(req)
-//     const { school_id } = data;
-//     try {
-//         const user = await User.getUsersBySchoolId(school_id);
-//         res.json(user);
-//     } catch (err) {
-//         res.status(500).json({ message: 'Error fetching school users', error: err });
-//     }
-// };
-
-
-
-
-// // Get user by ID
-// exports.getUserByEmail = async (req, res) => {
-//     const data =  matchedData(req)
-//     const { email } = data;
-//     try {
-//         const [user] = await User.getUserByEmail(email);
-
-//         if (!user) return res.status(404).json({ message: 'User not found' });
-//         res.json(user[0]);
-//     } catch (err) {
-//         res.status(500).json({ message: 'Error fetching user', error: err });
-//     }
-// };
-
 // Get user by Email
 exports.findUserByEmail = async (email) => {
     try {
@@ -165,17 +137,17 @@ exports.search = async (req, res) => {
 // };
 
 const HIERARCHY = {
-    'SYSTEM': ['Super Admin'],
-    'PROVINCIAL': ['Provincial Admin', 'SESO', 'PESO'],
-    'DISTRICT': ['District Admin', 'DESO', 'ESO GI', 'ESO ODL'],
-    'SCHOOL': ['School Admin', 'Teacher', 'HOD']
+    'SYSTEM': ['super_admin'],
+    'PROVINCIAL': ['PRCC'],
+    'DISTRICT': ['DRCC'],
+    'SCHOOL': ['school']
 };
 
 
 exports.listUsers = async (req, res) => {
     try {
         const user = req.user;
-        const roleName = user.role_name; // or category_name if that's what you use
+        const roleName = user.role_name;
 
         let province_id = null;
         let district_id = null;

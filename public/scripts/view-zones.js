@@ -26,19 +26,19 @@ $(document).ready(function () {
     };
 
     const ROLES = {
-        system: ['Super Admin'],
-        provincial: ['Provincial Admin', 'SESO', 'PESO'],
-        district: ['District Admin', 'DESO', 'ESO GI', 'ESO ODL'],
-        school: ['School Admin', 'Teacher', 'HOD']
+        system: ['super_admin'],
+        provincial: ['PRCC'],
+        district: ['DRCC'],
+        school: ['school']
     };
 
     // Define hierarchy for picking lower-level roles
-    const HIERARCHY = {
-        'SYSTEM': ['Super Admin'],
-        'PROVINCIAL': ['Provincial Admin', 'SESO', 'PESO'],
-        'DISTRICT': ['District Admin', 'DESO', 'ESO GI', 'ESO ODL'],
-        'SCHOOL': ['School Admin', 'Teacher', 'HOD']
-    };
+    // const HIERARCHY = {
+    //     'SYSTEM': ['Super Admin'],
+    //     'PROVINCIAL': ['Provincial Admin', 'SESO', 'PESO'],
+    //     'DISTRICT': ['District Admin', 'DESO', 'ESO GI', 'ESO ODL'],
+    //     'SCHOOL': ['School Admin', 'Teacher', 'HOD']
+    // };
 
 
     const loadProvinces = () => {

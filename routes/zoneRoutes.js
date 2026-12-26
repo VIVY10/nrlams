@@ -10,14 +10,14 @@ const logger = require('../utils/logger');
 const router = express.Router();
   
 router.get('/create-zone',
-    authenticateUser('/login'), authorize('Super Admin'),
+    authenticateUser(), authorize('super_admin'),
     (req, res) => {
         res.render('./zones/create-zone')
     })
 
 
 router.post('/create-zone',
-    authenticateUser('/login'), authorize('Super Admin'),
+    authenticateUser(), authorize('super_admin'),
     saveZone(), validate,
     async (req, res) => {
 
@@ -33,7 +33,7 @@ router.post('/create-zone',
         res.status(201).json({ message: 'Zone created successfully' })
     })
 
-router.get('/view-zones',authenticateUser('/login'), async (req, res) => {
+router.get('/view-zones',authenticateUser(), async (req, res) => {
     const {role_name, user_id} = req.user
     res.render('./zones/view-zones', {
         user_role_name: role_name,
@@ -43,7 +43,7 @@ router.get('/view-zones',authenticateUser('/login'), async (req, res) => {
 
 
 router.get('/getZonesByDistrictId/:district_id',
-    authenticateUser('/login'), 
+    authenticateUser(), 
     districtIdValidator(), validate,
     async (req, res) => {
         try {
@@ -59,7 +59,7 @@ router.get('/getZonesByDistrictId/:district_id',
 
 //get zone by ID
 router.get('/zone/:id',
-    authenticateUser('/api/auth/login'), 
+    authenticateUser(), 
     idValidator(), validate,
     async (req, res) => {
         try {
@@ -72,33 +72,5 @@ router.get('/zone/:id',
             return res.status(500).json({ error: 'Failed to fetch zone' });
         }
     })
-
-
-// //get zones for schedule monitoring
-// router.get('/getZonesByDistrictId', authenticateUser('/api/auth/login'), async (req, res) => {
-//     let zones = ''
-//     try {
-
-//         if (req.user.role_name == 'DESO') {
-//             const user = await userController.getDistrictUsersById(req.user.user_id);
-//             zones = await zoneController.getZonesByDistrictId(user.district_id)
-//         } else if (req.user.role_name == 'School Admin') {
-//             const school_admin = await schoolController.getSchoolUserById(req.user.user_id)
-//             zones = await zoneController.getZoneById(school_admin.zone_id)
-//         }
-//         res.json(zones)
-
-//     } catch (error) {
-//         logger.log('error', `Error retrieving zones ${error}`);
-//         return res.status(500).json({ error: 'Failed to fetch zones' });
-//     }
-// })
-
-
-// //update zone 
-// router.put('/edit', authenticateUser('/api/auth/login'), editZone(), validate, zoneController.updateZone)
-
-// //delete zone
-// router.delete('/delete/:id', authenticateUser('/api/auth/login'), idValidator(), validate, zoneController.deleteZone)
 
 module.exports = router;

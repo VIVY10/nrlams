@@ -46,7 +46,7 @@ const activityMonitor = async (req, res, next) => {
 
     // Fire & forget to avoid blocking request
     AnalyticsModel.saveUserActivity(req, activityType, details)
-        .catch(err => console.error('Analytics error:'));
+        .catch(err => console.error('Analytics error:', err));
 
     next();
 };

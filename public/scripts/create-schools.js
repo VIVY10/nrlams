@@ -118,10 +118,10 @@ document.getElementById('save-school-btn').addEventListener('click', async (e) =
         }
 
         alert('Registration successful!')
-          window.location.href = '/dashboard';
+          window.location.href = '/view-zone-schools';
     } catch (err) {
         alert('An unexpected error occurred during registration.')
-        window.location.href = '/view-schools'
+        window.location.href = '/view-zone-schools'
     }
 });
 

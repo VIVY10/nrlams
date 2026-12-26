@@ -17,9 +17,9 @@
 
         <div class="content">
 
-            <% if (locals.errors && locals.errors.length > 0) { %>
+            <% if (errors && errors.length > 0) { %>
                 <div class="error-messages">
-                    <% locals.errors.forEach(error => { %>
+                    <% errors.forEach(error => { %>
                         <p class="error"><%= error.msg %></p>
                     <% }) %>
                 </div>
@@ -28,7 +28,7 @@
             <form class="user-registration-form" id="district-registration-form">
                 <div class="user-details">
                     <div class="input-box">
-                        <% if (locals.provinces && locals.provinces.length > 0) { %>
+                        <% if (provinces && provinces.length > 0) { %>
                             <span class="details">Province</span>
                             <select class="form-select" name="province_id" id="province_id" required>
                                 <option selected disabled value="">Choose province</option>
@@ -47,6 +47,7 @@
                     <div class="input-box">
                         <span class="details">District Code</span>
                         <input type="text" name="district_code" id="district_code" placeholder="Enter district code" required>
+                        <input type="hidden" name="_csrf" value="<%= csrf %>">
                     </div>
 
                     <div class="input-box">

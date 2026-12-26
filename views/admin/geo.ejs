@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+    <h1>Provinces, districts &amp; schools</h1>
+    <div class="cards">
+        <form method="post" action="/admin/geo" class="card">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <input type="hidden" name="type" value="province">
+            <h3>Add province</h3>
+            <input name="name" placeholder="Name" required>
+            <button>Add</button>
+        </form>
+        <form method="post" action="/admin/geo" class="card">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <input type="hidden" name="type" value="district">
+            <h3>Add district</h3>
+            <select name="parent_id">
+                <% provinces.forEach(p=> { %><option value="<%= p.id %>">
+                        <%= p.name %>
+                    </option>
+                    <% }) %>
+            </select><input name="name" placeholder="District name" required><button>Add</button>
+        </form>
+        <form method="post" action="/admin/geo" class="card">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <input type="hidden" name="type" value="school">
+            <h3>Add school</h3>
+            <select name="parent_id">
+                <% districts.forEach(d=> { %><option value="<%= d.id %>">
+                        <%= d.name %>
+                    </option>
+                    <% }) %>
+            </select>
+            <input name="name" placeholder="School name" required>
+            <input name="code" placeholder="EMIS code (optional)">
+            <button>Add</button>
+        </form>
+    </div>
+    <h2>Districts (<%= districts.length %>)</h2>
+    <ul class="cols">
+        <% districts.forEach(d=> { %>
+            <li>
+                <%= d.name %>
+                    <span class="muted">
+                        <%= d.province %>
+                    </span>
+            </li>
+            <% }) %>
+    </ul>
+    <h2>Schools (<%= schools.length %>)</h2>
+    <ul class="cols">
+        <% schools.forEach(s=> { %>
+            <li>
+                <%= s.name %>
+                    <span class="muted">
+                        <%= s.district %>
+                    </span>
+            </li>
+            <% }) %>
+    </ul>
+    <%- include('../partials/footer') %>

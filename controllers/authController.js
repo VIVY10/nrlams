@@ -27,18 +27,10 @@ async function resetAttempts(email, ip) {
 }
 
 exports.showLogin = async(req, res) => {
-  if (req.isAuthenticated?.()) {
-    if (['admin', 'teacher'].includes(req.user?.usertype)) {
-      return res.redirect('/dashboard');
-    }
-
-    return req.logout(() => res.render('./auth/login'));
-  }
-
-  res.render('./auth/login', {title: "MOE"});
+  res.render('./auth/login', {title: "login"});
 }
 
-
+ 
 exports.logout = async(req, res) => {
   req.logout(error => {
     if (error) {

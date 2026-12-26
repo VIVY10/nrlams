@@ -1,16 +1,5 @@
 const db = require("../config/database");
 
-exports.updateAttempts = async(id, attempts) => {
-  const rows = await db.query(
-    `UPDATE users
-         SET failed_login_attempts = ?
-         WHERE user_id = ?`,
-    [attempts, id],
-  );
-
-  return rows;
-};
-
 // temporarily lock account after too many attempts
 exports.lock = async (id, attempts, lockedUntil) => {
   const rows = await db.query(
@@ -68,4 +57,29 @@ exports.resetAttempts = async (id) => {
     [0, id],
   );
   return rows;
+};
+
+
+exports.updateAttempts = async (userId) => {
+  const conn = await db.getConnection();
+  try {
+    await conn.beginTransaction();
+    await conn.query(
+      `UPDATE users
+          SET failed_login_attempts = COALESCE(failed_login_attempts, 0) + 1
+        WHERE user_id = ?`,
+      [userId]
+    );
+    const [rows] = await conn.query(
+      `SELECT failed_login_attempts FROM users WHERE user_id = ?`,
+      [userId]
+    );
+    await conn.commit();
+    return Number(rows[0].failed_login_attempts);
+  } catch (e) {
+    await conn.rollback();
+    throw e;
+  } finally {
+    conn.release();
+  }
 };

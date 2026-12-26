@@ -1,8 +1,8 @@
 const router = require("express").Router();
-const dashboardController = require("../controllers/dashboardController");
-const { authenticateUser, authorize } = require('../middleware/authMiddleware');
+const { authenticateUser } = require('../middleware/authMiddleware');
+const {HOME} = require("../config/constants")
 
-// 📍 Dashboard Landing Page (Dynamic by Role)
-router.get('/dashboard', authenticateUser('/login'), dashboardController.showDashboard);
+
+router.get("/dashboard", authenticateUser(), (req, res) => res.redirect(HOME[req.user.role_name]));
  
 module.exports = router;

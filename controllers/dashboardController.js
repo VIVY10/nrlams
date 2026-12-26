@@ -1,64 +1,39 @@
 const dashboardModel = require('../models/dashboardModel');
 const userController = require('./userController');
-const schoolController = require('./schoolController');
-const districtController = require('./districtController');
 const roleController = require('./roleController');
-const zoneController = require('./zoneController');
+const { HOME } = require("../config/constants");
 
 exports.showDashboard = async (req, res) => {
   try {
-    const { user_id } = req.user;
+    const { user_id, role_name } = req.user;
 
     const user = await userController.getUserById(user_id);
     const roleCategories = await roleController.getRoleCategories();
-    const getDistrictDashboardData = async (districtId) => {
-      return {
-        districtSchools: await schoolController.countDistrictSchools(districtId),
-        districtZones: await zoneController.countZonesByDistrictId(districtId),
-        districtUsers: await districtController.districtUsers(districtId),
-        // todaysAttendance: await attendanceController.todayAttendanceDistrictSummary(districtId),
-        // districtReportCount: await reportController.countAllDistrictReports(districtId),
-        // lowPerformingSchools: await schoolController.lowPerformingSchools(districtId),
-        // dataIssues: await schoolController.dataIssues(districtId),
-      };
-    };
-
-    const getSchoolDashboardData = async (school_id) => {
-      return {
-        schoolUsers: [],
-        schoolReportCount: [],
-        dataIssues: []
-        // schoolUsers: await schoolController.countSchoolUsers(school_id),
-        // schoolReportCount: await reportController.countAllSchoolReports(school_id)
-        // dataIssues: await schoolController.dataIssues(school_id),
-      };
-    };
 
     const renderDashboard = (view, data = {}) => {
       if (!view) {
         return res.status(403).json({ message: 'No dashboard available for this role' });
       }
-      res.render(view, { user, ...data });
+      res.redirect(view);
     };
 
     if (roleCategories.SYSTEM.includes(user.category_name)) {
-      return renderDashboard('./dashboard/super-admin-dashboard');
+      return renderDashboard(HOME[role_name]);
     }
 
     if (roleCategories.PROVINCIAL.includes(user.category_name)) {
-      const view = `./dashboard/provincial/${user.role_name.toLowerCase()}-dashboard`;
+      
       return renderDashboard(view);
     }
 
     if (roleCategories.DISTRICT.includes(user.category_name)) {
       const { district_id } = req.user
-      const dashboardData = await getDistrictDashboardData(district_id);
+      const dashboardData = []
 
       if (!dashboardData.districtSchools) {
         return res.status(403).json({ message: 'Cannot fetch schools data' });
       }
 
-      const view = `./dashboard/district/${user.role_name.toLowerCase().replace(' ', '-')}-dashboard`;
       return renderDashboard(view, {
         roleCategories,
         ...dashboardData
@@ -67,12 +42,11 @@ exports.showDashboard = async (req, res) => {
 
     if (roleCategories.SCHOOL.includes(user.category_name)) {
       const { school_id } = req.user
-      const dashboardData = await getSchoolDashboardData(school_id);
-      if (!dashboardData.schoolUsers) {
+      const dashboardData = []
+      if (!dashboardData) {
         return res.status(403).json({ message: 'Cannot fetch schools users data' });
       }
 
-      const view = `./dashboard/school/${user.role_name.toLowerCase().replace(' ', '-')}-dashboard`;
       return renderDashboard(view, {
         roleCategories,
         ...dashboardData

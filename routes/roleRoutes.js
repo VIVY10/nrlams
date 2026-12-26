@@ -10,7 +10,9 @@ router.post('/create', authenticateUser('/login'),
     authorize(['Super Admin']), saveRole(), validate, RoleController.createRole);
 
 router.get('/getRoles', RoleController.getRoles);
+
 router.get('/roleById', RoleController.getRoleById);
+
 router.delete('/delete', authenticateUser('/login'), authorize(['Super Admin']),
     idValidator(), validate, RoleController.deleteRole);
 

@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+    <h1>
+        <%= school.school_name %>
+    </h1>
+    <p class="muted">
+        <%= enrolled %> learners registered · <a href="/school/learners">manage learners</a>
+    </p>
+    <h2>Submission status — <%= f.year %>, Term <%= f.term %>
+    </h2>
+    <div class="cards">
+        <% status.forEach(s=> { %><div class="card stat"><strong>
+                    <%= s.assessed %>/<%= enrolled %>
+                </strong><span>
+                    <%= s.label %> assessed
+                </span>
+                <a href="/school/assess?year=<%= f.year %>&term=<%= f.term %>&period=<%= s.key %>">Enter levels</a>
+            </div>
+            <% }) %>
+    </div>
+    <h2>Reading levels</h2>
+    <%- include('../partials/filter') %>
+        <%- include('../partials/distribution') %>
+            <%- include('../partials/footer') %>

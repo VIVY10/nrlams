@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+    <h1>System administration</h1>
+    <div class="cards">
+        <% Object.entries(stats).forEach(([k, v])=> { %><div class="card stat"><strong>
+                    <%= v %>
+                </strong><span>
+                    <%= k %>
+                </span></div>
+            <% }) %>
+    </div>
+    <p><a class="btn" href="/admin/users/new">Add user</a> <a class="btn" href="/admin/geo">Manage provinces, districts
+            &amp; schools</a> <a class="btn" href="/admin/logs">View logs</a></p>
+    <%- include('../partials/footer') %>

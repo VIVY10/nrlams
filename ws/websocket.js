@@ -1,6 +1,6 @@
 const WebSocket = require('ws');
 const logger = require('../utils/logger');
-const allowedOrigins = ['https://localhost:3000', 'https://www.edutrack.com'];
+const allowedOrigins = ['http://localhost:3000', 'https://www.nrlams.com'];
 const { attachWebSocketServer } = require('./ws-broadcast');
 
 function startWebSocketServer(server) {

@@ -28,36 +28,23 @@ $(document).ready(function () {
   };
 
   const ROLES = {
-    system: ['Super Admin'],
-    provincial: ['Provincial Admin', 'SESO', 'PESO'],
-    district: ['District Admin', 'DESO', 'ESO GI', 'ESO ODL'],
-    school: ['School Admin', 'Teacher', 'HOD']
+    system: ['super_admin'],
+    provincial: ['PRCC'],
+    district: ['DRCC'],
+    school: ['school']
   };
 
-  // Define hierarchy for picking lower-level roles
-  // const HIERARCHY = {
-  //   'Super Admin': ['SYSTEM', 'PROVINCIAL', 'DISTRICT', 'SCHOOL'],
-  //   'Provincial Admin': ['DISTRICT', 'SCHOOL'],
-  //   'SESO': ['DISTRICT', 'SCHOOL'],
-  //   'PESO': ['DISTRICT', 'SCHOOL'],
-  //   'District Admin': ['SCHOOL'],
-  //   'DESO': ['SCHOOL'],
-  //   'ESO GI': ['SCHOOL'],
-  //   'ESO ODL': ['SCHOOL'] 
-  // };
-
   const HIERARCHY = {
-    'Super Admin': ['Provincial Admin', 'SESO', 'PESO', 'District Admin', 'DESO', 'ESO GI', 'ESO ODL', 'School Admin', 'Teacher', 'HOD'],
-    'Provincial Admin': ['District Admin', 'DESO', 'ESO GI', 'ESO ODL', 'School Admin', 'Teacher', 'HOD'],
-    'PESO': ['District Admin', 'DESO', 'ESO GI', 'ESO ODL', 'School Admin', 'Teacher', 'HOD'],
-    'District Admin': ['School Admin', 'Teacher', 'HOD'],
-    'DESO': ['School Admin', 'Teacher', 'HOD'],
+    'super_admin': ['super_admin', 'NRCC', 'PRCC', 'DRCC', 'school'],
+    'NRCC': ['PRCC', 'DRCC', 'school'],
+    'PRCC': ['DRCC', 'school'],
+    'DRCC': ['school']
   };
 
   const loadRoles = () => {
     let options = '';
     roleSelector.html('<option selected disabled value="">Loading user roles...</option>');
-
+ 
     $.get('/getRoles', function (data) {
       const userData = Array.isArray(data) ? data : [data];
 

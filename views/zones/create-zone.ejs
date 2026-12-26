@@ -15,13 +15,11 @@
             Zone Registration Form
         </div>
         <div class="content">
-            <% if (locals.errors && locals.errors.length> 0) { %>
+            <% if (flash) { %>
                 <div class="error-messages">
-                    <% locals.errors.forEach(error=> { %>
                         <p class="error">
-                            <%= error.msg %>
+                            <%= flash %>
                         </p>
-                        <% }) %>
                 </div>
                 <% } %>
 
@@ -48,6 +46,7 @@
                                 <span class="details">Zone</span>
                                 <input type="text" name="zone_name" id="zone_name"
                                     placeholder="Enter zone name" required>
+                                <input type="hidden" name="_csrf" value="<%= csrf %>">
                             </div>
                         </div>
 

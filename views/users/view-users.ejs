@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="csrf-token" content="<%= csrf %>">
   <link rel="stylesheet" href="/css/view-users.css">
   <title>Admin — Users (Province → District → Zone → School)</title>
 </head>
@@ -12,11 +13,12 @@
   <div class="container">
     <div class="topbar">
       <h2 class="page-title" id="user-role">
-        <%= userRole %>
-      </h2>
+        <%= ROLES[user.role_name] %>
+      </h2> 
       <div class="topbar-actions">
         <button id="exportBtn">Export CSV</button>
         <button id="addUserBtn" class="ghost" hidden>Add user</button>
+        <a href="/dashboard"><button class="ghost">Back</button></a>
       </div>
     </div>
     <div class="card layout">

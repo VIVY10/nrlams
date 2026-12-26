@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+    <h1>Users</h1>
+    <p><a class="btn" href="/admin/users/new">Add user</a></p>
+    <div class="scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Scope</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(u=> { %><tr>
+                        <td>
+                            <%= u.fname %> <%= u.lname %>
+                        </td>
+                        <td>
+                            <%= u.email %>
+                        </td>
+                        <td>
+                            <%= ROLES[u.role_name] %>
+                        </td>
+                        <td>
+                            <%= u.school || u.district || u.province || 'National' %>
+                        </td>
+                        <td>
+                            <%= u.active ? (u.locked_until> Date.now() ? 'Locked' : 'Active') : 'Disabled' %>
+                        </td>
+                        <td>
+                            <form method="post" action="/admin/users/<%= u.id %>/toggle" class="inline"><input
+                                    type="hidden" name="_csrf" value="<%= csrf %>">
+                                    <button>
+                                        <%= u.active ? 'Disable' : 'Enable / unlock' %>
+                                    </button>
+                            </form>
+                            <form method="post" action="/admin/users/<%= u.user_id %>/password" class="inline"><input
+                                    type="hidden" name="_csrf" value="<%= csrf %>">
+                                    <input type="password" name="password" placeholder="New password" minlength="10" required>
+                                    <button>Reset</button>
+                                </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div><%- include('../partials/footer') %>

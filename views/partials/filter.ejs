@@ -1,0 +1,24 @@
+<form method="get" class="filter">
+    <label>Year <input type="number" name="year" value="<%= f.year %>" min="2020" max="2100"></label>
+    <label>Term <select name="term">
+            <% [1, 2, 3].forEach(t=> { %>
+                <option value="<%= t %>" <%=Number(f.term)===t ? 'selected' : '' %>>
+                    Term <%= t %>
+                </option>
+                <% }) %>
+        </select></label>
+    <label>Assessment <select name="period">
+            <% PERIODS.forEach(p=> { %><option value="<%= p.key %>" <%=f.period===p.key ? 'selected' : '' %>><%= p.label
+                        %>
+                </option>
+                <% }) %>
+        </select></label>
+    <% if (typeof withGrade !=='undefined' ) { %><label>Grade <select name="grade">
+                <option value="">All</option>
+                <% [1,2,3].forEach(g=> { %><option value="<%= g %>" <%=grade===g ? 'selected' : '' %>>Grade <%= g %>
+                    </option>
+                    <% }) %>
+            </select></label>
+        <% } %>
+            <button>Apply</button>
+</form>
