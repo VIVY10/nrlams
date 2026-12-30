@@ -29,16 +29,17 @@ $(document).ready(function () {
 
   const ROLES = {
     system: ['super_admin'],
-    provincial: ['PRCC'],
-    district: ['DRCC'],
+    national: ['nrcc'],
+    provincial: ['prcc'],
+    district: ['drcc'],
     school: ['school']
   };
 
   const HIERARCHY = {
-    'super_admin': ['super_admin', 'NRCC', 'PRCC', 'DRCC', 'school'],
-    'NRCC': ['PRCC', 'DRCC', 'school'],
-    'PRCC': ['DRCC', 'school'],
-    'DRCC': ['school']
+    'super_admin': ['super_admin', 'nrcc', 'prcc', 'drcc', 'school'],
+    'nrcc': ['prcc', 'drcc', 'school'],
+    'prcc': ['drcc', 'school'],
+    'drcc': ['school']
   };
 
   const loadRoles = () => {

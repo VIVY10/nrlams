@@ -111,13 +111,15 @@ router.get(
    
   },
 );
-
-router.get("/school", schoolController.dashboard);
-router.get("/school/learners", schoolController.learners);
-router.post("/school/learners", schoolController.addLearner);
-router.post("/school/learners/:id/remove", schoolController.removeLearner);
-router.get("/school/assess", schoolController.assessForm);
-router.post("/school/assess", schoolController.assessSave);
+ 
+const schoolAdminOnly = [authenticateUser(), authorize(["super_admin", "school"])];
+ 
+router.get("/school", ...schoolAdminOnly, schoolController.dashboard);
+router.get("/school/learners", ...schoolAdminOnly, schoolController.learners);
+router.post("/school/learners", ...schoolAdminOnly, schoolController.addLearner);
+router.post("/school/learners/:id/remove", ...schoolAdminOnly, schoolController.removeLearner);
+router.get("/school/assess", ...schoolAdminOnly, schoolController.assessForm);
+router.post("/school/assess", ...schoolAdminOnly, schoolController.assessSave);
 
 // // Performance
 // router.get('school-performance/:id', authenticateUser('/api/auth/login'),

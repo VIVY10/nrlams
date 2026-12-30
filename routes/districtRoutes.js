@@ -6,6 +6,12 @@ const { validate } = require('../validators/validate.js');
 const { authenticateUser, authorize } = require('../middleware/authMiddleware.js');
 const districtController = require('../controllers/districtController');
 const drcc = require("../controllers/drccController");
+const filters = require("../utils/filters");
+const Report = require("../models/Report");
+const Geo = require("../models/Geo");
+const User = require("../models/User");
+const {LEVELS, GRADES} = require("../config/constants.js")
+const { sendCsv } = require('../utils/csv');
 
 const provinceController = require('../controllers/provinceController');
 const { matchedData } = require('express-validator');
@@ -111,14 +117,60 @@ router.get('/districtsByProvinceId/:provinceId', authenticateUser('/login'),
         }
     });
 
-
-router.use("/district", authenticateUser, authorize("drcc"));
-router.get("/district", drcc.dashboard);
+router.get("/district", authenticateUser(), authorize("drcc"), drcc.dashboard);
 router.post("/district/aggregate", drcc.generate);
 router.get("/district/schools", drcc.schools);
-router.post("/district/schools", drcc.registerUser);
+// router.post("/district/schools", drcc.registerUser);
 router.get("/district/school/:id", drcc.school);
 router.post("/district/interventions/:id", drcc.updateIntervention);
+
+router.get('/district/export/distribution.csv', authenticateUser(), authorize("drcc"), async (req, res, next) => {
+  try {
+    const f = filters(req)
+    const did = req.user.district_id;
+    const [district, schools, dist, submitted, interventions] = await Promise.all(
+        [
+          Geo.district(did),
+          Report.schoolPerformance(did, f),
+          Report.distribution({ districtId: did }, f),
+          Report.aggregate(did, f),
+          Report.interventions({ districtId: did }),
+        ],
+      );
+
+    const rows = [['Grade', ...LEVELS.map(l => l.label), 'Total', '% at benchmark']];
+
+    GRADES.forEach(g => {
+      const row = dist.grades[g];
+      const total = row.reduce((a, b) => a + b, 0);
+      rows.push([`Grade ${g}`, ...row, total, Report.rowPct(row) ?? 'No data']);
+    });
+
+    sendCsv(res, `${district.district_name}-distribution-${f.year}-T${f.term}-${f.period}.csv`, rows);
+  } catch (err) { next(err); }
+});
+
+router.get('/district/export/schools.csv', authenticateUser(), authorize("drcc"), async (req, res, next) => {
+  try {
+        const f = filters(req)
+    const did = req.user.district_id;
+    const [district, schools, dist, submitted, interventions] = await Promise.all(
+        [
+          Geo.district(did),
+          Report.schoolPerformance(did, f),
+          Report.distribution({ districtId: did }, f),
+          Report.aggregate(did, f),
+          Report.interventions({ districtId: did }),
+        ],
+      );
+
+    // const { district, schools, f } = await loadDistrictData(req);
+    const rows = [['School', 'Enrolled', 'Assessed', '% at benchmark']];
+    schools.forEach(s => rows.push([s.name, s.enrolled, s.assessed, s.pct ?? 'No data']));
+
+    sendCsv(res, `${district.district_name}-schools-${f.year}-T${f.term}-${f.period}.csv`, rows);
+  } catch (err) { next(err); }
+});
 
 // router.get('/admins/:id', authenticateUser('/login'),
 //     idValidator(), validate, districtController.getAdmins);

@@ -6,38 +6,38 @@ const BASE = `SELECT u.*, r.role_name, p.province_name province,d.district_name 
  JOIN role_categories rc ON rc.category_id = r.category_id 
  LEFT JOIN provinces p ON p.province_id = u.province_id LEFT JOIN districts d ON d.district_id = u.district_id LEFT JOIN schools s ON s.school_id = u.school_id`;
 module.exports = {
-  byEmail: (e) =>
-    one("SELECT * FROM users WHERE email=?", [String(e).toLowerCase()]),
-  byId: (id) => one("SELECT * FROM users WHERE id=?", [id]),
-  async create({
-    name,
-    email,
-    password,
-    role,
-    province_id = null,
-    district_id = null,
-    school_id = null,
-  }) {
-    const hash = await bcrypt.hash(password, 12);
-    return (
-      await query(
-        "INSERT INTO users(name,email,password_hash,role,province_id,district_id,school_id) VALUES(?,?,?,?,?,?,?)",
-        [
-          name,
-          email.toLowerCase(),
-          hash,
-          role,
-          province_id,
-          district_id,
-          school_id,
-        ],
-      )
-    ).insertId;
-  },
+  // byEmail: (e) =>
+  //   one("SELECT * FROM users WHERE email=?", [String(e).toLowerCase()]),
+  // byId: (id) => one("SELECT * FROM users WHERE id=?", [id]),
+  // async create({
+  //   name,
+  //   email,
+  //   password,
+  //   role,
+  //   province_id = null,
+  //   district_id = null,
+  //   school_id = null,
+  // }) {
+  //   const hash = await bcrypt.hash(password, 12);
+  //   return (
+  //     await query(
+  //       "INSERT INTO users(name,email,password_hash,role,province_id,district_id,school_id) VALUES(?,?,?,?,?,?,?)",
+  //       [
+  //         name,
+  //         email.toLowerCase(),
+  //         hash,
+  //         role,
+  //         province_id,
+  //         district_id,
+  //         school_id,
+  //       ],
+  //     )
+  //   ).insertId;
+  // },
   
   list: () => query(BASE + " ORDER BY u.fname"),
   schoolUsersInDistrict: (did) =>
-    query(BASE + " WHERE u.role_name = 'school' AND s.district_id = ? ORDER BY s.school_name", [
+    query(BASE + " WHERE r.role_name = 'school' AND s.district_id = ? ORDER BY s.school_name", [
       did,
     ]),
   setActive: (id, a) =>

@@ -2,11 +2,12 @@
 const bcrypt = require("bcryptjs");
 const userModel = require("../models/userModel");
 const authModel = require("../models/authModel");
+const {comparePasswords} = require("../utils/passWordUtils")
 
 const MAX_ATTEMPTS = 5;
 const LOCK_MINUTES = 3;
 
-// Precomputed bcrypt hash of a random string, used to equalize timing
+// hashed random string used to equalize timing
 const DUMMY_HASH = bcrypt.hashSync(require('crypto').randomBytes(32).toString('hex'), 10)
 
 const normalizeUsername = (u) => String(u || "").trim().toLowerCase();
@@ -44,7 +45,7 @@ async function attemptLogin({ req, username, password }) {
 
   // 0. Empty password: still run a dummy compare to keep timing flat
   if (!rawPassword) {
-    await bcrypt.compare("x", DUMMY_HASH);
+    await comparePasswords("x", DUMMY_HASH);
     return {
       ok: false,
       message: "Invalid username or password.",
@@ -57,7 +58,7 @@ async function attemptLogin({ req, username, password }) {
 
   if (!rows || rows.length === 0) {
     // Timing-safe: do a dummy compare so "not found" isn't faster
-    await bcrypt.compare(rawPassword, DUMMY_HASH);
+    await comparePasswords(rawPassword, DUMMY_HASH);
     return {
       ok: false,
       message: "Invalid username or password.",
@@ -114,7 +115,7 @@ async function attemptLogin({ req, username, password }) {
 
   // 5a. No password on record (OAuth-only, migration bug, etc.)
   if (!user.password) {
-    await bcrypt.compare(rawPassword, DUMMY_HASH);
+    await comparePasswords(rawPassword, DUMMY_HASH);
     return {
       ok: false,
       message: "Invalid username or password.",
@@ -123,7 +124,7 @@ async function attemptLogin({ req, username, password }) {
   }
 
   // 5b. Password verification
-  const valid = await bcrypt.compare(rawPassword, user.password);
+  const valid = await comparePasswords(rawPassword, user.password);
 
   if (!valid) {
     // Atomic increment — see authModel.recordFailedAttempt below

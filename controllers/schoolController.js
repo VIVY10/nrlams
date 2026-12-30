@@ -90,7 +90,12 @@ exports.getSchoolByCode = async (school_code) => {
 //     }
 // };
 
-exports.createSchool = async (school_name, school_code, district_id, zone_id) => {
+exports.createSchool = async (
+  school_name,
+  school_code,
+  district_id,
+  zone_id,
+) => {
   try {
     const results = await schoolModel.createSchool(
       school_name,
@@ -218,11 +223,11 @@ const Assess = require("../models/Assessment");
 const Report = require("../models/Report");
 const Geo = require("../models/Geo");
 const filters = require("../utils/filters");
-const { PERIODS } = require("../config/constants");
-const gradeOf = (v) => ([1, 2, 3].includes(+v) ? +v : null);
+const { PERIODS, GRADES } = require("../config/constants");
+const { Console } = require("winston/lib/winston/transports");
+const gradeOf = (v) => (GRADES.includes(+v) ? +v : null);
 
 exports.dashboard = async (req, res) => {
-    
   const f = filters(req);
   const school = await Geo.school(req.user.school_id);
 
@@ -232,10 +237,10 @@ exports.dashboard = async (req, res) => {
       assessed: (
         await Report.distribution(
           { schoolId: school.school_id },
-          { ...f, period: p.key }
+          { ...f, period: p.key },
         )
       ).total,
-    }))
+    })),
   );
 
   res.render("school/dashboard", {
@@ -244,10 +249,7 @@ exports.dashboard = async (req, res) => {
     school,
     enrolled: await Learner.count(school.school_id),
     status,
-    dist: await Report.distribution(
-      { schoolId: school.school_id },
-      f
-    )
+    dist: await Report.distribution({ schoolId: school.school_id }, f),
   });
 };
 
@@ -258,14 +260,16 @@ exports.learners = async (req, res) =>
     learners: await Learner.list(req.user.school_id),
   });
 
+// use express vzlidator to validate user inputs
 exports.addLearner = async (req, res) => {
-  const b = req.body,
-    fn = String(b.first_name || "")
-      .trim()
-      .slice(0, 60),
-    ln = String(b.last_name || "")
-      .trim()
-      .slice(0, 60);
+  const b = req.body;
+  const fn = String(b.first_name || "")
+    .trim()
+    .slice(0, 60);
+  const ln = String(b.last_name || "")
+    .trim()
+    .slice(0, 60);
+
   if (!fn || !ln || !gradeOf(b.grade) || !["F", "M"].includes(b.gender))
     req.session.flash = "Please complete all learner fields.";
   else {
@@ -280,6 +284,7 @@ exports.addLearner = async (req, res) => {
   }
   res.redirect("/school/learners");
 };
+
 exports.removeLearner = async (req, res) => {
   await Learner.deactivate(+req.params.id, req.user.school_id);
   res.redirect("/school/learners");
@@ -297,11 +302,13 @@ exports.assessForm = async (req, res) => {
 };
 
 exports.assessSave = async (req, res) => {
-  const f = filters({ query: req.body }),
-    grade = gradeOf(req.body.grade),
-    roster = await Assess.roster(req.user.school_id, grade, f);
+  const f = filters({ query: req.body });
+  const grade = gradeOf(req.body.grade);
+  const roster = await Assess.roster(req.user.school_id, grade, f);
   let n = 0;
+
   for (const l of roster) {
+    // console.log(req.body)
     // only learners belonging to this school are ever written
     const v = req.body["level_" + l.id];
     if (v === undefined || v === "") continue;
@@ -311,35 +318,9 @@ exports.assessSave = async (req, res) => {
       n++;
     }
   }
+
   req.session.flash = `${n} reading levels saved.`;
   res.redirect(
     `/school/assess?year=${f.year}&term=${f.term}&period=${f.period}&grade=${grade || ""}`,
   );
 };
-
-// module.exports = {
-//   // saveObservation,
-//   // createMonitoring,
-//   // getAllSchools,
-//   // GetSchoolsByDistrictId,
-//   // getSchoolById,
-//   // countAllSchools,
-//   // countDistrictSchools,
-//   // countSchoolUsers,
-//   generateSchoolCode,
-//   // getSchoolCountByDistrict,
-//   createSchool,
-//   // updateSchool,
-//   // deleteSchool,
-//   // getSchoolPerformance,
-//   // importSchools,
-//   // lowPerformingSchools,
-//   // dataIssues,
-//   // dataIssuesBySchoolId,
-//   getSchoolsByZoneId,
-//   // getSchoolUserById,
-//   schoolHeadTeacher,
-//   // getSchoolHeadTeacherById,
-//   createSchoolAdmin,
-//   getSchoolByCode,
-// };

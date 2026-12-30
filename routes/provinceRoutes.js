@@ -83,6 +83,6 @@ router.delete('/provinces/:id',
     idValidator(), validate, provinceController.delete
 );
 
-router.get("/province", authenticateUser, authorize("prcc"), prcc.dashboard);
+router.get("/province", authenticateUser(), authorize("prcc"), prcc.dashboard);
 
 module.exports = router;

@@ -45,7 +45,7 @@ exports.registerUsers = () => {
       .trim()
       .escape(),
 
-    // Example optional field
+    // Optional field
     body('role')
       .notEmpty()
       .isNumeric()
@@ -53,25 +53,25 @@ exports.registerUsers = () => {
       .escape(),
 
     body('province_id')
-      .notEmpty()
+      .optional() // ✅ optional
       .isNumeric()
       .trim()
       .escape(),
 
     body('district_id')
-      .optional() // ✅ also optional
+      .optional() // ✅ optional
       .isNumeric()
       .trim()
       .escape(),
 
     body('zone_id')
-      .optional() // ✅ also optional
+      .optional() // ✅ optional
       .isNumeric()
       .trim()
       .escape(),
 
     body('school_id')
-      .optional() // ✅ also optional
+      .optional() // ✅ optional
       .isNumeric()
       .trim()
       .escape()

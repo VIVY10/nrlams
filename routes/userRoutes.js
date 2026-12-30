@@ -9,10 +9,12 @@ const userController = require('../controllers/userController');
 const schoolController = require('../controllers/schoolController');
 const roleController = require('../controllers/roleController');
 const logger = require('../utils/logger');
- 
-router.get('/register', authenticateUser(), authorize('super_admin'), validate, userController.showRegistrationForm);
 
-router.post('/register', authenticateUser('/login'), authorize('super_admin'),
+const allowedStaff = [authenticateUser(), authorize(['super_admin', 'drcc'])]
+
+router.get('/register', ...allowedStaff, validate, userController.showRegistrationForm);
+
+router.post('/register', ...allowedStaff,
   registerUsers(), validate,
   async (req, res) => {
     const connection = await db.getConnection(); // get connection for transaction
@@ -21,7 +23,6 @@ router.post('/register', authenticateUser('/login'), authorize('super_admin'),
     try {
       const data = matchedData(req);
       const { fname, lname, gender, username, email, password, role, province_id, district_id, zone_id, school_id } = data;
-
       // Convert empty/undefined to null
       const finalProvinceId = (!province_id || province_id === "") ? null : province_id;
       const finalDistrictId = (!district_id || district_id === "") ? null : district_id;
@@ -54,17 +55,17 @@ router.post('/register', authenticateUser('/login'), authorize('super_admin'),
       const [userRole] = await roleController.getRoleById(roleId);
 
       // 3. Role-based field checks
-      if (['DRCC', 'ESO GI', 'DESO'].includes(userRole.role_name) && !finalDistrictId) {
+      if (['drcc'].includes(userRole.role_name) && !finalDistrictId) {
         await connection.rollback();
         return res.status(400).json({ message: 'District is required for this role.' });
       }
 
-      if (['PRCC', 'SESO', 'PESO', 'PEO'].includes(userRole.role_name) && !finalProvinceId) {
+      if (['prcc'].includes(userRole.role_name) && !finalProvinceId) {
         await connection.rollback();
         return res.status(400).json({ message: 'Province is required for this role.' });
       }
 
-      if (['school', 'School Admin'].includes(userRole.role_name) && !finalSchoolId) {
+      if (['school'].includes(userRole.role_name) && !finalSchoolId) {
         await connection.rollback();
         return res.status(400).json({ message: 'School is required for this role.' });
       }

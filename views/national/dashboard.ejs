@@ -1,5 +1,37 @@
-<%- include('../partials/header') %><h1>National reading levels</h1><%- include('../partials/filter') %>
-<h2>National summary</h2><%- include('../partials/distribution', { dist: summary }) %>
-<h2>Provinces</h2><table><thead><tr><th>Province</th><th>Districts reported</th><th>Learners assessed</th><th>At benchmark</th><th></th></tr></thead><tbody>
-<% provinces.forEach(p => { %><tr class="<%= p.reported < p.districts ? 'warn' : '' %>"><td><%= p.name %></td><td><%= p.reported %>/<%= p.districts %></td><td><%= p.dist.total %></td><td><%= p.pct === null ? '–' : p.pct + '%' %></td>
-<td><a href="/national/province/<%= p.id %>?year=<%= f.year %>&term=<%= f.term %>&period=<%= f.period %>">Drill down</a></td></tr><% }) %></tbody></table><%- include('../partials/footer') %>
+<%- include('../partials/header') %>
+    <h1>National reading levels</h1><%- include('../partials/filter') %>
+        <h2>National summary</h2><%- include('../partials/distribution', { dist: summary }) %>
+            <h2>Provinces</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Province</th>
+                        <th>Districts reported</th>
+                        <th>Learners assessed</th>
+                        <th>At benchmark</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% provinces.forEach(p=> { %><tr class="<%= p.reported < p.districts ? 'warn' : '' %>">
+                            <td>
+                                <%= p.province_name %>
+                            </td>
+                            <td>
+                                <%= p.reported %>/<%= p.districts %>
+                            </td>
+                            <td>
+                                <%= p.dist.total %>
+                            </td>
+                            <td>
+                                <%= p.pct===null ? '–' : p.pct + '%' %>
+                            </td>
+                            <td>
+                                <a href="/national/province/?id=<%= p.province_id %>&year=<%= f.year %>&term=<%= f.term %>&period=<%= f.period %>">
+                                    Drill down
+                                </a>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table><%- include('../partials/footer') %>

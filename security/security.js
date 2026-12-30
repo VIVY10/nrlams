@@ -40,10 +40,6 @@ contentSecurityPolicy: {
       "https://www.google.com",
       "https://www.gstatic.com",
       "https://code.jquery.com",
-
-              
-      "https://cdn.jsdelivr.net",
-      "https://cdnjs.cloudflare.com",
       "https://cdn.datatables.net"
     ],
 

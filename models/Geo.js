@@ -1,13 +1,13 @@
 const { query, one } = require("../config/db");
 module.exports = {
   provinces: () => query("SELECT * FROM provinces ORDER BY province_name"),
-  province: (id) => one("SELECT * FROM provinces WHERE id=?", [id]),
+  province: (id) => one("SELECT * FROM provinces WHERE province_id=?", [id]),
   districts: () =>
     query(
-      "SELECT d.*,p.province_name province FROM districts d JOIN provinces p ON p.province_id=d.province_id ORDER BY p.province_name,d.district_name",
+      "SELECT d.*, p.province_name province FROM districts d JOIN provinces p ON p.province_id = d.province_id ORDER BY p.province_name, d.district_name",
     ),
 
-  district: (id) => one("SELECT * FROM districts WHERE district_id=?", [id]),
+  district: (id) => one("SELECT * FROM districts WHERE district_id = ?", [id]),
 
   schools: () =>
     query(
@@ -26,7 +26,7 @@ module.exports = {
 
   unassignedSchools: (did) =>
     query(
-      "SELECT * FROM schools WHERE district_id=? AND district_id NOT IN (SELECT school_id FROM users WHERE school_id IS NOT NULL) ORDER BY name",
+      "SELECT * FROM schools WHERE district_id = ? AND district_id NOT IN (SELECT school_id FROM users WHERE school_id IS NOT NULL) ORDER BY school_name",
       [did],
     ),
 
@@ -35,7 +35,7 @@ module.exports = {
 
   addDistrict: async (pid, n) =>
     (
-      await query("INSERT INTO districts(province_id,name) VALUES(?,?)", 
+      await query("INSERT INTO districts(province_id, district_name) VALUES(?,?)", 
         [pid, n, ])
     ).insertId,
 

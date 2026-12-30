@@ -1,9 +1,48 @@
-<%- include('../partials/header') %><h1>Learners — <%= school.name %></h1>
-<form method="post" action="/school/learners" class="card inlineform"><input type="hidden" name="_csrf" value="<%= csrf %>"><h3>Register learner</h3>
-<input name="first_name" placeholder="First name" required><input name="last_name" placeholder="Last name" required>
-<select name="gender"><option value="F">Female</option><option value="M">Male</option></select>
-<select name="grade"><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option></select><button>Register</button></form>
-<table><thead><tr><th>Name</th><th>Sex</th><th>Grade</th><th></th></tr></thead><tbody>
-<% learners.forEach(l => { %><tr><td><%= l.last_name %>, <%= l.first_name %></td><td><%= l.gender %></td><td><%= l.grade %></td>
-<td><form method="post" action="/school/learners/<%= l.id %>/remove" onsubmit="return confirm('Remove this learner?')"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Remove</button></form></td></tr><% }) %></tbody></table>
-<%- include('../partials/footer') %>
+<%- include('../partials/header') %>
+    <h1>Learners — <%= school.name %>
+    </h1>
+    <form method="post" action="/school/learners" class="card inlineform"><input type="hidden" name="_csrf"
+            value="<%= csrf %>">
+        <h3>Register learner</h3>
+        <input name="first_name" placeholder="First name" required><input name="last_name" placeholder="Last name"
+            required>
+        <select name="gender">
+            <option value="F">Female</option>
+            <option value="M">Male</option>
+        </select>
+        <select name="grade">
+            <option value="1">Grade 1</option>
+            <option value="2">Grade 2</option>
+            <option value="3">Grade 3</option>
+        </select><button>Register</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Sex</th>
+                <th>Grade</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <% learners.forEach(l=> { %><tr>
+                    <td>
+                        <%= l.last_name %>, <%= l.first_name %>
+                    </td>
+                    <td>
+                        <%= l.gender %>
+                    </td>
+                    <td>
+                        <%= l.grade %>
+                    </td>
+                    <td>
+                        <form method="post" action="/school/learners/<%= l.id %>/remove">
+                            <input type="hidden" name="_csrf"
+                                value="<%= csrf %>"><button class="link">Remove</button></form>
+                    </td>
+                </tr>
+                <% }) %>
+        </tbody>
+    </table>
+    <%- include('../partials/footer') %>

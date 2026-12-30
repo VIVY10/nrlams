@@ -61,16 +61,22 @@ function sum(list) {
 
 async function schoolPerformance(did, f) {
   const rows = await query(
-    `SELECT s.id,s.name,(SELECT COUNT(*) FROM learners WHERE school_id=s.id AND active=1) enrolled,COUNT(a.id) assessed,COALESCE(SUM(a.level>=?),0) bench
-    FROM schools s LEFT JOIN assessments a ON a.school_id=s.id AND a.year=? AND a.term=? AND a.period=? WHERE s.district_id=? GROUP BY s.id,s.name ORDER BY s.name`,
-    [BENCHMARK, f.year, f.term, f.period, did],
+    `SELECT 
+      s.school_id, 
+      s.school_name,
+      (SELECT COUNT(*) FROM learners WHERE school_id = s.school_id AND active = 1) enrolled, 
+      (SELECT COUNT(*) FROM assessments a JOIN learners l ON l.id = a.learner_id WHERE l.active = 1 AND a.year = ? AND a.term = ? AND a.period = ?) assessed, 
+      COALESCE(SUM(a.level>=?),0) bench
+    FROM schools s LEFT JOIN assessments a ON a.school_id = s.school_id AND a.year = ? AND a.term = ? AND a.period = ? WHERE s.district_id = ? GROUP BY s.school_id, s.school_name ORDER BY s.school_name`,
+    [f.year, f.term, f.period, BENCHMARK, f.year, f.term, f.period, did],
   );
+  
   return rows.map((s) => {
     const assessed = Number(s.assessed),
       bench = Number(s.bench);
     return {
-      id: s.id,
-      name: s.name,
+      id: s.school_id,
+      name: s.school_name,
       enrolled: Number(s.enrolled),
       assessed,
       bench,
@@ -115,7 +121,7 @@ const aggregate = (did, f) =>
 
 const interventions = ({ districtId, provinceId }) =>
   query(
-    `SELECT i.*,s.name school,d.name district FROM interventions i JOIN schools s ON s.id=i.school_id JOIN districts d ON d.id=i.district_id
+    `SELECT i.*, s.school_name school, d.district_name district FROM interventions i JOIN schools s ON s.school_id=i.school_id JOIN districts d ON d.district_id=i.district_id
   WHERE ${districtId ? "i.district_id=?" : "d.province_id=?"} ORDER BY i.updated_at DESC LIMIT 50`,
     [districtId || provinceId],
   );
@@ -127,25 +133,26 @@ const updateIntervention = (id, did, action, status) =>
 
 async function aggregates(f, provinceId) {
   const rows = await query(
-    `SELECT a.district_id,a.data,a.submitted_at,d.province_id FROM district_aggregates a JOIN districts d ON d.id=a.district_id
+    `SELECT a.district_id, a.data, a.submitted_at, d.province_id FROM district_aggregates a JOIN districts d ON d.district_id = a.district_id
     WHERE a.year=? AND a.term=? AND a.period=? ${provinceId ? "AND d.province_id=?" : ""}`,
     [f.year, f.term, f.period].concat(provinceId ? [provinceId] : []),
   );
   return rows.map((r) => ({ ...r, dist: JSON.parse(r.data) }));
 }
+
 async function provinceView(pid, f) {
-  const aggs = await aggregates(f, pid),
-    by = Object.fromEntries(aggs.map((a) => [a.district_id, a]));
+  const aggs = await aggregates(f, pid);
+  const by = Object.fromEntries(aggs.map((a) => [a.district_id, a]));
   const districts = (
     await query(
-      "SELECT id,name FROM districts WHERE province_id=? ORDER BY name",
+      "SELECT district_id, district_name FROM districts WHERE province_id = ? ORDER BY district_name",
       [pid],
     )
   ).map((d) => {
-    const a = by[d.id];
+    const a = by[d.district_id];
     return {
       ...d,
-      submitted: !!a,
+      submitted: !! a,
       at: a && a.submitted_at,
       dist: a ? a.dist : null,
       pct: a ? pct(a.dist) : null,
@@ -162,19 +169,22 @@ async function nationalView(f) {
   const counts = Object.fromEntries(
     (
       await query(
-        "SELECT province_id,COUNT(*) c FROM districts GROUP BY province_id",
+        "SELECT province_id, COUNT(*) c FROM districts GROUP BY province_id",
       )
     ).map((r) => [r.province_id, Number(r.c)]),
   );
   const provinces = (
-    await query("SELECT id,name FROM provinces ORDER BY name")
+    await query(
+      "SELECT province_id, province_name FROM provinces ORDER BY province_name",
+    )
   ).map((p) => {
-    const list = aggs.filter((a) => a.province_id === p.id),
-      dist = sum(list.map((a) => a.dist));
+    const list = aggs.filter((a) => a.province_id === p.province_id);
+    const dist = sum(list.map((a) => a.dist));
+    //console.log(dist)
     return {
       ...p,
       reported: list.length,
-      districts: counts[p.id] || 0,
+      districts: counts[p.province_id] || 0,
       dist,
       pct: pct(dist),
     };

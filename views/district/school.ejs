@@ -1,1 +1,10 @@
-<%- include('../partials/header') %><p><a href="/district">← District</a></p><h1><%= school.name %></h1><%- include('../partials/filter') %><%- include('../partials/distribution') %><%- include('../partials/footer') %>
+<%- include('../partials/header') %>
+    <p><a href="/district">← District</a></p>
+    <h1>
+        <%= school.name %>
+    </h1>
+        <%- include('../partials/filter') %>
+        <%- include('../partials/distribution') %>
+        <% const qs = new URLSearchParams({ year: f.year, term: f.term, period: f.period }).toString(); %>
+        <a href="/district/export/distribution.csv?<%= qs %>"><button>Download Summary (CSV)</button></a>
+        <%- include('../partials/footer') %>
