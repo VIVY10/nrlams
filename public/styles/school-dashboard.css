@@ -1,0 +1,321 @@
+
+/* =========================================
+   SCHOOL DASHBOARD
+   File: public/styles/school-dashboard.css
+   ========================================= */
+
+.school-dashboard {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* School heading */
+.school-heading {
+    margin-bottom: 8px;
+}
+
+.school-heading h1 {
+    color: var(--drcc-primary-dark);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+.school-info {
+    color: var(--drcc-muted);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+.school-info a {
+    color: var(--drcc-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.school-info a:hover {
+    text-decoration: underline;
+}
+
+/* Dashboard sections */
+.school-section {
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+.school-section h2 {
+    color: var(--drcc-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--drcc-primary-light);
+}
+
+/* Submission status cards */
+.school-dashboard .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin: 18px 0 28px;
+}
+
+.school-dashboard .card.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--drcc-card);
+    border: 1px solid var(--drcc-border);
+    border-top: 4px solid var(--drcc-primary);
+    border-radius: var(--drcc-radius);
+    padding: 20px;
+    box-shadow: var(--drcc-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.school-dashboard .card.stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(20, 50, 40, 0.12);
+}
+
+.school-dashboard .card.stat strong {
+    color: var(--drcc-primary-dark);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.school-dashboard .card.stat span {
+    color: var(--drcc-muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.school-dashboard .card.stat a {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 5px;
+    padding: 8px 14px;
+    background: var(--drcc-primary);
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.school-dashboard .card.stat a:hover {
+    background: var(--drcc-primary-dark);
+}
+
+/* Reading levels section */
+.school-reading {
+    margin-top: 35px;
+}
+
+.school-reading .filter {
+    margin-bottom: 20px;
+}
+
+/* Distribution table container */
+.school-dashboard .scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--drcc-border);
+    border-radius: var(--drcc-radius);
+    background: var(--drcc-card);
+    box-shadow: var(--drcc-shadow);
+    margin-bottom: 15px;
+}
+
+/* Reading distribution table */
+.school-dashboard table.dist {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    background: var(--drcc-card);
+}
+
+.school-dashboard table.dist th {
+    background: var(--drcc-primary-dark);
+    color: #ffffff;
+    padding: 13px 12px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.school-dashboard table.dist th:first-child {
+    text-align: left;
+}
+
+.school-dashboard table.dist td {
+    padding: 12px;
+    border-bottom: 1px solid var(--drcc-border);
+    text-align: center;
+    color: var(--drcc-text);
+    font-size: 0.88rem;
+}
+
+.school-dashboard table.dist td:first-child {
+    text-align: left;
+    font-weight: 700;
+    color: var(--drcc-primary-dark);
+    white-space: nowrap;
+}
+
+.school-dashboard table.dist tbody tr:hover {
+    background: var(--drcc-primary-light);
+}
+
+.school-dashboard table.dist tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Distribution bar */
+.school-dashboard .bar {
+    display: flex;
+    width: 150px;
+    height: 15px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e9ecef;
+    margin: 0 auto;
+}
+
+.school-dashboard .bar-segment {
+    display: block;
+    height: 100%;
+    min-width: 0;
+}
+
+/* Benchmark information */
+.school-benchmark-info {
+    margin-top: 15px;
+    padding: 14px 16px;
+    background: var(--drcc-primary-light);
+    border-left: 4px solid var(--drcc-primary);
+    border-radius: 6px;
+    color: var(--drcc-text);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.school-benchmark-info strong {
+    color: var(--drcc-primary-dark);
+}
+
+/* Reading level legend */
+.school-dashboard .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 18px;
+    padding: 15px;
+    background: var(--drcc-card);
+    border: 1px solid var(--drcc-border);
+    border-radius: var(--drcc-radius);
+}
+
+.school-dashboard .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--drcc-text);
+    font-size: 0.85rem;
+}
+
+.school-dashboard .legend i {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+/* No assessment data */
+.school-dashboard .muted {
+    color: var(--drcc-muted);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .school-heading h1 {
+        font-size: 1.45rem;
+    }
+
+    .school-section h2 {
+        font-size: 1.1rem;
+    }
+
+    .school-dashboard .cards {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+    }
+
+    .school-dashboard .card.stat {
+        padding: 15px;
+    }
+
+    .school-dashboard .card.stat strong {
+        font-size: 1.5rem;
+    }
+
+    .school-dashboard .card.stat a {
+        font-size: 0.8rem;
+    }
+
+    .school-dashboard .legend {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .school-dashboard .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .school-dashboard .card.stat {
+        padding: 16px;
+    }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    .school-heading h1 {
+        color: var(--drcc-primary-light);
+    }
+
+    .school-section h2 {
+        color: var(--drcc-text);
+        border-bottom-color: var(--drcc-border);
+    }
+
+    .school-dashboard .card.stat strong {
+        color: var(--drcc-primary-light);
+    }
+
+    .school-dashboard .card.stat a {
+        background: var(--drcc-primary);
+    }
+
+    .school-dashboard .card.stat a:hover {
+        background: var(--drcc-primary-dark);
+    }
+
+    .school-benchmark-info {
+        background: #18382b;
+        border-left-color: #3a9b70;
+    }
+
+    .school-benchmark-info strong {
+        color: #9be0b2;
+    }
+
+    .school-dashboard .bar {
+        background: #334155;
+    }
+}

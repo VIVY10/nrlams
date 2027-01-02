@@ -88,10 +88,10 @@ const getSchoolsByCode = async (school_code) => {
 //     return rows[0];
 // }
 
-// const getSchoolById = async (id) => {
-//     const [rows] = await db.execute('SELECT * FROM schools WHERE school_id = ?', [id]);
-//     return rows[0];
-// };
+const getSchoolById = async (id) => {
+    const [rows] = await db.execute('SELECT * FROM schools WHERE school_id = ?', [id]);
+    return rows[0];
+};
 
 const createSchool = async (school_name, school_code, district_id, zone_id) => {
     const sql = `
@@ -121,13 +121,6 @@ const createSchoolAdmin = async (school_id, user_id, connection) => {
 //     await db.execute('DELETE FROM schools WHERE school_id = ?', [id]);
 // };
 
-// const getPerformanceBySchoolId = async (id) => {
-//     const [rows] = await db.execute(`
-//         SELECT subject, average_score 
-//         FROM school_performance 
-//         WHERE school_id = ?`, [id]);
-//     return rows;
-// };
 
 // const importSchools = async (schools) => {
 //     for (const school of schools) {
@@ -139,144 +132,10 @@ const createSchoolAdmin = async (school_id, user_id, connection) => {
 //     }
 // };
 
-// const lowPerformingSchools = async (district_id) => {
-//     const [results] = await db.execute(`
-//         SELECT 
-//             s.school_name,
-//             AVG(m.performance_score) as avg_score
-//         FROM teacher_monitorings m
-//         JOIN schools s ON m.school_id = s.school_id
-//         JOIN zones z ON z.zone_id = s.zone_id
-//         WHERE z.district_id = ?
-//         GROUP BY 
-//             s.school_id, s.school_name
-//         ORDER BY 
-//             avg_score ASC
-//         LIMIT 3`,
-//         [district_id])
-//     return results;
-// };
 
-// const dataIssues = async (district_id) => {
-//     const [rows] = await db.execute(`
-//         SELECT 
-//     s.school_id,
-//     s.school_name,
-//     t.teacher_count,
-//     ta.attendance_count,
-//     tr.report_count,
-//     CASE 
-//         WHEN teacher_count = 0 THEN 'No teacher records'
-//         WHEN attendance_count = 0 THEN 'No attendance records'
-//         WHEN report_count = 0 THEN 'No performance reports'
-//         ELSE 'Incomplete data'
-//     END as issue_type
-// FROM 
-//     schools s
-// LEFT JOIN (
-//     SELECT 
-//         school_id, 
-//         COUNT(DISTINCT user_id) as teacher_count
-//     FROM 
-//         users
-//     WHERE 
-//         role_id = 11
-//     GROUP BY 
-//         school_id
-// ) t ON s.school_id = t.school_id
-// LEFT JOIN (
-//     SELECT 
-//         school_id, 
-//         COUNT(DISTINCT attendance_id) as attendance_count
-//     FROM 
-//         teacher_attendance
-//     GROUP BY 
-//         school_id
-// ) ta ON s.school_id = ta.school_id
-// LEFT JOIN (
-//     SELECT 
-//         school_id, 
-//         COUNT(DISTINCT monitoring_id) as report_count
-//     FROM 
-//         teacher_monitorings
-//     GROUP BY 
-//         school_id
-// ) tr ON s.school_id = tr.school_id
-// WHERE 
-//     (t.teacher_count = 0 OR 
-//      ta.attendance_count = 0 OR 
-//      tr.report_count = 0 OR
-//      t.teacher_count IS NULL OR
-//      ta.attendance_count IS NULL OR
-//      tr.report_count IS NULL)
-//      AND s.district_id = ?
-// GROUP BY 
-//     s.school_id, s.school_name, 
-//     teacher_count, attendance_count, report_count`,
-//         [district_id]);
-//     return [rows];
-// }
 
-// const dataIssuesBySchoolId = async (district_id, school_id) => {
-//     const [rows] = await db.execute(`
-//         SELECT 
-//     s.school_id,
-//     s.school_name,
-//     t.teacher_count,
-//     ta.attendance_count,
-//     tr.report_count,
-//     CASE 
-//         WHEN teacher_count = 0 THEN 'No teacher records'
-//         WHEN attendance_count = 0 THEN 'No attendance records'
-//         WHEN report_count = 0 THEN 'No performance reports'
-//         ELSE 'Incomplete data'
-//     END as issue_type
-// FROM 
-//     schools s
-// LEFT JOIN (
-//     SELECT 
-//         school_id, 
-//         COUNT(DISTINCT user_id) as teacher_count
-//     FROM 
-//         users
-//     WHERE 
-//         role_id = 11
-//     GROUP BY 
-//         school_id
-// ) t ON s.school_id = t.school_id
-// LEFT JOIN (
-//     SELECT 
-//         school_id, 
-//         COUNT(DISTINCT attendance_id) as attendance_count
-//     FROM 
-//         teacher_attendance
-//     GROUP BY 
-//         school_id
-// ) ta ON s.school_id = ta.school_id
-// LEFT JOIN (
-//     SELECT 
-//         school_id, 
-//         COUNT(DISTINCT monitoring_id) as report_count
-//     FROM 
-//         teacher_monitorings
-//     GROUP BY 
-//         school_id
-// ) tr ON s.school_id = tr.school_id
-// WHERE 
-//     (t.teacher_count = 0 OR 
-//      ta.attendance_count = 0 OR 
-//      tr.report_count = 0 OR
-//      t.teacher_count IS NULL OR
-//      ta.attendance_count IS NULL OR
-//      tr.report_count IS NULL)
-//      AND s.district_id = ?
-//      AND s.school_id = ?
-// GROUP BY 
-//     s.school_id, s.school_name, 
-//     teacher_count, attendance_count, report_count`,
-//         [district_id, school_id]);
-//     return rows;
-// }
+
+
 
 // const getSchoolHodAndSeniorTeachers = async (district_id, school_id) => {
 //     const [rows] = await db.execute(
@@ -413,18 +272,14 @@ module.exports = {
     // saveObservation,
     createSchoolAdmin,
     // getAllSchools,
-    // getSchoolById,
+    getSchoolById,
     // countAllSchools,
     // countDistrictSchools,
     // countSchoolUsers,
     createSchool,
     // updateSchool,
     // deleteSchool,
-    // getPerformanceBySchoolId,
     // importSchools,
-    // lowPerformingSchools,
-    // dataIssues,
-    // dataIssuesBySchoolId,
     // getSchoolsByDistrictId,
     getSchoolsByZoneId,
     // getSchoolHodAndSeniorTeachers,

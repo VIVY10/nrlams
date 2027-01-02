@@ -1,0 +1,257 @@
+
+/* =========================================
+   PRCC DASHBOARD
+   File: public/styles/prcc-dashboard.css
+   ========================================= */
+
+.prcc-dashboard {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Dashboard heading */
+.prcc-heading {
+    margin-bottom: 22px;
+}
+
+.prcc-heading h1 {
+    color: var(--drcc-primary-dark);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+.prcc-heading p {
+    margin: 0;
+    color: var(--drcc-muted);
+}
+
+/* National navigation link */
+.prcc-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    color: var(--drcc-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.prcc-back-link:hover {
+    color: var(--drcc-primary-dark);
+    text-decoration: underline;
+}
+
+/* Dashboard sections */
+.prcc-section {
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+.prcc-section h2 {
+    color: var(--drcc-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--drcc-primary-light);
+}
+
+/* Province summary */
+.prcc-summary {
+    background: var(--drcc-card);
+    border: 1px solid var(--drcc-border);
+    border-left: 5px solid var(--drcc-primary);
+    border-radius: var(--drcc-radius);
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: var(--drcc-shadow);
+}
+
+/* Table containers */
+.prcc-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--drcc-card);
+    border: 1px solid var(--drcc-border);
+    border-radius: var(--drcc-radius);
+    box-shadow: var(--drcc-shadow);
+    margin-bottom: 28px;
+}
+
+/* Dashboard tables */
+.prcc-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: var(--drcc-card);
+}
+
+.prcc-table th {
+    background: var(--drcc-primary-dark);
+    color: #ffffff;
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.prcc-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--drcc-border);
+    color: var(--drcc-text);
+    font-size: 0.92rem;
+    vertical-align: middle;
+}
+
+.prcc-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.prcc-table tbody tr:hover {
+    background: var(--drcc-primary-light);
+}
+
+/* District reporting status */
+.prcc-table tr.warn {
+    background: #fff8e6;
+}
+
+.prcc-table tr.warn:hover {
+    background: #fff0c2;
+}
+
+.prcc-table tr.warn td:nth-child(2) {
+    color: var(--drcc-warning);
+    font-weight: 700;
+}
+
+/* Received and awaiting status */
+.prcc-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.prcc-status.received {
+    background: #e7f5ec;
+    color: #176b39;
+}
+
+.prcc-status.awaiting {
+    background: #fff3cd;
+    color: #856404;
+}
+
+/* Benchmark percentage */
+.prcc-benchmark {
+    font-weight: 700;
+    color: var(--drcc-primary-dark);
+    white-space: nowrap;
+}
+
+/* Intervention table */
+.prcc-interventions {
+    margin-top: 30px;
+}
+
+.prcc-interventions .prcc-table {
+    min-width: 850px;
+}
+
+.prcc-interventions td:nth-child(5) {
+    font-weight: 600;
+}
+
+/* Intervention status */
+.prcc-intervention-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--drcc-primary-light);
+    color: var(--drcc-primary-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Empty table message */
+.prcc-empty {
+    padding: 25px;
+    text-align: center;
+    color: var(--drcc-muted);
+    font-style: italic;
+}
+
+/* Filter spacing */
+.prcc-dashboard .filter {
+    margin-bottom: 25px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .prcc-heading h1 {
+        font-size: 1.45rem;
+    }
+
+    .prcc-section h2 {
+        font-size: 1.1rem;
+    }
+
+    .prcc-summary {
+        padding: 14px;
+    }
+
+    .prcc-table th,
+    .prcc-table td {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+    }
+
+    .prcc-table {
+        min-width: 600px;
+    }
+
+    .prcc-interventions .prcc-table {
+        min-width: 800px;
+    }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    .prcc-heading h1 {
+        color: var(--drcc-primary-light);
+    }
+
+    .prcc-section h2 {
+        color: var(--drcc-text);
+        border-bottom-color: var(--drcc-border);
+    }
+
+    .prcc-table tr.warn {
+        background: #3b321d;
+    }
+
+    .prcc-table tr.warn:hover {
+        background: #4b3e20;
+    }
+
+    .prcc-table tr.warn td:nth-child(2) {
+        color: #f5c451;
+    }
+
+    .prcc-status.received {
+        background: #173c28;
+        color: #9be0b2;
+    }
+
+    .prcc-status.awaiting {
+        background: #493b1a;
+        color: #f5d77b;
+    }
+}

@@ -1,0 +1,225 @@
+
+/* =========================================
+   LEARNERS MANAGEMENT PAGE
+   File: public/styles/learners.css
+   ========================================= */
+
+.learners-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Page heading */
+.learners-heading {
+    margin-bottom: 25px;
+}
+
+.learners-heading h1 {
+    color: var(--drcc-primary-dark);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Registration form */
+.learner-registration {
+    background: var(--drcc-card);
+    border: 1px solid var(--drcc-border);
+    border-left: 5px solid var(--drcc-primary);
+    border-radius: var(--drcc-radius);
+    padding: 24px;
+    margin-bottom: 30px;
+    box-shadow: var(--drcc-shadow);
+}
+
+.learner-registration h3 {
+    color: var(--drcc-primary-dark);
+    font-size: 1.15rem;
+    margin: 0 0 20px;
+}
+
+/* Registration form layout */
+.learner-form-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.learner-form-fields input,
+.learner-form-fields select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid var(--drcc-border);
+    border-radius: 7px;
+    background: var(--drcc-card);
+    color: var(--drcc-text);
+    font-size: 0.92rem;
+    outline: none;
+}
+
+.learner-form-fields input:focus,
+.learner-form-fields select:focus {
+    border-color: var(--drcc-primary);
+    box-shadow: 0 0 0 3px rgba(23, 107, 80, 0.12);
+}
+
+/* Register button */
+.learner-register-btn {
+    display: inline-block;
+    padding: 11px 22px;
+    background: var(--drcc-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.learner-register-btn:hover {
+    background: var(--drcc-primary-dark);
+}
+
+/* Learner records section */
+.learners-records {
+    margin-top: 30px;
+}
+
+.learners-records h2 {
+    color: var(--drcc-text);
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+}
+
+/* Table container */
+.learners-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--drcc-card);
+    border: 1px solid var(--drcc-border);
+    border-radius: var(--drcc-radius);
+    box-shadow: var(--drcc-shadow);
+}
+
+/* Learner table */
+.learners-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+.learners-table th {
+    background: var(--drcc-primary-dark);
+    color: #ffffff;
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.learners-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--drcc-border);
+    color: var(--drcc-text);
+    font-size: 0.92rem;
+}
+
+.learners-table tbody tr:hover {
+    background: var(--drcc-primary-light);
+}
+
+.learners-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Gender and grade */
+.learner-gender {
+    font-weight: 600;
+}
+
+.learner-grade {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    background: var(--drcc-primary-light);
+    color: var(--drcc-primary-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Remove button */
+.learner-remove-form {
+    display: inline;
+}
+
+.learners-table button.link {
+    background: transparent;
+    border: none;
+    color: var(--drcc-danger);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.learners-table button.link:hover {
+    color: #a71d2a;
+    text-decoration: underline;
+}
+
+/* Empty state */
+.learners-empty {
+    padding: 25px;
+    text-align: center;
+    color: var(--drcc-muted);
+    font-style: italic;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .learners-heading h1 {
+        font-size: 1.45rem;
+    }
+
+    .learner-registration {
+        padding: 18px;
+    }
+
+    .learner-form-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .learner-register-btn {
+        width: 100%;
+    }
+
+    .learners-table th,
+    .learners-table td {
+        padding: 11px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    .learners-heading h1,
+    .learner-registration h3 {
+        color: var(--drcc-primary-light);
+    }
+
+    .learner-grade {
+        background: #18382b;
+        color: #9be0b2;
+    }
+
+    .learners-table button.link {
+        color: #ff8585;
+    }
+
+    .learners-table button.link:hover {
+        color: #ffaaaa;
+    }
+}

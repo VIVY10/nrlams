@@ -1,9 +1,12 @@
 
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
     <title>
         <%= typeof title !== 'undefined' && title
@@ -11,20 +14,37 @@
             : '' %>National Reading Tracker
     </title>
 
+    <!-- Main system stylesheet -->
     <link rel="stylesheet" href="/styles/style.css">
-    <link rel="icon" href="/images/logo.png" type="image/x-icon">
+
+    <% if (typeof pageStylesheet !== 'undefined' && pageStylesheet) { %>
+        <link rel="stylesheet" href="<%= pageStylesheet %>">
+    <% } %>
+
+    <!-- System favicon -->
+    <link rel="icon" href="/images/logo.png" type="image/png">
+
 </head>
 
 <body>
+
 <%
     // Safe view variables
-    const currentUser = typeof user !== 'undefined' ? user : null;
-    const csrfToken = typeof csrf !== 'undefined' ? csrf : '';
-    const flashMessage = typeof flash !== 'undefined' ? flash : null;
-    const roles = typeof ROLES !== 'undefined' ? ROLES : {};
+    const currentUser =
+        typeof user !== 'undefined' ? user : null;
+
+    const csrfToken =
+        typeof csrf !== 'undefined' ? csrf : '';
+
+    const flashMessage =
+        typeof flash !== 'undefined' ? flash : null;
+
+    const roles =
+        typeof ROLES !== 'undefined' ? ROLES : {};
 
     // Navigation configuration
     const navigation = {
+
         super_admin: [
             ['/dashboard', 'Home'],
             ['/admin/users', 'Users'],
@@ -57,62 +77,98 @@
         : [];
 %>
 
-<% if (currentUser) { %>
+<!-- =================================
+     SYSTEM HEADER
+================================== -->
 
 <header class="top">
 
-    <strong><a href="/">📖 National Reading Tracker</a></strong>
+    <div class="brand">
 
-    <nav>      
-        <% nav.forEach(item => { %>
-            <a href="<%= item[0] %>">
-                <%= item[1] %>
-            </a>
-        <% }) %>
-    </nav>
+        <a href="/">
+            <span class="brand-icon">📖</span>
+            <strong>National Reading Tracker</strong>
+        </a>
 
-    <form method="POST" action="/logout">
+    </div>
 
-        <% if (csrfToken) { %>
-            <input
-                type="hidden"
-                name="_csrf"
-                value="<%= csrfToken %>"
-            >
-        <% } %>
+    <% if (currentUser) { %>
 
-        <span>
-            <%= currentUser.fname || currentUser.username %>
-            ·
-            <%= roles[currentUser.role_name] || currentUser.role %>
-        </span>
+        <nav class="main-navigation">
 
-        <button type="submit" class="link">
-            <a href="/logout">Sign out</a>
-        </button>
+            <% nav.forEach(item => { %>
 
-    </form>
+                <a href="<%= item[0] %>">
+                    <%= item[1] %>
+                </a>
+
+            <% }) %>
+
+        </nav>
+
+        <div class="user-area">
+
+            <span class="user-info">
+
+                <strong>
+                    <%= currentUser.fname ||
+                        currentUser.username %>
+                </strong>
+
+                <small>
+                    <%= roles[currentUser.role_name] ||
+                        currentUser.role %>
+                </small>
+
+            </span>
+
+            <form method="GET" action="/logout">
+
+                <% if (csrfToken) { %>
+
+                    <input
+                        type="hidden"
+                        name="_csrf"
+                        value="<%= csrfToken %>">
+
+                <% } %>
+
+                <button type="submit" class="logout-btn">
+                    Sign out
+                </button>
+
+            </form>
+
+        </div>
+
+    <% } else { %>
+
+        <nav class="main-navigation">
+
+            <a href="/login">Login</a>
+
+        </nav>
+
+    <% } %>
 
 </header>
 
-<% } else { %>
-
-<header class="top">
-    <strong>📖 National Reading Tracker</strong>
-    <nav>
-        <a href="/login">Login</a>
-    </nav>
-</header>
-
-<% } %>
+<!-- =================================
+     MAIN CONTENT
+================================== -->
 
 <main>
 
     <% if (flashMessage) { %>
-        <p class="flash">
+
+        <div class="flash">
+
             <%= flashMessage %>
-        </p>
+
+        </div>
+
     <% } %>
 </main>
+
 </body>
 </html>

@@ -1,0 +1,244 @@
+/* =========================================
+   NATIONAL READING TRACKER
+   NATIONAL DASHBOARD STYLESHEET
+   ========================================= */
+
+/* =========================================
+   NATIONAL PAGE LAYOUT
+   ========================================= */
+
+.national-dashboard {
+    width: 100%;
+}
+
+.national-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.national-heading h1 {
+    margin: 0;
+    color: var(--drcc-primary-dark);
+    border-bottom: 2px solid var(--drcc-border);
+    padding-bottom: 15px;
+    width: 100%;
+}
+
+/* =========================================
+   SECTION HEADINGS
+   ========================================= */
+
+.national-section {
+    margin: 30px 0;
+}
+
+.national-section h2 {
+    color: var(--drcc-primary-dark);
+    font-size: 20px;
+    margin-bottom: 15px;
+    padding-left: 12px;
+    border-left: 4px solid var(--drcc-primary);
+}
+
+/* =========================================
+   NATIONAL SUMMARY
+   ========================================= */
+
+.national-summary {
+    background: var(--drcc-card);
+    border: 1px solid var(--drcc-border);
+    border-radius: var(--drcc-radius);
+    padding: 22px;
+    box-shadow: var(--drcc-shadow);
+    margin-bottom: 25px;
+}
+
+.national-summary .bar {
+    height: 20px;
+    border-radius: 12px;
+}
+
+.national-summary .legend {
+    margin-top: 15px;
+}
+
+/* =========================================
+   PROVINCES TABLE
+   ========================================= */
+
+.provinces-container {
+    background: var(--drcc-card);
+    border: 1px solid var(--drcc-border);
+    border-radius: var(--drcc-radius);
+    overflow-x: auto;
+    box-shadow: var(--drcc-shadow);
+}
+
+.provinces-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.provinces-table thead th {
+    background: var(--drcc-primary-dark);
+    color: white;
+    padding: 15px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    text-align: left;
+}
+
+.provinces-table tbody td {
+    padding: 15px;
+    border-bottom: 1px solid var(--drcc-border);
+    font-size: 14px;
+}
+
+.provinces-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.provinces-table tbody tr:hover {
+    background: var(--drcc-primary-light);
+}
+
+/* Province name */
+
+.provinces-table td:first-child {
+    font-weight: 650;
+    color: var(--drcc-primary-dark);
+}
+
+/* Reporting progress */
+
+.provinces-table td:nth-child(2) {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Learners assessed */
+
+.provinces-table td:nth-child(3) {
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Benchmark percentage */
+
+.provinces-table td:nth-child(4) {
+    font-weight: 700;
+    color: var(--drcc-primary);
+    white-space: nowrap;
+}
+
+/* =========================================
+   INCOMPLETE REPORTING
+   ========================================= */
+
+.provinces-table tr.warn td {
+    background: #fff6df;
+}
+
+.provinces-table tr.warn:hover td {
+    background: #ffedbd;
+}
+
+/* =========================================
+   DRILL-DOWN LINK
+   ========================================= */
+
+.provinces-table td a {
+    display: inline-block;
+    background: var(--drcc-primary-light);
+    color: var(--drcc-primary-dark);
+    padding: 7px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: background .2s, color .2s;
+}
+
+.provinces-table td a:hover {
+    background: var(--drcc-primary);
+    color: white;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .national-heading h1 {
+        font-size: 22px;
+    }
+
+    .national-section h2 {
+        font-size: 18px;
+    }
+
+    .national-summary {
+        padding: 15px;
+    }
+
+    .provinces-container {
+        border-radius: 8px;
+    }
+
+    .provinces-table {
+        min-width: 600px;
+    }
+
+    .provinces-table thead th,
+    .provinces-table tbody td {
+        padding: 11px;
+    }
+}
+
+/* =========================================
+   DARK MODE
+   ========================================= */
+
+@media (prefers-color-scheme: dark) {
+
+    .national-summary,
+    .provinces-container {
+        background: var(--drcc-card);
+        border-color: var(--drcc-border);
+    }
+
+    .provinces-table thead th {
+        background: var(--drcc-primary-dark);
+        color: white;
+    }
+
+    .provinces-table tbody tr:hover {
+        background: #293b33;
+    }
+
+    .provinces-table tr.warn td {
+        background: #514324;
+    }
+
+    .provinces-table tr.warn:hover td {
+        background: #5b4b29;
+    }
+
+    .provinces-table td a {
+        background: #263e34;
+        color: #b8e6cf;
+    }
+
+    .provinces-table td a:hover {
+        background: var(--drcc-primary);
+        color: white;
+    }
+}

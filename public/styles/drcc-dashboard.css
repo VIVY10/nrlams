@@ -1,0 +1,219 @@
+/* =========================================
+   NATIONAL READING TRACKER
+   DRCC DASHBOARD STYLESHEET
+   ========================================= */
+
+/* =========================================
+   DRCC DASHBOARD LAYOUT
+   ========================================= */
+
+.drcc-dashboard {
+    width: 100%;
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-heading h1 {
+    margin-bottom: 3px;
+    border: none;
+    padding: 0;
+}
+
+.dashboard-heading p {
+    margin: 0;
+}
+
+.dashboard-label {
+    background: var(--drcc-primary-light);
+    color: var(--drcc-primary-dark);
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   DASHBOARD SECTIONS
+   ========================================= */
+
+.dashboard-section {
+    margin: 30px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+.section-heading p {
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+.secondary-btn {
+    background: #344b61;
+}
+
+.secondary-btn:hover {
+    background: #24394c;
+}
+
+/* =========================================
+   AGGREGATE SUBMISSION
+   ========================================= */
+
+.submission-card {
+    border-left: 5px solid var(--drcc-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px;
+}
+
+.submission-card h2 {
+    margin: 0;
+}
+
+.submission-card p {
+    margin: 6px 0;
+}
+
+.submission-card form {
+    margin: 0;
+}
+
+.submission-card small {
+    flex-basis: 100%;
+}
+
+.submission-status {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--drcc-primary);
+}
+
+/* =========================================
+   INTERVENTIONS
+   ========================================= */
+
+.intervention-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.intervention-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 190px;
+}
+
+.intervention-controls {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.intervention-controls input {
+    flex: 2;
+    min-width: 180px;
+}
+
+.intervention-controls select {
+    flex: 1;
+    min-width: 130px;
+}
+
+.intervention-controls button {
+    white-space: nowrap;
+}
+
+/* Existing intervention form markup */
+
+.card.inlineform strong {
+    color: var(--drcc-primary-dark);
+    min-width: 150px;
+}
+
+.card.inlineform .muted {
+    font-size: 13px;
+}
+
+.card.inlineform input {
+    flex: 2;
+}
+
+.card.inlineform button {
+    white-space: nowrap;
+}
+
+/* =========================================
+   EMPTY STATES
+   ========================================= */
+
+.empty-state {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.empty-state h3 {
+    margin: 0;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 768px) {
+    .dashboard-heading,
+    .section-heading,
+    .submission-card {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .dashboard-label {
+        align-self: flex-start;
+    }
+
+    .intervention-card {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .intervention-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .intervention-controls input,
+    .intervention-controls select {
+        width: 100%;
+    }
+
+    .card.inlineform strong {
+        width: 100%;
+    }
+}

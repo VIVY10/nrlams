@@ -1,5 +1,5 @@
 require("dotenv").config();
-const db = require("./db2");
+const db = require("./seedDb");
 const bcrypt = require('bcryptjs');
 const { district } = require("../models/Geo");
 

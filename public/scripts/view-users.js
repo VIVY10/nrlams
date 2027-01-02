@@ -26,10 +26,8 @@ const els = {
   zoneSelect: document.getElementById("zoneSelect"),
   schoolSelect: document.getElementById("schoolSelect"),
   roleQuick: document.getElementById("roleQuick"),
-  roleFilter: document.getElementById("roleFilter"),
   searchInput: document.getElementById("searchInput"),
   tableBody: document.getElementById("tableBody"),
-  appliedChips: document.getElementById("appliedChips"),
   rowsPerPage: document.getElementById("rowsPerPage"),
   pageInfo: document.getElementById("pageInfo"),
   prevPage: document.getElementById("prevPage"),
@@ -178,33 +176,36 @@ function populateSchools(province, district, zone) {
 
 /* populate roles */
 const HIERARCHY = {
-  super_admin: [
-    "Super Admin",
-    "National Resource Centre Cordinator",
-    "Provincial Resource Centre Cordinator",
-    "District Resource Centre Cordinator",
-    "School User",
+  'Super Admin': [
+    "Super_admin",
+    "nrcc",
+    "prcc",
+    "drcc",
+    "school",
   ],
   nrcc: [
-    "National Resource Centre Cordinator",
-    "Provincial Resource Centre Cordinator",
-    "District Resource Centre Cordinator",
-    "School User",
+    "nrcc",
+    "prcc",
+    "drcc",
+    "school",
   ],
   prcc: [
-    "Provincial Resource Centre Cordinator",
-    "District Resource Centre Cordinator",
-    "School User",
+    "prcc",
+    "drcc",
+    "school"
   ],
-  drcc: ["District Resource Centre Cordinator", "School User"],
-  School: ["School User"],
+  drcc: [
+    "drcc",
+    "school",
+  ],
+  School: [
+    "school",
+  ],
 };
 
 const loadRoles = () => {
   let options = "";
 
-  roleFilter.innerHTML =
-    '<option selected disabled value="">all user roles...</option>';
   roleQuick.innerHTML =
     '<option selected disabled value="">Loading user roles...</option>';
 
@@ -225,9 +226,6 @@ const loadRoles = () => {
     );
 
     // Update the selector
-    roleFilter.innerHTML =
-      '<option selected disabled value="">Choose role</option>' +
-      options.join("");
     roleQuick.innerHTML =
       '<option selected disabled value="">Choose role</option>' +
       options.join("");
@@ -270,12 +268,6 @@ function attachListeners() {
   });
 
   els.roleQuick.addEventListener("change", (e) => {
-    state.role = e.target.value;
-    state.page = 1;
-    render();
-  });
-
-  els.roleFilter.addEventListener("change", (e) => {
     state.role = e.target.value;
     state.page = 1;
     render();

@@ -18,6 +18,7 @@ exports.dashboard = async (req, res) => {
     ],
   );
   res.render("district/dashboard", {
+    pageStylesheet: '/styles/drcc-dashboard.css',
     title: "District dashboard",
     f,
     district,

@@ -1,0 +1,196 @@
+
+/* =========================================
+   READING ASSESSMENT PAGE
+   File: public/styles/assess.css
+   ========================================= */
+
+.assessment-page {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Page heading */
+.assessment-heading {
+    margin-bottom: 22px;
+}
+
+.assessment-heading h1 {
+    color: var(--drcc-primary-dark);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Assessment instructions */
+.assessment-description {
+    color: var(--drcc-muted);
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+}
+
+/* Filter section */
+.assessment-page .filter {
+    margin-bottom: 25px;
+}
+
+/* Assessment form */
+.assessment-form {
+    background: var(--drcc-card);
+    border: 1px solid var(--drcc-border);
+    border-radius: var(--drcc-radius);
+    padding: 20px;
+    box-shadow: var(--drcc-shadow);
+}
+
+/* Table container */
+.assessment-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 22px;
+    border: 1px solid var(--drcc-border);
+    border-radius: 9px;
+}
+
+/* Assessment table */
+.assessment-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    background: var(--drcc-card);
+}
+
+.assessment-table th {
+    background: var(--drcc-primary-dark);
+    color: #ffffff;
+    padding: 15px;
+    text-align: left;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.assessment-table td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--drcc-border);
+    color: var(--drcc-text);
+    font-size: 0.92rem;
+    vertical-align: middle;
+}
+
+.assessment-table tbody tr:hover {
+    background: var(--drcc-primary-light);
+}
+
+.assessment-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Learner name */
+.assessment-learner-name {
+    font-weight: 600;
+    color: var(--drcc-primary-dark);
+}
+
+/* Grade column */
+.assessment-grade {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Reading level dropdown */
+.assessment-table select {
+    width: 100%;
+    min-width: 280px;
+    padding: 10px 12px;
+    border: 1px solid var(--drcc-border);
+    border-radius: 7px;
+    background: var(--drcc-card);
+    color: var(--drcc-text);
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+.assessment-table select:focus {
+    outline: none;
+    border-color: var(--drcc-primary);
+    box-shadow: 0 0 0 3px rgba(23, 107, 80, 0.12);
+}
+
+/* Save button */
+.assessment-save-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--drcc-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.assessment-save-btn:hover {
+    background: var(--drcc-primary-dark);
+}
+
+/* Empty roster */
+.assessment-empty {
+    padding: 25px;
+    background: var(--drcc-primary-light);
+    border-left: 4px solid var(--drcc-primary);
+    border-radius: 7px;
+    color: var(--drcc-text);
+    margin-top: 20px;
+}
+
+.assessment-empty a {
+    color: var(--drcc-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.assessment-empty a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .assessment-heading h1 {
+        font-size: 1.45rem;
+    }
+
+    .assessment-form {
+        padding: 12px;
+    }
+
+    .assessment-table th,
+    .assessment-table td {
+        padding: 10px;
+        font-size: 0.84rem;
+    }
+
+    .assessment-save-btn {
+        width: 100%;
+    }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    .assessment-heading h1 {
+        color: var(--drcc-primary-light);
+    }
+
+    .assessment-learner-name {
+        color: var(--drcc-primary-light);
+    }
+
+    .assessment-empty {
+        background: #18382b;
+    }
+
+    .assessment-empty a {
+        color: #9be0b2;
+    }
+}

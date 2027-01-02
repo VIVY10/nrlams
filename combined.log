@@ -2960,3 +2960,183 @@
 {"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2026-12-30T22:52:11.343Z"}
 {"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2026-12-30T22:52:11.396Z"}
 {"level":"info","message":"Shutting down server...","service":"user-service","timestamp":"2026-12-30T22:57:04.968Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T09:25:07.602Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T09:25:07.609Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T09:25:07.618Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T09:25:51.003Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T09:25:51.007Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T09:25:51.017Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T09:25:58.915Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T09:25:58.919Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T09:25:58.928Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T09:26:04.243Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T09:26:04.247Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T09:26:04.256Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T09:26:16.051Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T09:26:16.055Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T09:26:16.065Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T09:26:20.890Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T09:26:20.894Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T09:26:20.903Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T09:26:41.282Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T09:26:41.286Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T09:26:41.295Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T09:26:51.212Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T09:26:51.216Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T09:26:51.225Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T09:27:13.826Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T09:27:13.829Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T09:27:13.840Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:36:07.046Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:36:07.050Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:36:07.067Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:36:46.990Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:36:46.993Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:36:47.004Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:45:07.248Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:45:07.252Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:45:07.262Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:45:56.758Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:45:56.762Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:45:56.771Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:47:47.875Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:47:47.879Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:47:47.888Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:47:56.085Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:47:56.089Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:47:56.098Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:48:13.081Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:48:13.085Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:48:13.094Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:48:19.031Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:48:19.036Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:48:19.046Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:48:55.596Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:48:55.600Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:48:55.609Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:50:21.934Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:50:21.938Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:50:21.949Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:50:38.790Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:50:38.794Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:50:38.802Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T10:50:40.072Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T10:50:40.076Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T10:50:40.088Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:03:00.277Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:03:00.281Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:03:00.295Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:03:01.866Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:03:01.869Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:03:01.878Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:04:41.736Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:04:41.740Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:04:41.749Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:04:43.654Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:04:43.659Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:04:43.669Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:06:12.116Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:06:12.120Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:06:12.128Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:06:14.100Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:06:14.104Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:06:14.113Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:07:50.822Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:07:50.826Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:07:50.835Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:07:52.848Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:07:52.854Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:07:52.864Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:08:50.592Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:08:50.596Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:08:50.607Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:09:23.275Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:09:23.279Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:09:23.288Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:09:24.629Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:09:24.633Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:09:24.642Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:10:01.629Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:10:01.634Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:10:01.643Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:10:02.930Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:10:02.934Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:10:02.945Z"}
+{"level":"info","message":"WS connected: http://localhost:3000","service":"user-service","timestamp":"2027-01-02T11:11:41.205Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:14:42.885Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:14:42.889Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:14:42.900Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:20:16.521Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:20:16.525Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:20:16.534Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:21:37.550Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:21:37.554Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:21:37.564Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:29:02.029Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:29:02.034Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:29:02.044Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:29:04.020Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:29:04.027Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:29:04.036Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:32:43.081Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:32:43.085Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:32:43.094Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:32:44.925Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:32:44.929Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:32:44.938Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:35:29.905Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:35:29.909Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:35:29.918Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T11:35:31.195Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T11:35:31.202Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T11:35:31.210Z"}
+{"level":"info","message":"Shutting down server...","service":"user-service","timestamp":"2027-01-02T11:50:55.853Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:03:14.376Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:03:14.379Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:03:14.400Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:05:33.892Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:05:33.896Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:05:33.904Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:21:29.953Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:21:29.957Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:21:29.967Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:28:30.302Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:28:30.305Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:28:30.315Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:29:13.935Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:29:13.939Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:29:13.948Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:35:20.068Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:35:20.073Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:35:20.082Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:35:38.784Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:35:38.788Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:35:38.797Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:41:23.718Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:41:23.722Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:41:23.731Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:42:02.347Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:42:02.351Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:42:02.360Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:42:16.851Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:42:16.855Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:42:16.864Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:47:15.606Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:47:15.609Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:47:15.620Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:48:48.406Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:48:48.410Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:48:48.419Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:51:25.278Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:51:25.282Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:51:25.292Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:55:56.309Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:55:56.313Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:55:56.322Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:58:03.531Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:58:03.535Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:58:03.545Z"}
+{"level":"info","message":"Creating HTTP server (LiteSpeed-safe)","service":"user-service","timestamp":"2027-01-02T12:58:08.141Z"}
+{"level":"info","message":"Server running on port 3000","service":"user-service","timestamp":"2027-01-02T12:58:08.145Z"}
+{"level":"info","message":"✅ Database connection successful","service":"user-service","timestamp":"2027-01-02T12:58:08.154Z"}
+{"level":"info","message":"Shutting down server...","service":"user-service","timestamp":"2027-01-02T13:01:25.116Z"}

@@ -10,7 +10,9 @@ exports.renderProvince = async (req, res, pid, base) => {
     return res
       .status(404)
       .render("error", { title: "Not found", message: "Province not found." });
+
   res.render("province/dashboard", {
+    pageStylesheet: '/styles/prcc-dashboard.css',
     title: p.province_name + " province",
     f,
     province: p,

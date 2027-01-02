@@ -78,17 +78,17 @@ exports.getSchoolByCode = async (school_code) => {
   }
 };
 
-// const getSchoolById = async (req, res) => {
-//     try {
-//         const data = matchedData(req)
-//         const { id } = data
-//         const school = await schoolModel.getSchoolById(id);
-//         if (!school) return res.status(404).json({ message: 'School not found test' });
-//         res.json(school);
-//     } catch (err) {
-//         res.status(500).json({ message: 'Failed to fetch school details', error: err });
-//     }
-// };
+exports.getSchoolById = async (req, res) => {
+    try {
+        const data = matchedData(req)
+        const { id } = data
+        const school = await schoolModel.getSchoolById(id);
+        if (!school) return res.status(404).json({ message: 'School not found test' });
+        res.json(school);
+    } catch (err) {
+        res.status(500).json({ message: 'Failed to fetch school details', error: err });
+    }
+};
 
 exports.createSchool = async (
   school_name,
@@ -244,6 +244,7 @@ exports.dashboard = async (req, res) => {
   );
 
   res.render("school/dashboard", {
+    pageStylesheet: '/styles/school-dashboard.css',
     title: "School dashboard",
     f,
     school,
@@ -255,6 +256,7 @@ exports.dashboard = async (req, res) => {
 
 exports.learners = async (req, res) =>
   res.render("school/learners", {
+    pageStylesheet: '/styles/learners.css',
     title: "Learners",
     school: await Geo.school(req.user.school_id),
     learners: await Learner.list(req.user.school_id),
@@ -293,7 +295,9 @@ exports.removeLearner = async (req, res) => {
 exports.assessForm = async (req, res) => {
   const f = filters(req),
     grade = gradeOf(req.query.grade);
+    
   res.render("school/assess", {
+    pageStylesheet: '/styles/assess.css',
     title: "Reading assessment",
     f,
     grade,

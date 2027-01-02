@@ -1,41 +1,111 @@
+
 <%- include('../partials/header') %>
-    <h1>Reading assessment</h1><%- include('../partials/filter', { withGrade: true }) %>
-        <% if (!roster.length) { %>
-            <p class="muted">No learners found. <a href="/school/learners">Register learners first.</a></p>
-            <% } else { %>
-                <form method="post" action="/school/assess"><input type="hidden" name="_csrf" value="<%= csrf %>"><input
-                        type="hidden" name="year" value="<%= f.year %>"><input type="hidden" name="term"
-                        value="<%= f.term %>"><input type="hidden" name="period" value="<%= f.period %>"><input
-                        type="hidden" name="grade" value="<%= grade || '' %>">
-                    <table>
-                        <thead>
+
+<div class="assessment-page">
+
+    <div class="assessment-heading">
+        <h1>Reading Assessment</h1>
+        <p class="assessment-description">
+            Record the reading levels of learners for the selected assessment period.
+        </p>
+    </div>
+
+    <%- include('../partials/filter', { withGrade: true }) %>
+
+    <% if (!roster.length) { %>
+
+        <div class="assessment-empty">
+            <p>
+                No learners found.
+                <a href="/school/learners">Register learners first.</a>
+            </p>
+        </div>
+
+    <% } else { %>
+
+        <form method="post"
+              action="/school/assess"
+              class="assessment-form">
+
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+            <input type="hidden" name="year" value="<%= f.year %>">
+
+            <input type="hidden" name="term" value="<%= f.term %>">
+
+            <input type="hidden" name="period" value="<%= f.period %>">
+
+            <input type="hidden" name="grade" value="<%= grade || '' %>">
+
+            <div class="assessment-table-container">
+
+                <table class="assessment-table">
+
+                    <thead>
+                        <tr>
+                            <th>Learner</th>
+                            <th>Grade</th>
+                            <th>
+                                Reading level
+                                (<%= PERIODS.find(p => p.key === f.period).label %>)
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% roster.forEach(l => { %>
+
                             <tr>
-                                <th>Learner</th>
-                                <th>Grade</th>
-                                <th>Reading level (<%= PERIODS.find(p=> p.key === f.period).label %>)</th>
+
+                                <td class="assessment-learner-name">
+                                    <%= l.last_name %>, <%= l.first_name %>
+                                </td>
+
+                                <td class="assessment-grade">
+                                    Grade <%= l.grade %>
+                                </td>
+
+                                <td>
+                                    <select name="level_<%= l.id %>">
+
+                                        <option value="">
+                                            — not assessed —
+                                        </option>
+
+                                        <% LEVELS.forEach(lv => { %>
+
+                                            <option
+                                                value="<%= lv.code %>"
+                                                <%= l.level === lv.code ? 'selected' : '' %>>
+
+                                                <%= lv.label %> – <%= lv.desc %>
+
+                                            </option>
+
+                                        <% }) %>
+
+                                    </select>
+                                </td>
+
                             </tr>
-                        </thead>
-                        <tbody>
-                            <% roster.forEach(l=> { %><tr>
-                                    <td>
-                                        <%= l.last_name %>, <%= l.first_name %>
-                                    </td>
-                                    <td>
-                                        <%= l.grade %>
-                                    </td>
-                                    <td><select name="level_<%= l.id %>">
-                                            <option value="">— not assessed —</option>
-                                            <% LEVELS.forEach(lv=> { %>
-                                                <option value="<%= lv.code %>"
-                                                    <%=l.level===lv.code ? 'selected' : '' %>><%= lv.label %> – <%=
-                                                            lv.desc %>
-                                                </option>
-                                                <% }) %>
-                                        </select></td>
-                                </tr>
-                                <% }) %>
-                        </tbody>
-                    </table>
-                    <button>Save reading levels</button>
-                </form>
-                <% } %><%- include('../partials/footer') %>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <button type="submit" class="assessment-save-btn">
+                Save reading levels
+            </button>
+
+        </form>
+
+    <% } %>
+
+</div>
+
+<%- include('../partials/footer') %>
